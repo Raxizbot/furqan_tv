@@ -294,6 +294,16 @@
       color: var(--primary-foreground);
       border-color: var(--success);
     }
+
+    .sticky { position: sticky; }
+    .top-2 { top: 0.5rem; }
+    .z-30 { z-index: 30; }
+    .backdrop-blur { backdrop-filter: blur(8px); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .mark-btn { transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease; }
+    .mark-btn:active { transform: scale(1.25); }
+
     .card-hover {
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
@@ -435,7 +445,8 @@
         prayer_schedule: 'আজকের নামাজের সময়সূচী',
         method_note: 'ইসলামিক ফাউন্ডেশন / করাচি পদ্ধতি (ফজর ১৮°, ইশা ১৮°)',
         search_quran: '১১৪ সূরা বা ৬,২৩৬ আয়াতের মধ্যে খুঁজুন...',
-        show_pron: 'আরবি',
+        show_ar: 'আরবি',
+        show_pron: 'উচ্চারণ',
         show_trans: 'অনুবাদ',
         bookmarks_only: 'বুকমার্ক',
         all_surahs: 'সকল সূরা',
@@ -489,7 +500,8 @@
         prayer_schedule: 'Today\'s Prayer Schedule',
         method_note: 'Islamic Foundation / Karachi Method (Fajr 18°, Isha 18°)',
         search_quran: 'Search all 114 Surahs & 6,236 Ayahs...',
-        show_pron: 'Arabic',
+        show_ar: 'Arabic',
+        show_pron: 'Pronunciation',
         show_trans: 'Translation',
         bookmarks_only: 'Bookmarks',
         all_surahs: 'All Surahs',
@@ -700,7 +712,8 @@
       typeBn: s.rev,
       meaningBn: s.enMean,
       juz: s.juz,
-      ayahs: s.a.map(a => ({ no: a[0], globalNo: a[1], juz: a[2], ar: a[3], bn: a[4] }))
+      desc: s.desc || '',
+      ayahs: s.a.map(a => ({ no: a[0], globalNo: a[1], juz: a[2], ar: a[3], pron: a[4], bn: a[5] }))
     }));
     const TOTAL_QURAN_AYAHS = QURAN_DATA.reduce((sum, s) => sum + s.ayahs.length, 0);
 
@@ -1044,7 +1057,8 @@
       cityId: saved.cityId || 'dhaka',
       mazhab: saved.mazhab || 'hanafi',
       activeTab: 'home',
-      // Quran state (Complete 114 Surahs / 6,236 Ayahs)
+      // Quran state (Master-Detail: 'list' menu -> 'detail' Surah reader)
+      quranView: 'list',
       selectedSurahNum: saved.lastReadSurah || 1,
       lastReadSurah: saved.lastReadSurah || 1,
       lastReadAyah: saved.lastReadAyah || 1,
@@ -1052,11 +1066,17 @@
       quranJuz: 0,
       quranVisibleCount: 50,
       quranFontSize: saved.quranFontSize || 26,
+      showAr: saved.showAr !== undefined ? saved.showAr : true,
       showPron: saved.showPron !== undefined ? saved.showPron : true,
       showTrans: saved.showTrans !== undefined ? saved.showTrans : true,
+      showSurahDesc: true,
       bookmarks: saved.bookmarks || [],
+      markedSurahs: saved.markedSurahs || [],
+      quranMarkedOnly: false,
       quranBookmarksOnly: false,
       playingGlobalNo: null,
+      openTafsirKey: null,
+      tafsirCache: {},
       // Dua state
       duaCat: 'all',
       duaQuery: '',
@@ -1095,7 +1115,9 @@
           cityId: state.cityId,
           mazhab: state.mazhab,
           quranFontSize: state.quranFontSize,
+          showAr: state.showAr,
           showPron: state.showPron,
+          markedSurahs: state.markedSurahs,
           showTrans: state.showTrans,
           bookmarks: state.bookmarks,
           lastReadSurah: state.lastReadSurah,
@@ -1412,7 +1434,7 @@
       `;
     }
 
-    /* --- TAB 2: COMPLETE AL-QURAN (114 SURAHS, 6,236 AYAHS) --- */
+    /* --- TAB 2: COMPLETE AL-QURAN (MASTER-DETAIL, 114 SURAHS, BANGLA PRONUNCIATION & EXPLANATIONS) --- */
     let quranAudio = null;
     function stopQuranAudio() {
       if (quranAudio) {
@@ -1462,170 +1484,325 @@
       }
     }
 
+    async function toggleAyahTafsir(surahNum, ayahNo) {
+      const key = `${surahNum}:${ayahNo}`;
+      if (state.openTafsirKey === key) {
+        state.openTafsirKey = null;
+        render();
+        return;
+      }
+      state.openTafsirKey = key;
+      if (!state.tafsirCache[key]) {
+        state.tafsirCache[key] = { loading: true, text: '' };
+        render();
+        try {
+          const res = await fetch(`https://api.quran.com/api/v4/tafsirs/165/by_ayah/${key}`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const raw = (data && data.tafsir && data.tafsir.text) || '';
+          const plain = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          state.tafsirCache[key] = { loading: false, text: plain || 'এই আয়াতের বিস্তারিত তাফসীর পাওয়া যায়নি।' };
+        } catch {
+          const s = QURAN_DATA.find(x => x.num === surahNum);
+          state.tafsirCache[key] = {
+            loading: false,
+            text: (s && s.desc ? `সূরার মূল ব্যাখ্যা: ${s.desc} (আয়াতভিত্তিক বিস্তারিত তাফসীর আহসানুল বায়ান লোড করতে ইন্টারনেট সংযোগ প্রয়োজন।)` : 'বিস্তারিত তাফসীর লোড করতে ইন্টারনেট সংযোগ প্রয়োজন।')
+          };
+        }
+      }
+      render();
+    }
+
+    function openSurahDetail(surahNum) {
+      stopQuranAudio();
+      state.selectedSurahNum = surahNum;
+      state.lastReadSurah = surahNum;
+      state.lastReadAyah = 1;
+      state.quranView = 'detail';
+      state.quranBookmarksOnly = false;
+      state.quranVisibleCount = 50;
+      state.openTafsirKey = null;
+      persist();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToSurahMenu() {
+      stopQuranAudio();
+      state.quranView = 'list';
+      state.quranBookmarksOnly = false;
+      state.openTafsirKey = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMarkSurah(surahNum) {
+      const idx = state.markedSurahs.indexOf(surahNum);
+      const s = QURAN_DATA.find(x => x.num === surahNum);
+      if (idx >= 0) {
+        state.markedSurahs.splice(idx, 1);
+        showToast(`${s ? s.nameBn : 'সূরা'} মার্ক থেকে সরানো হয়েছে`);
+      } else {
+        state.markedSurahs.push(surahNum);
+        showToast(`★ ${s ? s.nameBn : 'সূরা'} মার্ক করা হয়েছে`);
+      }
+      persist();
+      render();
+    }
+
+    function renderAyahCard(a, showSurahBadge) {
+      const key = `${a.surah.num}:${a.no}`;
+      const isSaved = state.bookmarks.includes(key);
+      const isPlaying = state.playingGlobalNo === a.globalNo;
+      const tafsirOpen = state.openTafsirKey === key;
+      const tafsirObj = state.tafsirCache[key];
+      return `
+        <article class="p-4 rounded-2xl bg-[var(--content)] border ${isPlaying ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full emerald-pill tabular-nums">
+                ${showSurahBadge ? `${a.surah.nameBn} • ` : ''}আয়াত ${toBnNum(a.no)}
+              </span>
+              <span class="text-xs text-[var(--muted-foreground)]">পারা ${toBnNum(a.juz)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isPlaying ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="তিলাওয়াত শুনুন">
+                ${isPlaying ? '⏹ থামান' : '▶ শুনুন'}
+              </button>
+              <button data-tafsir-ayah="${key}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${tafsirOpen ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="আয়াতের ব্যাখ্যা">
+                📖 ব্যাখ্যা
+              </button>
+              <button data-bookmark="${key}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="বুকমার্ক">
+                ${isSaved ? '🔖' : '📑'}
+              </button>
+              <button data-copy-ayah="${key}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="কপি">
+                📋
+              </button>
+            </div>
+          </div>
+          ${state.showAr ? `<p class="arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>` : ''}
+          ${state.showPron ? `
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+              <strong class="text-[var(--success)] font-semibold">উচ্চারণ:</strong> ${a.pron}
+            </p>
+          ` : ''}
+          ${state.showTrans ? `<p class="text-sm leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--muted-foreground)] font-semibold">অনুবাদ:</strong> ${a.bn}</p>` : ''}
+          ${tafsirOpen ? `
+            <div class="p-3 rounded-xl emerald-tint border border-[var(--success)] text-xs leading-relaxed space-y-1">
+              <p class="font-bold text-[var(--success)]">📖 তাফসীর ও ব্যাখ্যা (আহসানুল বায়ান)</p>
+              <p class="text-[var(--foreground)]">${tafsirObj && !tafsirObj.loading ? escapeHtml(tafsirObj.text) : 'ব্যাখ্যা লোড হচ্ছে...'}</p>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
     function renderQuran() {
       if (!QURAN_DATA.length) {
         return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-sm">quran-data.js লোড হয়নি। অনুগ্রহ করে সব ফাইল এক ফোল্ডারে রাখুন।</div>`;
       }
 
-      const q = state.quranQuery.trim().toLowerCase();
-      const filteredSurahs = QURAN_DATA.filter(s => {
-        if (state.quranJuz > 0 && !s.ayahs.some(a => a.juz === state.quranJuz)) return false;
-        if (!q) return true;
-        return s.nameBn.toLowerCase().includes(q)
-          || s.nameEn.toLowerCase().includes(q)
-          || s.meaningBn.toLowerCase().includes(q)
-          || String(s.num) === q
-          || s.nameAr.includes(q);
-      });
-
-      const currentSurah = QURAN_DATA.find(s => s.num === state.selectedSurahNum) || QURAN_DATA[0];
-      state.selectedSurahNum = currentSurah.num;
-
-      // Full-Quran text search when query has >= 2 chars and not matching just surah number
-      let searchMatches = [];
-      const isGlobalTextSearch = q.length >= 2 && !state.quranBookmarksOnly && filteredSurahs.length === 0;
-      if (isGlobalTextSearch) {
-        outer: for (const s of QURAN_DATA) {
-          for (const a of s.ayahs) {
-            if (a.bn.toLowerCase().includes(q) || a.ar.includes(q)) {
-              searchMatches.push({ ...a, surah: s });
-              if (searchMatches.length >= 60) break outer;
-            }
-          }
-        }
-      }
-
-      const surahListSource = filteredSurahs.length ? filteredSurahs : QURAN_DATA;
-      const surahListHtml = surahListSource.map(s => {
-        const active = s.num === currentSurah.num && !state.quranBookmarksOnly && !isGlobalTextSearch;
-        return `
-          <button data-surah="${s.num}" class="w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer ${active ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${active ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] border border-[var(--border)]'}">${toBnNum(s.num)}</span>
-              <div class="min-w-0">
-                <p class="text-xs font-bold truncate">${s.nameBn}</p>
-                <p class="text-xs text-[var(--muted-foreground)] truncate">${s.typeBn} • ${toBnNum(s.ayahs.length)} আয়াত • পারা ${toBnNum(s.juz)}</p>
-              </div>
-            </div>
-            <span class="arabic-text text-sm shrink-0">${s.nameAr}</span>
-          </button>
-        `;
-      }).join('');
-
-      let allAyahsToShow = [];
-      if (state.quranBookmarksOnly) {
-        allAyahsToShow = QURAN_DATA.flatMap(s => s.ayahs.filter(a => state.bookmarks.includes(`${s.num}:${a.no}`)).map(a => ({ ...a, surah: s })));
-      } else if (isGlobalTextSearch) {
-        allAyahsToShow = searchMatches;
-      } else {
+      /* ===== VIEW B: DETAIL READER (ONLY SELECTED SURAH, MENU HIDDEN) ===== */
+      if (state.quranView === 'detail' && !state.quranBookmarksOnly) {
+        const currentSurah = QURAN_DATA.find(s => s.num === state.selectedSurahNum) || QURAN_DATA[0];
+        const isMarked = state.markedSurahs.includes(currentSurah.num);
         const baseAyahs = state.quranJuz > 0
           ? currentSurah.ayahs.filter(a => a.juz === state.quranJuz)
           : currentSurah.ayahs;
-        allAyahsToShow = (baseAyahs.length ? baseAyahs : currentSurah.ayahs).map(a => ({ ...a, surah: currentSurah }));
-      }
+        const allAyahs = (baseAyahs.length ? baseAyahs : currentSurah.ayahs).map(a => ({ ...a, surah: currentSurah }));
+        const visibleAyahs = allAyahs.slice(0, state.quranVisibleCount);
+        const hasMore = allAyahs.length > visibleAyahs.length;
+        const prevSurah = currentSurah.num > 1 ? QURAN_DATA[currentSurah.num - 2] : null;
+        const nextSurah = currentSurah.num < 114 ? QURAN_DATA[currentSurah.num] : null;
 
-      const visibleAyahs = allAyahsToShow.slice(0, state.quranVisibleCount);
-      const hasMore = allAyahsToShow.length > visibleAyahs.length;
-
-      const ayahsHtml = visibleAyahs.length ? visibleAyahs.map(a => {
-        const key = `${a.surah.num}:${a.no}`;
-        const isSaved = state.bookmarks.includes(key);
-        const isPlaying = state.playingGlobalNo === a.globalNo;
         return `
-          <article class="p-4 rounded-2xl bg-[var(--content)] border ${isPlaying ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full emerald-pill tabular-nums">
-                  ${(state.quranBookmarksOnly || isGlobalTextSearch) ? `${a.surah.nameBn} • ` : ''}আয়াত ${toBnNum(a.no)}
-                </span>
-                <span class="text-xs text-[var(--muted-foreground)]">পারা ${toBnNum(a.juz)}</span>
+          <div class="tab-panel space-y-4">
+            <!-- Sticky Top Back & Reader Controls Bar -->
+            <div class="sticky top-2 z-30 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <button id="quran-back-btn" type="button" class="px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer flex items-center gap-1 shrink-0">
+                  ← সূরা তালিকা
+                </button>
+                <span class="text-xs sm:text-sm font-bold truncate">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn}</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isPlaying ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="তিলাওয়াত শুনুন (মিশারী আল-আফাসী)">
-                  ${isPlaying ? '⏹ থামান' : '▶ শুনুন'}
+              <div class="flex items-center gap-1.5 flex-wrap text-xs">
+                <button data-mark-surah="${currentSurah.num}" type="button" class="mark-btn px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="সূরা মার্ক করুন">
+                  ${isMarked ? '★ মার্ক করা' : '☆ মার্ক'}
                 </button>
-                <button data-bookmark="${key}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="বুকমার্ক">
-                  ${isSaved ? '🔖' : '📑'}
-                </button>
-                <button data-copy-ayah="${key}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="কপি">
-                  📋
-                </button>
+                <button id="toggle-ar" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showAr ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_ar')}</button>
+                <button id="toggle-pron" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
+                <button id="toggle-trans" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
+                <div class="flex items-center gap-1 bg-[var(--content)] border border-[var(--border)] rounded-xl px-2 py-1">
+                  <button id="font-dec" class="px-1.5 py-0.5 cursor-pointer font-bold">A-</button>
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(state.quranFontSize)}</span>
+                  <button id="font-inc" class="px-1.5 py-0.5 cursor-pointer font-bold">A+</button>
+                </div>
               </div>
             </div>
-            ${state.showPron ? `<p class="arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>` : ''}
-            ${state.showTrans ? `<p class="text-sm leading-relaxed text-[var(--foreground)]">${a.bn}</p>` : ''}
-          </article>
-        `;
-      }).join('') : `
-        <div class="text-center py-10 text-xs text-[var(--muted-foreground)]">
-          ${state.quranBookmarksOnly ? 'এখনো কোনো আয়াত বুকমার্ক করা হয়নি।' : 'কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।'}
-        </div>
-      `;
 
-      const juzOptions = [`<option value="0" ${state.quranJuz === 0 ? 'selected' : ''}>সকল পারা (১–৩০)</option>`]
-        .concat(Array.from({ length: 30 }, (_, idx) => `<option value="${idx + 1}" ${state.quranJuz === idx + 1 ? 'selected' : ''}>পারা ${toBnNum(idx + 1)}</option>`)).join('');
-
-      const lastSurahObj = QURAN_DATA.find(s => s.num === state.lastReadSurah);
-
-      return `
-        <div class="tab-panel space-y-4">
-          <!-- Controls Bar -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
-            <input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="flex-1 min-w-[180px] text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
-            <div class="flex items-center gap-2 flex-wrap text-xs">
-              <select id="juz-select" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 cursor-pointer">${juzOptions}</select>
-              <button id="toggle-pron" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
-              <button id="toggle-trans" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
-              <button id="toggle-qbm" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.quranBookmarksOnly ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">🔖 (${toBnNum(state.bookmarks.length)})</button>
-              <div class="flex items-center gap-1 bg-[var(--content)] border border-[var(--border)] rounded-xl px-2 py-1">
-                <button id="font-dec" class="px-1.5 py-0.5 cursor-pointer font-bold" title="অক্ষর ছোট">A-</button>
-                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(state.quranFontSize)}</span>
-                <button id="font-inc" class="px-1.5 py-0.5 cursor-pointer font-bold" title="অক্ষর বড়">A+</button>
+            <!-- Surah Header Banner + Explanation -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="emerald-tint border border-[var(--border)] rounded-2xl p-4 text-center space-y-1.5">
+                <p class="arabic-text text-3xl font-bold">${currentSurah.nameAr}</p>
+                <h2 class="text-base sm:text-lg font-bold">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (${currentSurah.nameEn})</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">${currentSurah.meaningBn} • ${currentSurah.typeBn} • মোট আয়াত: ${toBnNum(currentSurah.ayahs.length)} • পারা ${toBnNum(currentSurah.juz)}</p>
+                ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
+                  <div class="pt-2 space-y-0.5">
+                    <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
+                    ${state.showPron ? `<p class="text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিসমিল্লাহির রাহমানির রাহীম'}</p>` : ''}
+                  </div>
+                ` : ''}
               </div>
-            </div>
-          </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <!-- All 114 Surahs Sidebar -->
-            <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2 max-h-[540px] overflow-y-auto">
-              <div class="flex items-center justify-between px-1 pb-1">
-                <h2 class="text-xs font-bold text-[var(--muted-foreground)]">${t('all_surahs')} (${toBnNum(surahListSource.length)}/${toBnNum(114)})</h2>
-                ${lastSurahObj ? `<button id="resume-read-btn" class="text-xs text-[var(--success)] font-semibold cursor-pointer">শেষ পঠিত: ${lastSurahObj.shortBn}</button>` : ''}
+              <!-- Collapsible Surah Explanation / Tafsir Overview -->
+              <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[var(--success)]">📖 সূরার পরিচিতি ও মূল ব্যাখ্যা</span>
+                  <button id="toggle-surah-desc" type="button" class="text-xs text-[var(--muted-foreground)] hover:border-[var(--success)] px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                    ${state.showSurahDesc ? 'লুকান' : 'দেখুন'}
+                  </button>
+                </div>
+                ${state.showSurahDesc ? `<p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${currentSurah.desc}</p>` : ''}
               </div>
-              <div class="space-y-1.5">${surahListHtml}</div>
-            </aside>
 
-            <!-- Reader Pane -->
-            <section class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
-              ${isGlobalTextSearch ? `
-                <div class="pb-2 border-b border-[var(--border)] flex items-center justify-between">
-                  <h2 class="text-sm font-bold">🔎 অনুসন্ধানের ফলাফল: “${escapeHtml(state.quranQuery)}” (${toBnNum(allAyahsToShow.length)}টি আয়াত)</h2>
-                </div>
-              ` : !state.quranBookmarksOnly ? `
-                <div class="emerald-tint border border-[var(--border)] rounded-2xl p-4 text-center space-y-1.5">
-                  <p class="arabic-text text-2xl font-bold">${currentSurah.nameAr}</p>
-                  <h2 class="text-base font-bold">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (${currentSurah.nameEn})</h2>
-                  <p class="text-xs text-[var(--muted-foreground)]">${currentSurah.meaningBn} • ${currentSurah.typeBn} • মোট আয়াত: ${toBnNum(currentSurah.ayahs.length)} • অনুবাদ: মাওলানা মুহিউদ্দীন খান</p>
-                  ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `<p class="arabic-text text-2xl pt-2 text-[var(--success)]">${FQ.bismillah}</p>` : ''}
-                </div>
-              ` : `
-                <div class="pb-1 border-b border-[var(--border)]">
-                  <h2 class="text-sm font-bold">🔖 সংরক্ষিত আয়াতসমূহ (${toBnNum(allAyahsToShow.length)})</h2>
-                </div>
-              `}
-              <div class="space-y-3">${ayahsHtml}</div>
+              <!-- Ayahs List -->
+              <div class="space-y-3">
+                ${visibleAyahs.map(a => renderAyahCard(a, false)).join('')}
+              </div>
+
               ${hasMore ? `
-                <div class="text-center pt-2 flex items-center justify-center gap-2">
+                <div class="text-center pt-2 flex items-center justify-center gap-2 flex-wrap">
                   <button id="quran-load-more" class="text-xs px-4 py-2 rounded-xl emerald-pill border border-[var(--success)] font-semibold cursor-pointer">
-                    আরও আয়াত দেখুন (${toBnNum(visibleAyahs.length)} / ${toBnNum(allAyahsToShow.length)})
+                    আরও আয়াত দেখুন (${toBnNum(visibleAyahs.length)} / ${toBnNum(allAyahs.length)})
                   </button>
                   <button id="quran-load-all" class="text-xs px-4 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold cursor-pointer">
                     সবগুলো একসাথে দেখুন
                   </button>
                 </div>
               ` : ''}
+
+              <!-- Previous / Back / Next Surah Footer -->
+              <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
+                ${prevSurah ? `<button data-open-surah="${prevSurah.num}" class="text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">← ${prevSurah.nameBn}</button>` : '<span></span>'}
+                <button id="quran-back-bottom" class="text-xs px-3.5 py-2 rounded-xl emerald-pill border border-[var(--success)] cursor-pointer font-bold">☰ সকল সূরা</button>
+                ${nextSurah ? `<button data-open-surah="${nextSurah.num}" class="text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">${nextSurah.nameBn} →</button>` : '<span></span>'}
+              </div>
             </section>
           </div>
+        `;
+      }
+
+      /* ===== VIEW A: SURAH MENU LIST (WITH MARK ICON ON RIGHT SIDE OF EVERY SURAH) ===== */
+      const q = state.quranQuery.trim().toLowerCase();
+      const filteredSurahs = QURAN_DATA.filter(s => {
+        if (state.quranMarkedOnly && !state.markedSurahs.includes(s.num)) return false;
+        if (state.quranJuz > 0 && !s.ayahs.some(a => a.juz === state.quranJuz)) return false;
+        if (!q) return true;
+        return s.nameBn.toLowerCase().includes(q)
+          || s.nameEn.toLowerCase().includes(q)
+          || s.meaningBn.toLowerCase().includes(q)
+          || s.desc.toLowerCase().includes(q)
+          || String(s.num) === q
+          || s.nameAr.includes(q);
+      });
+
+      // Global ayah text search if user searched inside ayah meanings/pronunciation
+      let searchMatches = [];
+      const isGlobalTextSearch = q.length >= 2 && !state.quranBookmarksOnly && !state.quranMarkedOnly && filteredSurahs.length === 0;
+      if (isGlobalTextSearch) {
+        outer: for (const s of QURAN_DATA) {
+          for (const a of s.ayahs) {
+            if (a.bn.toLowerCase().includes(q) || a.pron.toLowerCase().includes(q) || a.ar.includes(q)) {
+              searchMatches.push({ ...a, surah: s });
+              if (searchMatches.length >= 40) break outer;
+            }
+          }
+        }
+      }
+
+      const juzOptions = [`<option value="0" ${state.quranJuz === 0 ? 'selected' : ''}>সকল পারা (১–৩০)</option>`]
+        .concat(Array.from({ length: 30 }, (_, idx) => `<option value="${idx + 1}" ${state.quranJuz === idx + 1 ? 'selected' : ''}>পারা ${toBnNum(idx + 1)}</option>`)).join('');
+
+      const lastSurahObj = QURAN_DATA.find(s => s.num === state.lastReadSurah);
+
+      // Bookmarked Ayahs view
+      if (state.quranBookmarksOnly) {
+        const bmAyahs = QURAN_DATA.flatMap(s => s.ayahs.filter(a => state.bookmarks.includes(`${s.num}:${a.no}`)).map(a => ({ ...a, surah: s })));
+        return `
+          <div class="tab-panel space-y-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex items-center justify-between gap-2">
+              <button id="quran-back-btn" class="px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer">← সূরা তালিকা</button>
+              <h2 class="text-sm font-bold">🔖 বুকমার্ক করা আয়াতসমূহ (${toBnNum(bmAyahs.length)})</h2>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              ${bmAyahs.length ? bmAyahs.map(a => renderAyahCard(a, true)).join('') : '<p class="text-center py-10 text-xs text-[var(--muted-foreground)]">এখনো কোনো আয়াত বুকমার্ক করা হয়নি।</p>'}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="tab-panel space-y-4">
+          <!-- Menu Search & Filter Controls -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="flex-1 min-w-[200px] text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+              <select id="juz-select" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-2 cursor-pointer">${juzOptions}</select>
+            </div>
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="filter-all-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.quranMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">
+                  সকল সূরা (${toBnNum(114)})
+                </button>
+                <button id="filter-marked-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.quranMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)]'}">
+                  ★ চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})
+                </button>
+                <button id="toggle-qbm" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
+                  🔖 বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})
+                </button>
+              </div>
+              ${lastSurahObj ? `
+                <button data-open-surah="${lastSurahObj.num}" class="px-3 py-1.5 rounded-xl emerald-tint border border-[var(--success)] text-xs font-semibold cursor-pointer">
+                  ▶ শেষ পঠিত: ${toBnNum(lastSurahObj.num)}. ${lastSurahObj.nameBn}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${isGlobalTextSearch ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <h2 class="text-sm font-bold">🔎 আয়াত অনুসন্ধানের ফলাফল: “${escapeHtml(state.quranQuery)}” (${toBnNum(searchMatches.length)}টি)</h2>
+              ${searchMatches.length ? searchMatches.map(a => renderAyahCard(a, true)).join('') : '<p class="text-center py-8 text-xs text-[var(--muted-foreground)]">কোনো মিল পাওয়া যায়নি।</p>'}
+            </section>
+          ` : `
+            <!-- Clean 114-Surah Menu Grid (with Right-Side Mark Button on EVERY Surah) -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${filteredSurahs.length ? filteredSurahs.map(s => {
+                const isMarked = state.markedSurahs.includes(s.num);
+                return `
+                  <div data-open-surah="${s.num}" class="card-hover bg-[var(--card)] border ${isMarked ? 'border-[var(--warning)]' : 'border-[var(--border)]'} rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                      <span class="w-9 h-9 rounded-xl emerald-pill border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${toBnNum(s.num)}</span>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                          <p class="text-sm font-bold truncate">${s.nameBn}</p>
+                          <span class="arabic-text text-sm text-[var(--success)] shrink-0">${s.nameAr}</span>
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] truncate">${s.typeBn} • ${toBnNum(s.ayahs.length)} আয়াত • পারা ${toBnNum(s.juz)}</p>
+                      </div>
+                    </div>
+                    <button data-mark-surah="${s.num}" type="button" title="${isMarked ? 'মার্ক সরান' : 'সূরা মার্ক করে রাখুন'}" aria-label="মার্ক করুন" class="mark-btn w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 text-base cursor-pointer ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">
+                      ${isMarked ? '★' : '☆'}
+                    </button>
+                  </div>
+                `;
+              }).join('') : `
+                <div class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-xs text-[var(--muted-foreground)]">
+                  ${state.quranMarkedOnly ? 'এখনো কোনো সূরা মার্ক করা হয়নি। যেকোনো সূরার ডান পাশের ☆ আইকনে ক্লিক করে মার্ক করুন।' : 'কোনো সূরা পাওয়া যায়নি।'}
+                </div>
+              `}
+            </section>
+          `}
         </div>
       `;
     }
@@ -2189,7 +2366,7 @@
         });
       });
 
-      // Quran listeners
+      // Quran listeners (Master-Detail + Surah Marks + Pronunciation + Explanations)
       const qSearch = document.getElementById('quran-search');
       if (qSearch) {
         qSearch.addEventListener('input', e => {
@@ -2200,61 +2377,63 @@
           if (el) { el.focus(); el.setSelectionRange(pos, pos); }
         });
       }
-      main.querySelectorAll('[data-surah]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          stopQuranAudio();
-          state.selectedSurahNum = Number(btn.dataset.surah);
-          state.lastReadSurah = state.selectedSurahNum;
-          state.lastReadAyah = 1;
-          state.quranVisibleCount = 50;
-          state.quranBookmarksOnly = false;
-          persist();
-          render();
+      main.querySelectorAll('[data-open-surah]').forEach(el => {
+        el.addEventListener('click', () => openSurahDetail(Number(el.dataset.openSurah)));
+      });
+      main.querySelectorAll('[data-mark-surah]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleMarkSurah(Number(btn.dataset.markSurah));
         });
       });
+      const backBtn = document.getElementById('quran-back-btn');
+      if (backBtn) backBtn.addEventListener('click', backToSurahMenu);
+      const backBottom = document.getElementById('quran-back-bottom');
+      if (backBottom) backBottom.addEventListener('click', backToSurahMenu);
+
+      const fAll = document.getElementById('filter-all-surahs');
+      if (fAll) fAll.addEventListener('click', () => { state.quranMarkedOnly = false; render(); });
+      const fMarked = document.getElementById('filter-marked-surahs');
+      if (fMarked) fMarked.addEventListener('click', () => { state.quranMarkedOnly = !state.quranMarkedOnly; render(); });
+
       const juzSel = document.getElementById('juz-select');
       if (juzSel) {
         juzSel.addEventListener('change', e => {
           state.quranJuz = Number(e.target.value);
-          state.quranVisibleCount = 50;
-          if (state.quranJuz > 0) {
-            const firstS = QURAN_DATA.find(s => s.ayahs.some(a => a.juz === state.quranJuz));
-            if (firstS) state.selectedSurahNum = firstS.num;
-          }
           render();
         });
       }
-      const resumeBtn = document.getElementById('resume-read-btn');
-      if (resumeBtn) {
-        resumeBtn.addEventListener('click', () => {
-          state.selectedSurahNum = state.lastReadSurah || 1;
-          state.quranBookmarksOnly = false;
-          state.quranQuery = '';
-          state.quranJuz = 0;
-          render();
-        });
-      }
+      const toggleAr = document.getElementById('toggle-ar');
+      if (toggleAr) toggleAr.addEventListener('click', () => { state.showAr = !state.showAr; persist(); render(); });
+      const togglePron = document.getElementById('toggle-pron');
+      if (togglePron) togglePron.addEventListener('click', () => { state.showPron = !state.showPron; persist(); render(); });
+      const toggleTrans = document.getElementById('toggle-trans');
+      if (toggleTrans) toggleTrans.addEventListener('click', () => { state.showTrans = !state.showTrans; persist(); render(); });
+      const toggleDesc = document.getElementById('toggle-surah-desc');
+      if (toggleDesc) toggleDesc.addEventListener('click', () => { state.showSurahDesc = !state.showSurahDesc; render(); });
+      const toggleQbm = document.getElementById('toggle-qbm');
+      if (toggleQbm) toggleQbm.addEventListener('click', () => { state.quranBookmarksOnly = true; render(); });
+      const fontDec = document.getElementById('font-dec');
+      if (fontDec) fontDec.addEventListener('click', () => { state.quranFontSize = Math.max(18, state.quranFontSize - 2); persist(); render(); });
+      const fontInc = document.getElementById('font-inc');
+      if (fontInc) fontInc.addEventListener('click', () => { state.quranFontSize = Math.min(40, state.quranFontSize + 2); persist(); render(); });
       const loadMoreBtn = document.getElementById('quran-load-more');
       if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { state.quranVisibleCount += 50; render(); });
       const loadAllBtn = document.getElementById('quran-load-all');
       if (loadAllBtn) loadAllBtn.addEventListener('click', () => { state.quranVisibleCount = 500; render(); });
+
       main.querySelectorAll('[data-play-ayah]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [sNum, aNo, gNo] = btn.dataset.playAyah.split(':').map(Number);
           playAyahAudio(sNum, aNo, gNo);
         });
       });
-      const togglePron = document.getElementById('toggle-pron');
-      if (togglePron) togglePron.addEventListener('click', () => { state.showPron = !state.showPron; persist(); render(); });
-      const toggleTrans = document.getElementById('toggle-trans');
-      if (toggleTrans) toggleTrans.addEventListener('click', () => { state.showTrans = !state.showTrans; persist(); render(); });
-      const toggleQbm = document.getElementById('toggle-qbm');
-      if (toggleQbm) toggleQbm.addEventListener('click', () => { state.quranBookmarksOnly = !state.quranBookmarksOnly; render(); });
-      const fontDec = document.getElementById('font-dec');
-      if (fontDec) fontDec.addEventListener('click', () => { state.quranFontSize = Math.max(18, state.quranFontSize - 2); persist(); render(); });
-      const fontInc = document.getElementById('font-inc');
-      if (fontInc) fontInc.addEventListener('click', () => { state.quranFontSize = Math.min(40, state.quranFontSize + 2); persist(); render(); });
-
+      main.querySelectorAll('[data-tafsir-ayah]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [sNum, aNo] = btn.dataset.tafsirAyah.split(':').map(Number);
+          toggleAyahTafsir(sNum, aNo);
+        });
+      });
       main.querySelectorAll('[data-bookmark]').forEach(btn => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.bookmark;
@@ -2270,7 +2449,7 @@
           const [sNum, aNo] = btn.dataset.copyAyah.split(':').map(Number);
           const s = QURAN_DATA.find(x => x.num === sNum);
           const a = s && s.ayahs.find(x => x.no === aNo);
-          if (a) copyText(`${a.ar}\n${a.bn}\n— ${s.nameBn}, আয়াত ${a.no}`);
+          if (a) copyText(`${a.ar}\nউচ্চারণ: ${a.pron}\nঅনুবাদ: ${a.bn}\n— ${s.nameBn}, আয়াত ${a.no}`);
         });
       });
 
@@ -2444,12 +2623,20 @@
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.dataset.tab === 'quran' && state.activeTab === 'quran') {
+          backToSurahMenu();
+          return;
+        }
         state.activeTab = btn.dataset.tab;
         render();
       });
     });
 
     window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.activeTab === 'quran' && (state.quranView === 'detail' || state.quranBookmarksOnly)) {
+        backToSurahMenu();
+        return;
+      }
       if (state.activeTab === 'tasbih' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
         e.preventDefault();
         incrementTasbih();
