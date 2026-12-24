@@ -1110,6 +1110,10 @@
       playingSurahNum: null,
       playingAyahNo: null,
       isAudioPaused: false,
+      playingFullSurahMode: false,
+      playingRepeatCurrent: 1,
+      playingRepeatTotal: 1,
+      ayahRepeatMap: saved.ayahRepeatMap || {},
       openTafsirKey: null,
       tafsirCache: {},
       // Dua state
@@ -1153,6 +1157,7 @@
           showAr: state.showAr,
           showPron: state.showPron,
           markedSurahs: state.markedSurahs,
+          ayahRepeatMap: state.ayahRepeatMap,
           showTrans: state.showTrans,
           bookmarks: state.bookmarks,
           lastReadSurah: state.lastReadSurah,
@@ -1516,6 +1521,22 @@
       setTimeout(() => scrollToAyahInContainer(ayahNo, true), 30);
     }
 
+    function getAyahRepeatCount(surahNum, ayahNo) {
+      const val = parseInt(state.ayahRepeatMap[`${surahNum}:${ayahNo}`], 10);
+      return Number.isFinite(val) && val >= 1 ? Math.min(99, val) : 1;
+    }
+
+    function setAyahRepeatCount(key, val) {
+      const n = Math.max(1, Math.min(99, parseInt(val, 10) || 1));
+      if (n === 1) delete state.ayahRepeatMap[key];
+      else state.ayahRepeatMap[key] = n;
+      if (state.playingSurahNum && state.playingAyahNo && `${state.playingSurahNum}:${state.playingAyahNo}` === key) {
+        state.playingRepeatTotal = n;
+      }
+      persist();
+      return n;
+    }
+
     function stopQuranAudio() {
       if (quranAudio) {
         try { quranAudio.onended = null; quranAudio.onerror = null; quranAudio.pause(); } catch {}
@@ -1529,6 +1550,9 @@
       state.playingSurahNum = null;
       state.playingAyahNo = null;
       state.isAudioPaused = false;
+      state.playingFullSurahMode = false;
+      state.playingRepeatCurrent = 1;
+      state.playingRepeatTotal = 1;
     }
 
     function togglePlayFullSurah(surahNum) {
@@ -1548,10 +1572,10 @@
         return;
       }
       const first = s.ayahs[0];
-      playAyahAudio(surahNum, first.no, first.globalNo, true);
+      playAyahAudio(surahNum, first.no, first.globalNo, true, true);
     }
 
-    function playAyahAudio(surahNum, ayahNo, globalNo, forceStart) {
+    function playAyahAudio(surahNum, ayahNo, globalNo, forceStart, fullSurahMode) {
       if (!forceStart && state.playingGlobalNo === globalNo && quranAudio) {
         if (state.isAudioPaused) {
           state.isAudioPaused = false;
@@ -1565,11 +1589,16 @@
         }
         return;
       }
+      const repeatTotal = getAyahRepeatCount(surahNum, ayahNo);
+      const keepFullMode = Boolean(fullSurahMode);
       stopQuranAudio();
       state.playingGlobalNo = globalNo;
       state.playingSurahNum = surahNum;
       state.playingAyahNo = ayahNo;
       state.isAudioPaused = false;
+      state.playingFullSurahMode = keepFullMode;
+      state.playingRepeatCurrent = 1;
+      state.playingRepeatTotal = repeatTotal;
       state.activeAyahNo = ayahNo;
       state.lastReadSurah = surahNum;
       state.lastReadAyah = ayahNo;
@@ -1585,8 +1614,8 @@
       const nextAyah = (s && idx >= 0 && idx + 1 < s.ayahs.length) ? s.ayahs[idx + 1] : null;
       const urls = getAudioUrls(surahNum, ayahNo, globalNo);
 
-      // Preload next ayah for gapless continuous Surah playback
-      if (nextAyah) {
+      // Preload next ayah when advancing continuously
+      if (nextAyah && (keepFullMode || repeatTotal === 1)) {
         try {
           quranPreloadAudio = new Audio();
           quranPreloadAudio.preload = 'auto';
@@ -1601,8 +1630,30 @@
           quranAudio = aud;
           aud.onended = () => {
             if (state.playingGlobalNo !== globalNo) return;
+            // Re-check latest repeat count configured for this ayah
+            const targetRepeats = getAyahRepeatCount(surahNum, ayahNo);
+            state.playingRepeatTotal = targetRepeats;
+            if (state.playingRepeatCurrent < targetRepeats) {
+              state.playingRepeatCurrent += 1;
+              render();
+              try {
+                aud.currentTime = 0;
+                aud.play().catch(() => { stopQuranAudio(); render(); });
+              } catch {
+                stopQuranAudio();
+                render();
+              }
+              return;
+            }
+            // If user picked repeat > 1 directly on an individual ayah, stop cleanly after finishing all N repeats
+            if (!state.playingFullSurahMode && targetRepeats > 1) {
+              stopQuranAudio();
+              showToast(`আয়াত ${toBnNum(ayahNo)} — ${toBnNum(targetRepeats)} বার তিলাওয়াত সম্পন্ন হয়েছে`);
+              render();
+              return;
+            }
             if (nextAyah) {
-              playAyahAudio(surahNum, nextAyah.no, nextAyah.globalNo, true);
+              playAyahAudio(surahNum, nextAyah.no, nextAyah.globalNo, true, state.playingFullSurahMode);
             } else {
               stopQuranAudio();
               showToast(`${s ? s.nameBn : 'সূরা'} সম্পূর্ণ তিলাওয়াত শেষ হয়েছে`);
@@ -1723,6 +1774,10 @@
       const tafsirOpen = state.openTafsirKey === key;
       const tafsirObj = state.tafsirCache[key];
       const isActiveAyah = !showSurahBadge && state.activeAyahNo === a.no;
+      const repCount = getAyahRepeatCount(a.surah.num, a.no);
+      const playProgressLabel = (isPlaying && state.playingRepeatTotal > 1)
+        ? `${state.isAudioPaused ? '⏸ বিরতি' : '🔊 চলছে'} (${toBnNum(state.playingRepeatCurrent)}/${toBnNum(state.playingRepeatTotal)})`
+        : (state.isAudioPaused ? '⏸ বিরতি' : '🔊 চলছে');
       return `
         <article id="ayah-card-${a.no}" class="ayah-anchor p-4 rounded-2xl bg-[var(--content)] border ${(isPlaying || isActiveAyah) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1733,8 +1788,15 @@
               <span class="text-xs text-[var(--muted-foreground)]">পারা ${toBnNum(a.juz)}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              ${isPlaying ? `<span class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold">${state.isAudioPaused ? '⏸ বিরতি' : '🔊 চলছে'}</span>` : ''}
-              <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="এই আয়াত থেকে শুনুন">
+              ${isPlaying ? `<span class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums">${playProgressLabel}</span>` : ''}
+              <div class="flex items-center rounded-lg border ${repCount > 1 ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)] bg-[var(--card)]'} px-1 py-0.5 text-xs" title="এই আয়াত কতবার রিপিট করে শুনবেন (১–৯৯)">
+                <span class="px-1 select-none" aria-hidden="true">🔁</span>
+                <button data-rep-step="${key}:-1" type="button" aria-label="রিপিট কমান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">−</button>
+                <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" class="w-8 text-center bg-transparent font-bold tabular-nums focus:outline-none" style="width:2.1rem;text-align:center;" />
+                <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">+</button>
+                <span class="pr-1 text-[var(--muted-foreground)]">বার</span>
+              </div>
+              <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="এই আয়াত শুনুন">
                 ${isPlaying ? (state.isAudioPaused ? '▶ চালু' : '⏸ বিরতি') : '▶ শুনুন'}
               </button>
               <button data-tafsir-ayah="${key}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${tafsirOpen ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="আয়াতের ব্যাখ্যা">
@@ -2647,7 +2709,28 @@
       main.querySelectorAll('[data-play-ayah]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [sNum, aNo, gNo] = btn.dataset.playAyah.split(':').map(Number);
-          playAyahAudio(sNum, aNo, gNo, false);
+          playAyahAudio(sNum, aNo, gNo, false, false);
+        });
+      });
+      main.querySelectorAll('[data-rep-input]').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const key = e.target.dataset.repInput;
+          const n = setAyahRepeatCount(key, e.target.value);
+          e.target.value = n;
+          showToast(`রিপিট সেট করা হয়েছে: ${toBnNum(n)} বার`);
+          render();
+        });
+      });
+      main.querySelectorAll('[data-rep-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const parts = btn.dataset.repStep.split(':');
+          const key = `${parts[0]}:${parts[1]}`;
+          const delta = Number(parts[2]);
+          const cur = getAyahRepeatCount(Number(parts[0]), Number(parts[1]));
+          const next = setAyahRepeatCount(key, cur + delta);
+          const inp = main.querySelector(`[data-rep-input="${key}"]`);
+          if (inp) inp.value = next;
+          render();
         });
       });
       main.querySelectorAll('[data-tafsir-ayah]').forEach(btn => {
