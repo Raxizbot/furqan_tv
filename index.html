@@ -1482,17 +1482,38 @@
       ];
     }
 
-    function scrollToPlayingAyah(ayahNo) {
-      requestAnimationFrame(() => {
-        const card = document.getElementById(`ayah-card-${ayahNo}`);
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function scrollToAyahInContainer(ayahNo, centerBlock, preserveRailScroll) {
+      const sc = document.getElementById('main-scroll');
+      const card = document.getElementById(`ayah-card-${ayahNo}`);
+      const rail = document.querySelector('.ayah-rail-sticky');
+      if (rail) {
+        if (typeof preserveRailScroll === 'number') {
+          rail.scrollTop = preserveRailScroll;
         }
-        const railBtn = document.querySelector(`[data-jump-ayah="${ayahNo}"]`);
+        const railBtn = rail.querySelector(`[data-jump-ayah="${ayahNo}"]`);
         if (railBtn) {
-          railBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          const btnTop = railBtn.offsetTop;
+          const btnBottom = btnTop + railBtn.offsetHeight;
+          if (btnTop < rail.scrollTop + 40 || btnBottom > rail.scrollTop + rail.clientHeight - 20) {
+            rail.scrollTop = Math.max(0, btnTop - Math.floor(rail.clientHeight / 2) + Math.floor(railBtn.offsetHeight / 2));
+          }
         }
-      });
+      }
+      if (sc && card) {
+        const subBar = document.querySelector('.surah-sticky-bar');
+        const barH = subBar ? Math.ceil(subBar.getBoundingClientRect().height) : 56;
+        const scRect = sc.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const relTop = sc.scrollTop + (cardRect.top - scRect.top);
+        const targetTop = centerBlock
+          ? relTop - Math.max(barH + 12, Math.floor((sc.clientHeight - cardRect.height) / 3))
+          : relTop - (barH + 12);
+        sc.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      }
+    }
+
+    function scrollToPlayingAyah(ayahNo) {
+      setTimeout(() => scrollToAyahInContainer(ayahNo, true), 30);
     }
 
     function stopQuranAudio() {
@@ -1660,6 +1681,8 @@
     }
 
     function jumpToAyah(ayahNo) {
+      const prevRail = document.querySelector('.ayah-rail-sticky');
+      const prevRailScroll = prevRail ? prevRail.scrollTop : 0;
       state.activeAyahNo = ayahNo;
       state.lastReadAyah = ayahNo;
       if (ayahNo > state.quranVisibleCount) {
@@ -1667,16 +1690,7 @@
       }
       persist();
       render();
-      requestAnimationFrame(() => {
-        const card = document.getElementById(`ayah-card-${ayahNo}`);
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        const railBtn = document.querySelector(`[data-jump-ayah="${ayahNo}"]`);
-        if (railBtn) {
-          railBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
+      setTimeout(() => scrollToAyahInContainer(ayahNo, false, prevRailScroll), 20);
     }
 
     function backToSurahMenu() {
