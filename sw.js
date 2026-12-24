@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furkan-tv-pwa-v1';
+const CACHE_NAME = 'furkan-tv-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,16 +26,18 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  const isLocal = url.origin === self.location.origin;
+  const isGovPron = url.origin === 'https://www.quran.gov.bd' && url.pathname.startsWith('/quran/bengaliP/');
+  if (!isLocal && !isGovPron) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') return response;
+        if (!response || (response.status !== 200 && response.type !== 'opaque')) return response;
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         return response;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => isLocal ? caches.match('./index.html') : new Response('', { status: 504 }));
     })
   );
 });

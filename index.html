@@ -1070,7 +1070,6 @@
       showPron: saved.showPron !== undefined ? saved.showPron : true,
       showTrans: saved.showTrans !== undefined ? saved.showTrans : true,
       showSurahDesc: true,
-      quranGovMode: saved.quranGovMode || false,
       bookmarks: saved.bookmarks || [],
       markedSurahs: saved.markedSurahs || [],
       quranMarkedOnly: false,
@@ -1119,7 +1118,6 @@
           showAr: state.showAr,
           showPron: state.showPron,
           markedSurahs: state.markedSurahs,
-          quranGovMode: state.quranGovMode,
           showTrans: state.showTrans,
           bookmarks: state.bookmarks,
           lastReadSurah: state.lastReadSurah,
@@ -1552,8 +1550,8 @@
       render();
     }
 
-    function getQuranGovKeys(surahNum, ayahNo) {
-      // quran.gov.bd uses Indo-Pak numbering on Surah Al-Fatihah:
+    function getQuranGovPronKeys(surahNum, ayahNo) {
+      // Official quran.gov.bd Indo-Pak numbering on Surah Al-Fatihah:
       // 1:1 (Bismillah) -> 1-0, 1:2..1:6 -> 1-1..1-5, 1:7 -> [1-6, 1-7]
       if (surahNum === 1) {
         if (ayahNo === 1) return ['1-0'];
@@ -1563,11 +1561,17 @@
       return [`${surahNum}-${ayahNo}`];
     }
 
-    function renderQuranGovImg(folder, surahNum, ayahNo, altText, alignRight) {
-      const keys = getQuranGovKeys(surahNum, ayahNo);
+    function renderQuranGovPron(surahNum, ayahNo, fallbackText) {
+      const keys = getQuranGovPronKeys(surahNum, ayahNo);
       return `
-        <div class="rounded-xl p-2.5 border border-[var(--border)] overflow-x-auto ${alignRight ? 'text-right' : 'text-left'}" style="background:#ffffff;">
-          ${keys.map(k => `<img src="https://www.quran.gov.bd/quran/${folder}/${surahNum}/${k}.png" alt="${escapeHtml(altText)}" loading="lazy" style="max-width:100%;height:auto;display:${alignRight ? 'inline-block' : 'block'};margin-bottom:4px;" onerror="this.style.display='none';this.parentElement.nextElementSibling?.classList.remove('hidden');" />`).join('')}
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs text-[var(--success)] font-semibold">উচ্চারণ (quran.gov.bd):</strong>
+          </div>
+          <div class="rounded-lg px-2.5 py-2 overflow-x-auto" style="background:#ffffff;">
+            ${keys.map(k => `<img src="https://www.quran.gov.bd/quran/bengaliP/${surahNum}/${k}.png" alt="${escapeHtml(fallbackText)}" loading="lazy" style="max-width:100%;height:auto;display:block;margin-bottom:2px;" onerror="this.style.display='none';var fb=this.closest('.bg-\[var\(--card\)\]')?.querySelector('.pron-fallback');if(fb){fb.classList.remove('hidden');this.parentElement.style.display='none';}" />`).join('')}
+          </div>
+          <p class="pron-fallback hidden text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${fallbackText}</p>
         </div>
       `;
     }
@@ -1602,15 +1606,9 @@
               </button>
             </div>
           </div>
-          ${state.showAr ? (state.quranGovMode
-            ? `${renderQuranGovImg('arabic', a.surah.num, a.no, a.ar, true)}<p class="hidden arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>`
-            : `<p class="arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>`) : ''}
-          ${state.showPron ? (state.quranGovMode
-            ? `<div class="space-y-1"><span class="text-xs font-semibold text-[var(--success)]">বাংলা প্রতিবর্ণায়ন (quran.gov.bd):</span>${renderQuranGovImg('bengaliP', a.surah.num, a.no, a.pron, false)}<p class="hidden text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2"><strong class="text-[var(--success)] font-semibold">উচ্চারণ:</strong> ${a.pron}</p></div>`
-            : `<p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2"><strong class="text-[var(--success)] font-semibold">উচ্চারণ:</strong> ${a.pron}</p>`) : ''}
-          ${state.showTrans ? (state.quranGovMode
-            ? `<div class="space-y-1"><span class="text-xs font-semibold text-[var(--muted-foreground)]">বাংলা অনুবাদ (quran.gov.bd):</span>${renderQuranGovImg('bengaliT', a.surah.num, a.no, a.bn, false)}<p class="hidden text-sm leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--muted-foreground)] font-semibold">অনুবাদ:</strong> ${a.bn}</p></div>`
-            : `<p class="text-sm leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--muted-foreground)] font-semibold">অনুবাদ:</strong> ${a.bn}</p>`) : ''}
+          ${state.showAr ? `<p class="arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>` : ''}
+          ${state.showPron ? renderQuranGovPron(a.surah.num, a.no, a.pron) : ''}
+          ${state.showTrans ? `<p class="text-sm leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--muted-foreground)] font-semibold">অনুবাদ:</strong> ${a.bn}</p>` : ''}
           ${tafsirOpen ? `
             <div class="p-3 rounded-xl emerald-tint border border-[var(--success)] text-xs leading-relaxed space-y-1">
               <p class="font-bold text-[var(--success)]">📖 তাফসীর ও ব্যাখ্যা (আহসানুল বায়ান)</p>
@@ -1653,7 +1651,6 @@
                 <button data-mark-surah="${currentSurah.num}" type="button" class="mark-btn px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="সূরা মার্ক করুন">
                   ${isMarked ? '★ মার্ক করা' : '☆ মার্ক'}
                 </button>
-                <button id="toggle-gov-mode" type="button" title="ধর্ম বিষয়ক মন্ত্রণালয় (quran.gov.bd) অনুমোদিত প্রতিবর্ণায়ন ও আরবি (অনলাইন)" class="px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.quranGovMode ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">🏛️ quran.gov.bd</button>
                 <button id="toggle-ar" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showAr ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_ar')}</button>
                 <button id="toggle-pron" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
                 <button id="toggle-trans" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
@@ -1674,7 +1671,7 @@
                 ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
                   <div class="pt-2 space-y-0.5">
                     <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
-                    ${state.showPron ? `<p class="text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিসমিল্লাহির রাহমানির রাহীম'}</p>` : ''}
+                    ${state.showPron ? `<div class="inline-block rounded-lg px-2.5 py-1.5 mt-1" style="background:#ffffff;"><img src="https://www.quran.gov.bd/quran/bengaliP/1/1-0.png" alt="বিসমিল্লাহির রাহমানির রাহীম" style="max-width:100%;height:auto;display:block;" onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling?.classList.remove('hidden');" /></div><p class="hidden text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিসমিল্লাহির রাহমানির রাহীম'}</p>` : ''}
                   </div>
                 ` : ''}
               </div>
@@ -2428,13 +2425,6 @@
           render();
         });
       }
-      const toggleGov = document.getElementById('toggle-gov-mode');
-      if (toggleGov) toggleGov.addEventListener('click', () => {
-        state.quranGovMode = !state.quranGovMode;
-        persist();
-        showToast(state.quranGovMode ? '🏛️ সরকারি প্রতিবর্ণায়ন (quran.gov.bd) চালু হয়েছে' : 'অফলাইন ইউনিকোড মোড চালু হয়েছে');
-        render();
-      });
       const toggleAr = document.getElementById('toggle-ar');
       if (toggleAr) toggleAr.addEventListener('click', () => { state.showAr = !state.showAr; persist(); render(); });
       const togglePron = document.getElementById('toggle-pron');
