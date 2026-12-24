@@ -1550,32 +1550,6 @@
       render();
     }
 
-    function getQuranGovPronKeys(surahNum, ayahNo) {
-      // Official quran.gov.bd Indo-Pak numbering on Surah Al-Fatihah:
-      // 1:1 (Bismillah) -> 1-0, 1:2..1:6 -> 1-1..1-5, 1:7 -> [1-6, 1-7]
-      if (surahNum === 1) {
-        if (ayahNo === 1) return ['1-0'];
-        if (ayahNo >= 2 && ayahNo <= 6) return [`1-${ayahNo - 1}`];
-        if (ayahNo === 7) return ['1-6', '1-7'];
-      }
-      return [`${surahNum}-${ayahNo}`];
-    }
-
-    function renderQuranGovPron(surahNum, ayahNo, fallbackText) {
-      const keys = getQuranGovPronKeys(surahNum, ayahNo);
-      return `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <strong class="text-xs text-[var(--success)] font-semibold">উচ্চারণ (quran.gov.bd):</strong>
-          </div>
-          <div class="rounded-lg px-2.5 py-2 overflow-x-auto" style="background:#ffffff;">
-            ${keys.map(k => `<img src="https://www.quran.gov.bd/quran/bengaliP/${surahNum}/${k}.png" alt="${escapeHtml(fallbackText)}" loading="lazy" style="max-width:100%;height:auto;display:block;margin-bottom:2px;" onerror="this.style.display='none';var fb=this.closest('.bg-\[var\(--card\)\]')?.querySelector('.pron-fallback');if(fb){fb.classList.remove('hidden');this.parentElement.style.display='none';}" />`).join('')}
-          </div>
-          <p class="pron-fallback hidden text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${fallbackText}</p>
-        </div>
-      `;
-    }
-
     function renderAyahCard(a, showSurahBadge) {
       const key = `${a.surah.num}:${a.no}`;
       const isSaved = state.bookmarks.includes(key);
@@ -1607,7 +1581,11 @@
             </div>
           </div>
           ${state.showAr ? `<p class="arabic-text text-right" style="font-size: ${state.quranFontSize}px">${a.ar}</p>` : ''}
-          ${state.showPron ? renderQuranGovPron(a.surah.num, a.no, a.pron) : ''}
+          ${state.showPron ? `
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+              <strong class="text-[var(--success)] font-semibold">উচ্চারণ:</strong> ${a.pron}
+            </p>
+          ` : ''}
           ${state.showTrans ? `<p class="text-sm leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--muted-foreground)] font-semibold">অনুবাদ:</strong> ${a.bn}</p>` : ''}
           ${tafsirOpen ? `
             <div class="p-3 rounded-xl emerald-tint border border-[var(--success)] text-xs leading-relaxed space-y-1">
@@ -1671,7 +1649,7 @@
                 ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
                   <div class="pt-2 space-y-0.5">
                     <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
-                    ${state.showPron ? `<div class="inline-block rounded-lg px-2.5 py-1.5 mt-1" style="background:#ffffff;"><img src="https://www.quran.gov.bd/quran/bengaliP/1/1-0.png" alt="বিসমিল্লাহির রাহমানির রাহীম" style="max-width:100%;height:auto;display:block;" onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling?.classList.remove('hidden');" /></div><p class="hidden text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিসমিল্লাহির রাহমানির রাহীম'}</p>` : ''}
+                    ${state.showPron ? `<p class="text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিছমিল্লাহির রাহমানির রাহিম।'}</p>` : ''}
                   </div>
                 ` : ''}
               </div>
