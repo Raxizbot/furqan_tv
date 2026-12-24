@@ -306,7 +306,12 @@
     .top-20 { top: 4.75rem; }
     .w-14 { width: 3.5rem; }
     .max-h-\[74vh\] { max-height: 74vh; }
-    .ayah-anchor { scroll-margin-top: 5.5rem; }
+    .top-0 { top: 0; }
+    .z-40 { z-index: 40; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .surah-sticky-bar { top: calc(var(--chrome-h, 124px) + 6px); }
+    .ayah-rail-sticky { top: calc(var(--chrome-h, 124px) + 66px); max-height: calc(100vh - var(--chrome-h, 124px) - 84px); }
+    .ayah-anchor { scroll-margin-top: calc(var(--chrome-h, 124px) + 74px); }
     .ayah-rail-btn { transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease; }
     .ayah-rail-btn:active { transform: scale(0.94); }
     @media (min-width: 640px) {
@@ -335,8 +340,9 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
-  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 pb-5 space-y-4">
 
+    <div id="top-chrome" class="sticky top-0 z-40 bg-[var(--background)] pt-2 pb-2 space-y-2 border-b border-[var(--border)]">
     <!-- Top Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -400,6 +406,7 @@
         <span>🧭</span><span data-i18n="tab_tools">যাকাত, কিবলা ও ৯৯ নাম</span>
       </button>
     </nav>
+    </div>
 
     <!-- Main View Container -->
     <main id="main-content" class="min-w-0"></main>
@@ -1652,7 +1659,7 @@
         return `
           <div class="tab-panel space-y-4">
             <!-- Sticky Top Back & Reader Controls Bar -->
-            <div class="sticky top-2 z-30 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-2">
+            <div class="sticky surah-sticky-bar z-30 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2.5 sm:p-3 shadow-lg flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <button id="quran-back-btn" type="button" class="px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer flex items-center gap-1 shrink-0">
                   ← সূরা তালিকা
@@ -1677,7 +1684,7 @@
             <!-- Two-Pane Detail Layout: Left Ayah Number Rail + Right Surah Reader -->
             <div class="flex items-start gap-2.5 sm:gap-3 min-w-0">
               <!-- Left Sticky Ayah Number Column (1..N) -->
-              <aside aria-label="আয়াত নম্বর তালিকা" class="sticky top-20 w-14 sm:w-16 shrink-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 flex flex-col gap-1 max-h-[74vh] overflow-y-auto no-scrollbar">
+              <aside aria-label="আয়াত নম্বর তালিকা" class="sticky ayah-rail-sticky w-14 sm:w-16 shrink-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 flex flex-col gap-1 overflow-y-auto no-scrollbar">
                 <div class="text-center py-1 border-b border-[var(--border)]">
                   <span class="block text-xs font-bold text-[var(--success)]">আয়াত</span>
                   <span class="block text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(allAyahs.length)}</span>
@@ -2340,6 +2347,14 @@
     /* =========================================================================
        8. MASTER RENDER & EVENT DELEGATION
        ========================================================================= */
+    function syncChromeHeight() {
+      const el = document.getElementById('top-chrome');
+      if (el) {
+        document.documentElement.style.setProperty('--chrome-h', Math.ceil(el.getBoundingClientRect().height) + 'px');
+      }
+    }
+    window.addEventListener('resize', syncChromeHeight);
+
     function render() {
       initHeader();
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -2357,6 +2372,7 @@
 
       attachViewListeners();
       updateLiveCountdown();
+      syncChromeHeight();
     }
 
     function incrementTasbih() {
