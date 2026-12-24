@@ -346,6 +346,10 @@
     .tab-panel {
       animation: fadeSlide 0.2s ease-out;
     }
+
+    input.rep-num-input::-webkit-outer-spin-button,
+    input.rep-num-input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+    input.rep-num-input { -moz-appearance: textfield; appearance: textfield; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -1800,7 +1804,7 @@
                   <span>রিসেট</span>
                 </button>
                 <button data-rep-step="${key}:-1" type="button" aria-label="রিপিট কমান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">−</button>
-                <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" class="w-8 text-center bg-transparent font-bold tabular-nums focus:outline-none" style="width:2.1rem;text-align:center;" />
+                <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" inputmode="numeric" class="rep-num-input w-8 text-center bg-transparent font-bold tabular-nums focus:outline-none" style="width:2.1rem;text-align:center;" />
                 <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">+</button>
                 <span class="pl-0.5 text-[var(--muted-foreground)]">বার</span>
               </div>
