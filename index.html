@@ -1788,13 +1788,21 @@
               <span class="text-xs text-[var(--muted-foreground)]">পারা ${toBnNum(a.juz)}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              ${isPlaying ? `<span class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums">${playProgressLabel}</span>` : ''}
-              <div class="flex items-center rounded-lg border ${repCount > 1 ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)] bg-[var(--card)]'} px-1 py-0.5 text-xs" title="এই আয়াত কতবার রিপিট করে শুনবেন (১–৯৯)">
-                <span class="px-1 select-none" aria-hidden="true">🔁</span>
+              ${isPlaying ? `<span data-play-badge="${key}" class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums">${playProgressLabel}</span>` : ''}
+              <div data-rep-box="${key}" class="flex items-center gap-0.5 rounded-lg border ${repCount > 1 ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)] bg-[var(--card)]'} px-1.5 py-0.5 text-xs" title="এই আয়াত কতবার রিপিট করে শুনবেন (১–৯৯)">
+                <button data-rep-reset="${key}" type="button" title="রিপিট ১-এ রিসেট করুন" aria-label="রিসেট" class="flex items-center gap-1 pr-1.5 mr-0.5 border-r border-[var(--border)] cursor-pointer text-[var(--success)] font-semibold" style="border-right:1px solid var(--border);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 2l4 4-4 4"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <path d="M7 22l-4-4 4-4"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                  </svg>
+                  <span>রিসেট</span>
+                </button>
                 <button data-rep-step="${key}:-1" type="button" aria-label="রিপিট কমান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">−</button>
                 <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" class="w-8 text-center bg-transparent font-bold tabular-nums focus:outline-none" style="width:2.1rem;text-align:center;" />
                 <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="px-1.5 py-0.5 font-bold cursor-pointer hover:text-[var(--success)]">+</button>
-                <span class="pr-1 text-[var(--muted-foreground)]">বার</span>
+                <span class="pl-0.5 text-[var(--muted-foreground)]">বার</span>
               </div>
               <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="এই আয়াত শুনুন">
                 ${isPlaying ? (state.isAudioPaused ? '▶ চালু' : '⏸ বিরতি') : '▶ শুনুন'}
@@ -2712,13 +2720,28 @@
           playAyahAudio(sNum, aNo, gNo, false, false);
         });
       });
+      function syncRepeatBoxDom(key, n) {
+        const inp = main.querySelector(`[data-rep-input="${key}"]`);
+        if (inp) inp.value = n;
+        const box = main.querySelector(`[data-rep-box="${key}"]`);
+        if (box) {
+          box.classList.toggle('border-[var(--success)]', n > 1);
+          box.classList.toggle('emerald-tint', n > 1);
+          box.classList.toggle('border-[var(--border)]', n <= 1);
+          box.classList.toggle('bg-[var(--card)]', n <= 1);
+        }
+        const badge = main.querySelector(`[data-play-badge="${key}"]`);
+        if (badge) {
+          badge.textContent = n > 1
+            ? `${state.isAudioPaused ? '⏸ বিরতি' : '🔊 চলছে'} (${toBnNum(state.playingRepeatCurrent)}/${toBnNum(n)})`
+            : (state.isAudioPaused ? '⏸ বিরতি' : '🔊 চলছে');
+        }
+      }
       main.querySelectorAll('[data-rep-input]').forEach(inp => {
         inp.addEventListener('change', e => {
           const key = e.target.dataset.repInput;
           const n = setAyahRepeatCount(key, e.target.value);
-          e.target.value = n;
-          showToast(`রিপিট সেট করা হয়েছে: ${toBnNum(n)} বার`);
-          render();
+          syncRepeatBoxDom(key, n);
         });
       });
       main.querySelectorAll('[data-rep-step]').forEach(btn => {
@@ -2728,9 +2751,21 @@
           const delta = Number(parts[2]);
           const cur = getAyahRepeatCount(Number(parts[0]), Number(parts[1]));
           const next = setAyahRepeatCount(key, cur + delta);
-          const inp = main.querySelector(`[data-rep-input="${key}"]`);
-          if (inp) inp.value = next;
-          render();
+          syncRepeatBoxDom(key, next);
+        });
+      });
+      main.querySelectorAll('[data-rep-reset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.repReset;
+          const parts = key.split(':').map(Number);
+          const cur = getAyahRepeatCount(parts[0], parts[1]);
+          setAyahRepeatCount(key, 1);
+          if (state.playingSurahNum === parts[0] && state.playingAyahNo === parts[1]) {
+            state.playingRepeatCurrent = 1;
+            state.playingRepeatTotal = 1;
+          }
+          syncRepeatBoxDom(key, 1);
+          if (cur > 1) showToast('রিপিট ১ বারে রিসেট হয়েছে');
         });
       });
       main.querySelectorAll('[data-tafsir-ayah]').forEach(btn => {
