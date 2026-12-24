@@ -303,6 +303,17 @@
     .border-\[var\(--warning\)\] { border-color: var(--warning); }
     .mark-btn { transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease; }
     .mark-btn:active { transform: scale(1.25); }
+    .top-20 { top: 4.75rem; }
+    .w-14 { width: 3.5rem; }
+    .max-h-\[74vh\] { max-height: 74vh; }
+    .ayah-anchor { scroll-margin-top: 5.5rem; }
+    .ayah-rail-btn { transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease; }
+    .ayah-rail-btn:active { transform: scale(0.94); }
+    @media (min-width: 640px) {
+      .sm\:w-16 { width: 4rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+    }
+
 
     .card-hover {
       transition: border-color 0.15s ease, transform 0.15s ease;
@@ -1065,6 +1076,7 @@
       quranQuery: '',
       quranJuz: 0,
       quranVisibleCount: 50,
+      activeAyahNo: 1,
       quranFontSize: saved.quranFontSize || 26,
       showAr: saved.showAr !== undefined ? saved.showAr : true,
       showPron: saved.showPron !== undefined ? saved.showPron : true,
@@ -1518,6 +1530,7 @@
       state.selectedSurahNum = surahNum;
       state.lastReadSurah = surahNum;
       state.lastReadAyah = 1;
+      state.activeAyahNo = 1;
       state.quranView = 'detail';
       state.quranBookmarksOnly = false;
       state.quranVisibleCount = 50;
@@ -1525,6 +1538,26 @@
       persist();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToAyah(ayahNo) {
+      state.activeAyahNo = ayahNo;
+      state.lastReadAyah = ayahNo;
+      if (ayahNo > state.quranVisibleCount) {
+        state.quranVisibleCount = ayahNo + 15;
+      }
+      persist();
+      render();
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`ayah-card-${ayahNo}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const railBtn = document.querySelector(`[data-jump-ayah="${ayahNo}"]`);
+        if (railBtn) {
+          railBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
     }
 
     function backToSurahMenu() {
@@ -1556,8 +1589,9 @@
       const isPlaying = state.playingGlobalNo === a.globalNo;
       const tafsirOpen = state.openTafsirKey === key;
       const tafsirObj = state.tafsirCache[key];
+      const isActiveAyah = !showSurahBadge && state.activeAyahNo === a.no;
       return `
-        <article class="p-4 rounded-2xl bg-[var(--content)] border ${isPlaying ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
+        <article id="ayah-card-${a.no}" class="ayah-anchor p-4 rounded-2xl bg-[var(--content)] border ${(isPlaying || isActiveAyah) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full emerald-pill tabular-nums">
@@ -1640,8 +1674,22 @@
               </div>
             </div>
 
-            <!-- Surah Header Banner + Explanation -->
-            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+            <!-- Two-Pane Detail Layout: Left Ayah Number Rail + Right Surah Reader -->
+            <div class="flex items-start gap-2.5 sm:gap-3 min-w-0">
+              <!-- Left Sticky Ayah Number Column (1..N) -->
+              <aside aria-label="আয়াত নম্বর তালিকা" class="sticky top-20 w-14 sm:w-16 shrink-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 flex flex-col gap-1 max-h-[74vh] overflow-y-auto no-scrollbar">
+                <div class="text-center py-1 border-b border-[var(--border)]">
+                  <span class="block text-xs font-bold text-[var(--success)]">আয়াত</span>
+                  <span class="block text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(allAyahs.length)}</span>
+                </div>
+                ${allAyahs.map(a => {
+                  const active = state.activeAyahNo === a.no;
+                  return `<button data-jump-ayah="${a.no}" type="button" title="আয়াত ${toBnNum(a.no)}-এ যান" class="ayah-rail-btn w-full py-1.5 rounded-xl text-xs font-bold tabular-nums border cursor-pointer text-center ${active ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--success)]'}">${toBnNum(a.no)}</button>`;
+                }).join('')}
+              </aside>
+
+              <!-- Right Surah Content (Banner, Explanation & Ayahs) -->
+              <section class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-5 space-y-4">
               <div class="emerald-tint border border-[var(--border)] rounded-2xl p-4 text-center space-y-1.5">
                 <p class="arabic-text text-3xl font-bold">${currentSurah.nameAr}</p>
                 <h2 class="text-base sm:text-lg font-bold">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (${currentSurah.nameEn})</h2>
@@ -1687,7 +1735,8 @@
                 <button id="quran-back-bottom" class="text-xs px-3.5 py-2 rounded-xl emerald-pill border border-[var(--success)] cursor-pointer font-bold">☰ সকল সূরা</button>
                 ${nextSurah ? `<button data-open-surah="${nextSurah.num}" class="text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">${nextSurah.nameBn} →</button>` : '<span></span>'}
               </div>
-            </section>
+              </section>
+            </div>
           </div>
         `;
       }
@@ -2385,6 +2434,9 @@
           e.stopPropagation();
           toggleMarkSurah(Number(btn.dataset.markSurah));
         });
+      });
+      main.querySelectorAll('[data-jump-ayah]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToAyah(Number(btn.dataset.jumpAyah)));
       });
       const backBtn = document.getElementById('quran-back-btn');
       if (backBtn) backBtn.addEventListener('click', backToSurahMenu);
