@@ -518,7 +518,7 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span data-i18n="tab_hadith">হাদিস</span>
         </button>
         <button data-mob-tab="tasbih" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none"/><circle cx="12" cy="3.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="17.8" cy="6.2" r="1.65" fill="currentColor" stroke="none"/><circle cx="20.2" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="17.8" cy="17.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="20.2" r="1.65" fill="currentColor" stroke="none"/><circle cx="6.2" cy="17.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="3.8" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="6.2" cy="6.2" r="1.65" fill="currentColor" stroke="none"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
         </button>
         <button id="mobile-more-btn" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>আরও</span>
@@ -532,7 +532,7 @@
     <div id="tag-modal" role="dialog" aria-modal="true" aria-label="আয়াত ট্যাগ ব্যবস্থাপনা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
     <div id="share-card-modal" role="dialog" aria-modal="true" aria-label="ইমেজ কার্ড শেয়ার" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
+    <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[4px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
     <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center p-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-4 z-40 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[var(--card)] border border-[var(--success)] text-xs font-bold text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg><span>উপরে</span></button>
     <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
@@ -714,6 +714,8 @@
       volumeOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
       volumeBan: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line x1="22" y1="2" x2="2" y2="22" stroke-width="2.3"/>',
       rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
+      lantern: '<path d="M12 2v3"/><path d="M8 7h8l-1-2H9L8 7z"/><path d="M7 7h10l-1.5 10h-7L7 7z"/><path d="M9 17h6l-1 3h-4l-1-3z"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+      star8: '<rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
       phone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
       plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
       chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -6558,7 +6560,7 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
-                <h2 class="text-base font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>দৈনন্দিন সুন্নাহসমূহ (${toBnNum(SUNNAH_DATA.length)}টি বিভাগ • ${toBnNum(totalItems)}টি সুন্নাহ)</span></h2>
+                <h2 class="text-base font-bold flex items-center gap-1.5">${ico('lantern','w-4 h-4 text-[var(--success)]')}<span>দৈনন্দিন সুন্নাহসমূহ (${toBnNum(SUNNAH_DATA.length)}টি বিভাগ • ${toBnNum(totalItems)}টি সুন্নাহ)</span></h2>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">রাসূলুল্লাহ (ﷺ)-এর দৈনন্দিন জীবনের প্রামাণিক সুন্নাহ, বুকমার্ক, নোট, হাইলাইট ও হাদিস সূত্র</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
@@ -7406,17 +7408,17 @@
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                  <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('flame','w-3.5 h-3.5 text-[var(--warning)]')}<span>স্ট্রিক</span></span>
-                  <strong id="tasbih-streak-val" class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.streak)} দিন</strong>
+                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+                  ${ico('flame','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
+                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">স্ট্রিক</span> <strong id="tasbih-streak-val" class="font-bold tabular-nums">${toBnNum(stats.streak)} দিন</strong></span>
                 </div>
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                  <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>৭ দিনে</span></span>
-                  <strong id="tasbih-week-val" class="text-xs sm:text-sm text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong>
+                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+                  ${ico('calendar','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
+                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">৭ দিনে</span> <strong id="tasbih-week-val" class="font-bold text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong></span>
                 </div>
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                  <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('trophy','w-3.5 h-3.5 text-[var(--warning)]')}<span>সর্বমোট</span></span>
-                  <strong id="tasbih-lifetime-val" class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.lifetime)}</strong>
+                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+                  ${ico('trophy','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
+                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">সর্বমোট</span> <strong id="tasbih-lifetime-val" class="font-bold tabular-nums">${toBnNum(stats.lifetime)}</strong></span>
                 </div>
               </div>
               <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 74px;">
@@ -7745,12 +7747,11 @@
       `;
     }
 
-    /* --- TAB 7: TOOLS (ZAKAT, QIBLA, HIJRI CALENDAR) --- */
+    /* --- TAB 7: TOOLS (ZAKAT, QIBLA) --- */
     function renderTools() {
       const subTabs = [
         { id: 'zakat', icon: ico('coins','w-4 h-4'), label: t('zakat_tab') },
-        { id: 'qibla', icon: ico('compass','w-4 h-4'), label: t('qibla_tab') },
-        { id: 'calendar', icon: ico('calendar','w-4 h-4'), label: t('calendar_tab') }
+        { id: 'qibla', icon: ico('compass','w-4 h-4'), label: t('qibla_tab') }
       ];
       if (!subTabs.some(st => st.id === state.toolsSubTab)) state.toolsSubTab = 'zakat';
 
@@ -7894,44 +7895,61 @@
             </div>
           </section>
         `;
-      } else if (state.toolsSubTab === 'calendar') {
-        const y = state.calYear;
-        const m = state.calMonth;
-        const firstDay = new Date(y, m, 1, 12, 0, 0);
-        const daysInMonth = new Date(y, m + 1, 0).getDate();
-        const startDow = firstDay.getDay();
-        const now = new Date();
-        const isCurMonth = now.getFullYear() === y && now.getMonth() === m;
-        const todayDate = now.getDate();
+      }
 
-        const cells = [];
-        for (let b = 0; b < startDow; b++) cells.push(null);
-        const beedDates = [];
-        const specialDates = [];
-        const hijriSpan = new Set();
+      return `
+        <div class="tab-panel space-y-4">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            ${subTabs.map(st => `
+              <button data-tools-sub="${st.id}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer flex items-center gap-1.5 ${state.toolsSubTab === st.id ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--card)] border-[var(--border)]'}">
+                <span>${st.icon}</span><span>${st.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${inner}
+        </div>
+      `;
+    }
 
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dt = new Date(y, m, d, 12, 0, 0);
-          const h = getHijriParts(dt);
-          const hMonthName = HIJRI_MONTHS_BN[h.month - 1] || '';
-          hijriSpan.add(`${hMonthName} ${toBnNum(h.year)}`);
-          const isBeed = (h.day === 13 || h.day === 14 || h.day === 15);
-          const ev = ISLAMIC_EVENTS_DEF.find(e => e.m === h.month && e.d === h.day) || null;
-          if (isBeed) beedDates.push({ gDay: d, hDay: h.day, hMonthName });
-          if (ev) specialDates.push({ gDay: d, ev });
-          cells.push({
-            gDay: d,
-            hDay: h.day,
-            hMonthName,
-            isToday: isCurMonth && d === todayDate,
-            isBeed,
-            ev,
-            isFri: dt.getDay() === 5
-          });
-        }
+    function renderCalendar() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      const firstDay = new Date(y, m, 1, 12, 0, 0);
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const startDow = firstDay.getDay();
+      const now = new Date();
+      const isCurMonth = now.getFullYear() === y && now.getMonth() === m;
+      const todayDate = now.getDate();
 
-        const wdHeaders = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
-        inner = `
+      const cells = [];
+      for (let b = 0; b < startDow; b++) cells.push(null);
+      const beedDates = [];
+      const specialDates = [];
+      const hijriSpan = new Set();
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(y, m, d, 12, 0, 0);
+        const h = getHijriParts(dt);
+        const hMonthName = HIJRI_MONTHS_BN[h.month - 1] || '';
+        hijriSpan.add(`${hMonthName} ${toBnNum(h.year)}`);
+        const isBeed = (h.day === 13 || h.day === 14 || h.day === 15);
+        const ev = ISLAMIC_EVENTS_DEF.find(e => e.m === h.month && e.d === h.day) || null;
+        if (isBeed) beedDates.push({ gDay: d, hDay: h.day, hMonthName });
+        if (ev) specialDates.push({ gDay: d, ev });
+        cells.push({
+          gDay: d,
+          hDay: h.day,
+          hMonthName,
+          isToday: isCurMonth && d === todayDate,
+          isBeed,
+          ev,
+          isFri: dt.getDay() === 5
+        });
+      }
+
+      const wdHeaders = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+      return `
+        <div class="tab-panel space-y-4">
           <section id="hijri-calendar-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
@@ -7986,19 +8004,6 @@
             </div>
             <p class="text-[11px] text-[var(--muted-foreground)] text-right">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
           </section>
-        `;
-      }
-
-      return `
-        <div class="tab-panel space-y-4">
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            ${subTabs.map(st => `
-              <button data-tools-sub="${st.id}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer flex items-center gap-1.5 ${state.toolsSubTab === st.id ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--card)] border-[var(--border)]'}">
-                <span>${st.icon}</span><span>${st.label}</span>
-              </button>
-            `).join('')}
-          </div>
-          ${inner}
         </div>
       `;
     }
@@ -8007,12 +8012,11 @@
       const q = state.namesQuery.trim().toLowerCase();
       const filteredNames = ASMAUL_HUSNA.map((item, idx) => ({ num: idx + 1, ar: item[0], bn: item[1], meaning: item[2] }))
         .filter(n => !q || n.bn.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.ar.includes(q));
-
       return `
         <div class="tab-panel space-y-3">
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>আল-আসমাউল হুসনা (আল্লাহর ৯৯ নাম)</span></h2>
+              <h2 class="text-base font-bold flex items-center gap-1.5">${ico('star8','w-4 h-4 text-[var(--success)]')}<span>আল-আসমাউল হুসনা (আল্লাহর ৯৯ নাম)</span></h2>
               <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${toBnNum(filteredNames.length)} / ${toBnNum(99)}</span>
             </div>
             <input id="names-search" type="search" value="${escapeHtml(state.namesQuery)}" placeholder="আল্লাহর নাম বা অর্থ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
@@ -9408,30 +9412,31 @@
       if (!m) return;
       const items = [
         { tab: 'dua', icon: 'dua', title: "দু'আ ও যিকির" },
-        { tab: 'sunnah', icon: 'sparkle', title: 'সুন্নাহ (৪০)' },
+        { tab: 'sunnah', icon: 'lantern', title: 'সুন্নাহ (৪০)' },
         { tab: 'amal', icon: 'checkCircle', title: 'আমল ট্র্যাকার' },
-        { tab: 'names', icon: 'sparkle', title: 'আল-আসমাউল হুসনা' },
+        { tab: 'names', icon: 'star8', title: 'আল-আসমাউল হুসনা' },
+        { tab: 'calendar', icon: 'calendar', title: 'হিজরি ক্যালেন্ডার' },
         { tab: 'quit', icon: 'shield', title: 'অভ্যাস ত্যাগ' },
         { tab: 'tools', icon: 'wrench', title: 'টুলস' },
         { tab: 'games', icon: 'gamepad', title: 'ইসলামী গেম' }
       ];
       m.innerHTML = `
-        <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl space-y-3">
-          <div class="flex items-center justify-between gap-2">
+        <div class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-2.5 shadow-2xl space-y-2">
+          <div class="flex items-center justify-between gap-2 px-[4px]">
             <h3 class="text-sm font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>সকল সেকশন</span></h3>
             <button id="mob-more-close" type="button" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs cursor-pointer">✕</button>
           </div>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-x-[4px] gap-y-2">
             ${items.map(it => `
-              <button data-mob-jump="${it.tab}" type="button" class="p-3 rounded-xl border text-left text-xs font-bold flex items-center gap-2 cursor-pointer ${state.activeTab === it.tab ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-                ${ico(it.icon,'w-4 h-4 text-[var(--success)]')}
+              <button data-mob-jump="${it.tab}" type="button" class="px-[4px] py-2.5 rounded-xl border text-left text-xs font-bold flex items-center gap-1.5 cursor-pointer ${state.activeTab === it.tab ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                ${ico(it.icon,'w-4 h-4 text-[var(--success)] shrink-0')}
                 <span class="truncate">${it.title}</span>
               </button>
             `).join('')}
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
-            <button id="mob-more-search" type="button" class="py-2 px-3 rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5')}<span>পুরো অ্যাপে খুঁজুন</span></button>
-            <button id="mob-more-theme" type="button" class="py-2 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)]')}<span>থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
+          <div class="grid grid-cols-2 gap-x-[4px] gap-y-2 pt-2 border-t border-[var(--border)]">
+            <button id="mob-more-search" type="button" class="py-2 px-[4px] rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5 shrink-0')}<span class="truncate">পুরো অ্যাপে খুঁজুন</span></button>
+            <button id="mob-more-theme" type="button" class="py-2 px-[4px] rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)] shrink-0')}<span class="truncate">থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
           </div>
         </div>
       `;
@@ -9748,6 +9753,7 @@
       else if (state.activeTab === 'tasbih') main.innerHTML = renderTasbih();
       else if (state.activeTab === 'amal') main.innerHTML = renderAmal();
       else if (state.activeTab === 'names') main.innerHTML = renderNames();
+      else if (state.activeTab === 'calendar') main.innerHTML = renderCalendar();
       else if (state.activeTab === 'tools') main.innerHTML = renderTools();
       else if (state.activeTab === 'games') main.innerHTML = renderGames();
       else if (state.activeTab === 'quit') main.innerHTML = `<div class="tab-panel space-y-3">${renderQuitTracker()}</div>`;
