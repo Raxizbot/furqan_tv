@@ -593,6 +593,59 @@
       background: var(--warning);
       transform: scale(1);
     }
+    /* Modern Infographic Amal Checklist Sheets */
+    .amal-sheet {
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: var(--content);
+    }
+    .amal-sheet-head {
+      background: color-mix(in srgb, var(--card) 72%, var(--content));
+    }
+    .amal-sheet-prog-track {
+      height: 2px;
+      width: 100%;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .amal-sheet-prog-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .amal-sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 46px;
+      padding: 9px 10px;
+      transition: background-color 0.15s ease;
+    }
+    .amal-sheet-row + .amal-sheet-row {
+      border-top: 1px solid var(--border);
+    }
+    .amal-chk-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2px solid color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+    .amal-sheet-row:hover .amal-chk-circle {
+      border-color: var(--success);
+    }
+    .amal-chk-circle.is-done {
+      border-color: var(--success);
+      background: var(--success);
+      color: var(--primary-foreground);
+    }
     /* --- GLOBAL MINIMUM 14px READABLE FONT SIZE ACROSS THE ENTIRE APP --- */
     .text-xs,
     .text-\[13px\],
@@ -8000,28 +8053,51 @@
                   </section>
                 `;
               }
+              const grpItems = dayItems.filter(i => i.group === grp);
+              const grpDone = grpItems.filter(i => !!dayMap[i.id]).length;
+              const grpPct = grpItems.length ? Math.round((grpDone / grpItems.length) * 100) : 0;
+              const grpIconMap = {
+                'কুরআন ও যিকির': 'book',
+                'সুন্নত ও নফল': 'moon',
+                'আখলাক ও সদকা': 'heart',
+                'জুমুআর বিশেষ আমল': 'sparkle',
+                'ব্যক্তিগত কাস্টম আমল': 'star8'
+              };
+              const grpIcon = grpIconMap[grp] || 'checkCircle';
               return `
-              <section class="bg-[var(--card)] border ${grp === 'জুমুআর বিশেষ আমল' ? 'border-[var(--success)]' : 'border-[var(--border)]'} rounded-2xl p-3 sm:p-4 space-y-2">
-                <h3 class="text-sm font-bold flex items-center justify-between gap-2 px-0.5">
-                  <span>${grp}</span>
-                </h3>
-                <div class="space-y-1.5 sm:space-y-2">
-                  ${dayItems.filter(i => i.group === grp).map(item => {
-                    const checked = !!dayMap[item.id];
-                    const isCustom = String(item.id).startsWith('cam_');
-                    return `
-                      <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-xl border ${checked ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-                        <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
-                          <input type="checkbox" data-amal-id="${item.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-[var(--success)] cursor-pointer shrink-0" />
-                          <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through opacity-80' : ''}">${escapeHtml(item.bn)}</span>
-                        </label>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">+${toBnNum(item.pts)}</span>
-                          ${isCustom ? `<button data-del-custom-amal="${item.id}" type="button" title="কাস্টম আমল মুছুন" class="p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-[var(--muted-foreground)] hover:text-[var(--warning)] cursor-pointer">${ico('trash','w-3.5 h-3.5')}</button>` : ''}
+              <section class="amal-group-card bg-[var(--card)] border ${grp === 'জুমুআর বিশেষ আমল' ? 'border-[var(--success)]' : 'border-[var(--border)]'} rounded-2xl p-2 sm:p-3">
+                <div class="amal-sheet">
+                  <div class="amal-sheet-head px-2.5 py-2.5 flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold flex items-center gap-2 min-w-0">
+                      <span class="w-6 h-6 rounded-lg emerald-tint text-[var(--success)] inline-flex items-center justify-center shrink-0">${ico(grpIcon,'w-3.5 h-3.5')}</span>
+                      <span class="truncate">${grp}</span>
+                    </h3>
+                    <span class="px-2 py-0.5 rounded-lg text-xs font-bold tabular-nums shrink-0 ${grpDone === grpItems.length && grpItems.length > 0 ? 'emerald-pill' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${toBnNum(grpDone)}/${toBnNum(grpItems.length)}</span>
+                  </div>
+                  <div class="amal-sheet-prog-track" aria-hidden="true">
+                    <div class="amal-sheet-prog-fill" style="width:${grpPct}%;"></div>
+                  </div>
+                  <div>
+                    ${grpItems.map(item => {
+                      const checked = !!dayMap[item.id];
+                      const isCustom = String(item.id).startsWith('cam_');
+                      return `
+                        <div class="amal-sheet-row ${checked ? 'fard-row-done' : ''}">
+                          <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none">
+                            <input type="checkbox" data-amal-id="${item.id}" ${checked ? 'checked' : ''} class="sr-only" />
+                            <span class="amal-chk-circle ${checked ? 'is-done' : ''}" aria-hidden="true">
+                              ${checked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                            </span>
+                            <span class="text-sm font-medium leading-snug ${checked ? 'text-[var(--foreground)] opacity-85' : 'text-[var(--foreground)]'}">${escapeHtml(item.bn)}</span>
+                          </label>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-xs px-2 py-0.5 rounded-lg font-bold tabular-nums ${checked ? 'emerald-pill' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">+${toBnNum(item.pts)}</span>
+                            ${isCustom ? `<button data-del-custom-amal="${item.id}" type="button" title="কাস্টম আমল মুছুন" aria-label="কাস্টম আমল মুছুন" class="w-7 h-7 rounded-lg bg-[var(--card)] hover:text-[var(--error)] text-[var(--muted-foreground)] inline-flex items-center justify-center cursor-pointer">${ico('trash','w-3.5 h-3.5')}</button>` : ''}
+                          </div>
                         </div>
-                      </div>
-                    `;
-                  }).join('')}
+                      `;
+                    }).join('')}
+                  </div>
                 </div>
               </section>
             `;
