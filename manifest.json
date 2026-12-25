@@ -1,16 +1,20 @@
 {
-  "name": "Furkan TV (সম্পূর্ণ আল-কুরআন ও ইসলামিক অ্যাপ)",
+  "name": "Furkan TV — আল-কুরআন, হাদিস ও ইসলামী জীবন",
   "short_name": "Furkan TV",
-  "description": "ফুরকান টিভি — সম্পূর্ণ ১১৪ সূরা আল-কুরআন (আরবি ও বাংলা অনুবাদ), অডিও তিলাওয়াত, নামাজের সময়সূচী, দু'আ, হাদিস, তাসবিহ, আমল ট্র্যাকার, যাকাত ও কিবলা।",
+  "description": "সম্পূর্ণ ১১৪ সূরা আল-কুরআন (আরবি, উচ্চারণ, অনুবাদ, তাফসীর ও তিলাওয়াত), ৩৬,১০৩টি সহীহ হাদিস, ৪৮ দু'আ, ৪০ বিভাগ সুন্নাহ, তাসবিহ, আমল ট্র্যাকার, অভ্যাস ত্যাগ, যাকাত, কিবলা, হিজরি ক্যালেন্ডার ও ইসলামী গেম।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#091310",
+  "background_color": "#0b1117",
   "theme_color": "#059669",
   "lang": "bn",
   "dir": "ltr",
-  "categories": ["education", "books", "lifestyle"],
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

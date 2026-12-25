@@ -1,12 +1,21 @@
-const CACHE_NAME = 'furkan-tv-pwa-v3';
+const CACHE_NAME = 'furkan-tv-pwa-v4';
 const ASSETS = [
-  './',
-  './index.html',
-  './quran-data.js',
-  './manifest.json',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png'
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./vendor/tailwindcss.min.js",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./data/quran.js",
+  "./data/quran_extra.js",
+  "./data/bukhari.js",
+  "./data/muslim.js",
+  "./data/abudawud.js",
+  "./data/tirmidhi.js",
+  "./data/nasai.js",
+  "./data/ibnmajah.js",
+  "./data/hadeethenc.js"
 ];
 
 self.addEventListener('install', (event) => {

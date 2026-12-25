@@ -1,17 +1,14 @@
-# Furkan TV (ফুরকান টিভি) — Complete Al-Quran & Islamic Companion PWA
+# Furkan TV (ফুরকান টিভি) — অফলাইন ইসলামিক PWA
 
-**Furkan TV** is a 100% offline-capable Islamic Progressive Web App (PWA) featuring the **complete, verified 114-Surah Al-Quran (6,236 Ayahs)** in Uthmani Arabic script (Tanzil) and Bengali translation (Muhiuddin Khan), along with audio tilawat, Bangladesh district prayer times, Masnun Duas, Sahih Hadiths, Digital Tasbih, Amal Tracker, BDT Zakat Calculator, Qibla Compass, and Asmaul Husna (99 Names of Allah).
+একটি সম্পূর্ণ অফলাইন-সক্ষম বাংলা ইসলামিক প্রগ্রেসিভ ওয়েব অ্যাপ (PWA):
 
-## Included Files
-- `index.html` — Complete Furkan TV app (zero external CSS/JS dependencies, light/dark mode, offline PWA)
-- `quran-data.js` — Verified complete Quran (114 Surahs, 6,236 Ayahs, Uthmani Arabic + Muhiuddin Khan Bangla)
-- `manifest.json` — PWA manifest for Android, iOS & Desktop installation
-- `sw.js` — Offline-first Service Worker
-- `icon.svg`, `icon-192.png`, `icon-512.png` — Furkan TV app icons
-- `.github/workflows/deploy-pages.yml` — Automatic GitHub Pages deployment on every push to `main`
+- **সম্পূর্ণ আল-কুরআন (১১৪ সূরা, ৬,২৩৬ আয়াত):** উসমানী আরবি, বাংলা উচ্চারণ, অনুবাদ তুলনা, তাফসীর, শব্দ-ভিত্তিক অর্থ, তাজউইদ কালার, হিফজ মোড, ৩০ পারা খতমে কুরআন ট্র্যাকার ও ৫ জন কারীর অডিও তিলাওয়াত।
+- **সম্পূর্ণ হাদিস লাইব্রেরি (৩৬,১০৩টি হাদিস):** সিহাহ সিত্তাহ (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, নাসাঈ, ইবনে মাজাহ), HadeethEnc প্রেক্ষাপট ও আরবাঈন নববী।
+- **দৈনন্দিন সুন্নাহ (৪০ বিভাগ • ৩১৭টি সুন্নাহ):** বুকমার্ক, ব্যক্তিগত নোট, হাইলাইট ও সরাসরি মূল হাদিস লিংক।
+- **দু'আ ও যিকির (৪৮টি), তাসবিহ (২৫টি যিকির), আমল ও কাযা ট্র্যাকার।**
+- **ইসলামী টুলস:** যাকাত ক্যালকুলেটর, ৩ডি কিবলা কম্পাস, হিজরি ক্যালেন্ডার, আসমাউল হুসনা (৯৯ নাম) এবং অভ্যাস ত্যাগ ও খরচ নিয়ন্ত্রণ ট্র্যাকার।
+- **ইসলামী গেম (৪টি অফলাইন শিক্ষণীয় গেম):** কুইজ, ৯৯ নাম মেমোরি, সূরা অনুমান ও কুরআনের শব্দ ধাঁধা।
+- **অন্যান্য:** ৬৪ জেলা + অটো GPS নামাজের সময়সূচী, ৩টি থিম (ডার্ক / লাইট / মুসহাফ), গ্লোবাল সার্চ এবং ১০০% অফলাইন সার্ভিস ওয়ার্কার ক্যাশিং।
 
-## Automatic Deployment (GitHub Pages)
-1. Push this repository to GitHub on the `main` branch.
-2. In your GitHub repo, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Every commit pushed to `main` automatically publishes the live Furkan TV app!
-4. To package an Android `.apk`, paste your live GitHub Pages URL into https://www.pwabuilder.com/.
+## মোবাইলে ইনস্টল করার নিয়ম
+GitHub Pages লাইভ লিংকটি মোবাইলের Chrome (Android) বা Safari (iPhone) ব্রাউজারে খুলে **Install App / Add to Home Screen** ট্যাপ করুন।
