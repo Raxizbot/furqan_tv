@@ -4845,8 +4845,7 @@
                   </button>
                   ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold cursor-pointer hover:border-[var(--error)]">⏹</button>` : ''}
                 </div>
-                <p class="arabic-text text-3xl font-bold">${currentSurah.nameAr}</p>
-                <h2 class="text-base sm:text-lg font-bold">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (${currentSurah.nameEn})</h2>
+                <h2 class="text-base sm:text-lg font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
                 <p class="text-xs text-[var(--muted-foreground)]">${currentSurah.meaningBn} • ${currentSurah.typeBn} • মোট আয়াত: ${toBnNum(currentSurah.ayahs.length)} • পারা ${toBnNum(currentSurah.juz)}</p>
                 ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
                   <div class="pt-2 space-y-0.5">
@@ -5038,17 +5037,17 @@
                 <button id="filter-all-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.quranMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">
                   সকল সূরা (${toBnNum(114)})
                 </button>
-                <button id="filter-marked-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.quranMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)]'}">
-                  ★ চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})
+                <button id="filter-marked-surahs" type="button" title="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" aria-label="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.quranMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">
+                  ★
                 </button>
-                <button id="toggle-qbm" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.bookmark}<span>বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})</span>
+                <button id="toggle-qbm" type="button" title="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" aria-label="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
+                  ${UI_ICONS.bookmark}
                 </button>
-                <button id="toggle-qnotes" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.note}<span>আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})</span>
+                <button id="toggle-qnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
+                  ${UI_ICONS.note}
                 </button>
-                <button id="toggle-qthemes" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.tag}<span>বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(QURAN_THEMES.length)})</span>
+                <button id="toggle-qthemes" type="button" title="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(QURAN_THEMES.length)})" aria-label="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(QURAN_THEMES.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
+                  ${UI_ICONS.tag}
                 </button>
                 <button id="toggle-khatam" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.khatamOpen ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
                   ${ico('trophy','w-3.5 h-3.5 text-[var(--success)]')}<span>খতমে কুরআন (${toBnNum((state.khatamJuz || []).length)}/৩০)</span>
