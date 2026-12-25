@@ -263,7 +263,6 @@
         <button id="global-search-btn" type="button" title="পুরো অ্যাপে খুঁজুন (/ বা Ctrl+K)" aria-label="পুরো অ্যাপে খুঁজুন" class="inline-flex items-center gap-1.5 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="hidden sm:inline">খুঁজুন</span></button>
         <button id="theme-toggle" type="button" title="থিম পরিবর্তন (ডার্ক / লাইট / মুসহাফ)" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="hidden sm:inline">ডার্ক</span></button>
         <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium">হানাফি</button>
-        <button id="lang-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium">EN</button>
       </div>
     </header>
 
@@ -2139,7 +2138,7 @@
     }
 
     const state = {
-      lang: saved.lang || 'bn',
+      lang: 'bn',
       theme: saved.theme || 'dark',
       cityId: saved.cityId || 'dhaka',
       gpsCity: saved.gpsCity || null,
@@ -2591,7 +2590,6 @@
 
       document.getElementById('app-title').textContent = t('app_title');
       document.getElementById('mazhab-toggle').textContent = state.mazhab === 'hanafi' ? t('hanafi') : t('shafi');
-      document.getElementById('lang-toggle').textContent = state.lang === 'bn' ? 'EN' : 'বাংলা';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.getAttribute('data-i18n'));
@@ -9940,12 +9938,6 @@ ${h.bn}
 
     document.getElementById('mazhab-toggle').addEventListener('click', () => {
       state.mazhab = state.mazhab === 'hanafi' ? 'shafi' : 'hanafi';
-      persist();
-      render();
-    });
-
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      state.lang = state.lang === 'bn' ? 'en' : 'bn';
       persist();
       render();
     });
