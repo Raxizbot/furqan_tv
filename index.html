@@ -682,6 +682,112 @@
     .heat-lvl-1 { background: color-mix(in srgb, var(--success) 24%, var(--content)); color: var(--foreground); border-color: transparent; }
     .heat-lvl-2 { background: color-mix(in srgb, var(--success) 54%, var(--content)); color: var(--foreground); border-color: transparent; }
     .heat-lvl-3 { background: var(--success); color: var(--primary-foreground); border-color: transparent; }
+    /* Dedicated Login / Account Overlay & Sync Indicators */
+    #auth-screen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--success) 16%, transparent) 0%, transparent 46%),
+        radial-gradient(circle at 86% 88%, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 48%),
+        var(--background);
+    }
+    .auth-card-shell {
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--success) 24%, var(--border));
+      border-radius: 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+    }
+    .auth-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 12px;
+      min-height: 46px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .auth-input-wrap:focus-within {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent);
+    }
+    .auth-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.4;
+      padding: 10px 0;
+    }
+    .auth-input-wrap input::placeholder {
+      color: var(--muted-foreground);
+      opacity: 0.8;
+    }
+    .auth-google-btn {
+      width: 100%;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+    .auth-google-btn:hover {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 9%, var(--content));
+    }
+    .auth-google-btn:active { transform: scale(0.99); }
+    .auth-primary-btn {
+      width: 100%;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--success) 80%, transparent);
+      background: var(--success);
+      color: var(--primary-foreground);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+    .auth-primary-btn:hover { filter: brightness(1.06); }
+    .auth-primary-btn:active { transform: scale(0.99); }
+    .auth-primary-btn:disabled, .auth-google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-seg-btn {
+      flex: 1 1 0%;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .auth-seg-btn.active {
+      background: var(--success);
+      color: var(--primary-foreground);
+    }
+    .auth-seg-btn:not(.active) {
+      color: var(--muted-foreground);
+    }
+    @keyframes authSpin { to { transform: rotate(360deg); } }
+    .auth-spin { animation: authSpin 0.85s linear infinite; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -713,6 +819,7 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
         <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] rounded-xl px-3 py-1.5 hover:text-[var(--success)] cursor-pointer font-semibold transition-colors">হানাফি</button>
+          <button id="account-header-btn" type="button" title="অ্যাকাউন্ট ও লগইন" aria-label="অ্যাকাউন্ট ও লগইন" class="inline-flex items-center gap-1.5 text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] rounded-xl px-2.5 py-1.5 hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-semibold transition-colors max-w-[120px]"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="account-header-label" class="truncate">লগইন</span></button>
         </div>
       </div>
     </header>
@@ -752,6 +859,8 @@
     <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[6px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
     <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center px-[6px] py-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
+    <div id="account-profile-modal" role="dialog" aria-modal="true" aria-label="অ্যাকাউন্ট ও ক্লাউড সিঙ্ক" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.66);backdrop-filter:blur(4px);"></div>
+    <div id="auth-screen-overlay" role="dialog" aria-modal="true" aria-label="ফুরকান টিভি লগইন ও সাইন আপ" class="hidden"></div>
     <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-3 z-40 w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[var(--card)] border border-[var(--success)] text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
     <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
   </div>
@@ -899,6 +1008,12 @@
       arrowRight: '<line x1="5" y1="12" x2="19" y2="12" stroke-width="2.7"/><polyline points="12 5 19 12 12 19" stroke-width="2.7"/>',
       grid9: '<rect x="3" y="3" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="10" y="3" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="17" y="3" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="3" y="10" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="10" y="10" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="17" y="10" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="3" y="17" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="10" y="17" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/><rect x="17" y="17" width="4" height="4" rx="0.9" fill="currentColor" stroke="none"/>',
       wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+      logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+      cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+      refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
     };
     function ico(name, cls = 'w-3.5 h-3.5') {
       const p = SVG_ICON_PATHS[name] || '';
@@ -2775,6 +2890,10 @@
           quitHabits: state.quitHabits,
           quitCravingsWon: state.quitCravingsWon
         }));
+        if (typeof setLocalStateTs === 'function' && (!cloudAuth || !cloudAuth.applyingRemote)) {
+          setLocalStateTs(Date.now());
+          if (typeof scheduleCloudStateSync === 'function') scheduleCloudStateSync(false);
+        }
       } catch {}
     }
 
@@ -9538,14 +9657,22 @@
               </button>
             `).join('')}
           </div>
-          <div class="grid grid-cols-2 gap-x-[6px] gap-y-2 pt-2 border-t border-[var(--border)]">
-            <button id="mob-more-search" type="button" class="py-2 px-[6px] rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5 shrink-0')}<span class="truncate">পুরো অ্যাপে খুঁজুন</span></button>
-            <button id="mob-more-theme" type="button" class="py-2 px-[6px] rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)] shrink-0')}<span class="truncate">থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
+          <div class="pt-2 border-t border-[var(--border)] space-y-2">
+            <button id="mob-more-account" type="button" class="w-full py-2.5 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 cursor-pointer ${cloudAuth.user ? 'emerald-tint border-soft-success text-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+              <span class="flex items-center gap-2 min-w-0">${ico('user','w-4 h-4 text-[var(--success)] shrink-0')}<span class="truncate">${cloudAuth.user ? escapeHtml((cloudAuth.profile && cloudAuth.profile.displayName) || cloudAuth.user.displayName || 'আমার অ্যাকাউন্ট') : 'লগইন / অ্যাকাউন্ট খুলুন'}</span></span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${cloudAuth.user ? 'emerald-pill' : 'bg-[var(--card)] text-[var(--muted-foreground)]'} shrink-0">${cloudAuth.user ? 'সিঙ্ক চালু' : 'ক্লাউড সিঙ্ক'}</span>
+            </button>
+            <div class="grid grid-cols-2 gap-x-[6px] gap-y-2">
+              <button id="mob-more-search" type="button" class="py-2 px-[6px] rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5 shrink-0')}<span class="truncate">পুরো অ্যাপে খুঁজুন</span></button>
+              <button id="mob-more-theme" type="button" class="py-2 px-[6px] rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)] shrink-0')}<span class="truncate">থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
+            </div>
           </div>
         </div>
       `;
       m.classList.remove('hidden');
       const cb = document.getElementById('mob-more-close');
+      const mab = document.getElementById('mob-more-account');
+      if (mab) mab.addEventListener('click', () => { closeMobileMoreModal(); openAccountProfileModal(); });
       const msb = document.getElementById('mob-more-search');
       if (msb) msb.addEventListener('click', () => { closeMobileMoreModal(); openGlobalSearchModal(''); });
       const mtb = document.getElementById('mob-more-theme');
@@ -11507,6 +11634,1086 @@ ${h.bn}
     }
 
 
+    /* =========================================================================
+       ACCOUNT AUTHENTICATION (GOOGLE, EMAIL+PASSWORD, PHONE+PASSWORD) & SYNC
+       ========================================================================= */
+    const FIREBASE_APPLET_CONFIG = {"apiKey": "AIzaSyA_Cjt8fRNyoxiXsRznf4zoGBEA3YmYGEw", "appId": "1:1065792545885:web:96a2f7d3a6e0b4b94e59b4", "authDomain": "sinuous-yew-fc43l.firebaseapp.com", "messagingSenderId": "1065792545885", "projectId": "sinuous-yew-fc43l", "projectNumber": "1065792545885", "storageBucket": "sinuous-yew-fc43l.firebasestorage.app", "version": "2", "firestoreDatabaseId": "furkan-tv-db"};
+    const GUEST_SKIP_KEY = 'furkan_tv_guest_skipped_v1';
+    const STATE_TS_KEY = 'furkan_tv_state_ts_v1';
+
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write',
+    };
+
+    const authUi = {
+      mode: 'login',       // 'login' | 'signup'
+      method: 'phone',     // 'phone' | 'email'
+      showPass: false,
+      showConfirm: false,
+      busy: false,
+      errorMsg: '',
+      infoMsg: '',
+      showOpenBrowserLink: false,
+      nameVal: '',
+      phoneVal: '',
+      emailVal: '',
+      passVal: '',
+      confirmVal: '',
+      profileEditName: false,
+      profileBusy: false,
+    };
+
+    const cloudAuth = {
+      ready: false,
+      offline: false,
+      sdk: null,
+      app: null,
+      auth: null,
+      db: null,
+      user: null,
+      profile: null,
+      syncStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
+      lastSyncMs: 0,
+      hasCloudStateDoc: false,
+      unsubState: null,
+      syncTimer: null,
+      applyingRemote: false,
+    };
+
+    function getLocalStateTs() {
+      try { return Number(localStorage.getItem(STATE_TS_KEY) || 0) || 0; } catch { return 0; }
+    }
+    function setLocalStateTs(ts) {
+      try { localStorage.setItem(STATE_TS_KEY, String(ts)); } catch {}
+    }
+
+    function handleFirestoreError(error, operationType, path) {
+      const u = cloudAuth.auth && cloudAuth.auth.currentUser ? cloudAuth.auth.currentUser : null;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        operationType,
+        path,
+        authInfo: {
+          userId: u ? u.uid : null,
+          email: u ? u.email : null,
+          emailVerified: u ? u.emailVerified : null,
+          isAnonymous: u ? u.isAnonymous : null,
+          tenantId: u ? u.tenantId : null,
+          providerInfo: (u && Array.isArray(u.providerData))
+            ? u.providerData.map(p => ({ providerId: p.providerId, email: p.email }))
+            : [],
+        },
+      };
+      console.error('Firestore Error: ', JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    function normalizePhoneDigits(raw) {
+      const bnDigits = '০১২৩৪৫৬৭৮৯';
+      let s = String(raw || '').trim().replace(/[০-৯]/g, ch => String(bnDigits.indexOf(ch)));
+      s = s.replace(/[\s\-()]/g, '');
+      if (!s) return { ok: false, error: 'অনুগ্রহ করে আপনার ফোন নম্বর লিখুন।' };
+      if (s.startsWith('00')) s = '+' + s.slice(2);
+      if (s.startsWith('+')) {
+        const digits = s.slice(1).replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 15) {
+          return { ok: false, error: 'সঠিক ফোন নম্বর লিখুন (যেমন: 017XXXXXXXX বা +88017XXXXXXXX)।' };
+        }
+        return { ok: true, e164: '+' + digits, digits };
+      }
+      const onlyDigits = s.replace(/\D/g, '');
+      if (onlyDigits.length === 11 && onlyDigits.startsWith('01')) {
+        const full = '880' + onlyDigits.slice(1);
+        return { ok: true, e164: '+' + full, digits: full };
+      }
+      if (onlyDigits.length === 10 && onlyDigits.startsWith('1')) {
+        const full = '880' + onlyDigits;
+        return { ok: true, e164: '+' + full, digits: full };
+      }
+      if (onlyDigits.length >= 10 && onlyDigits.length <= 15) {
+        return { ok: true, e164: '+' + onlyDigits, digits: onlyDigits };
+      }
+      return { ok: false, error: 'সঠিক মোবাইল নম্বর দিন (যেমন: 01712345678)।' };
+    }
+
+    function phoneDigitsToAuthIdentifier(digits) {
+      return `p.${digits}@phone.furkantv.app`;
+    }
+
+    function isSyntheticPhoneEmail(email) {
+      return typeof email === 'string' && /^p\.\d{10,15}@phone\.furkantv\.app$/i.test(email);
+    }
+
+    function formatDisplayIdentity(user, profile) {
+      if (profile && profile.phoneNumber) return profile.phoneNumber;
+      if (user && user.email && isSyntheticPhoneEmail(user.email)) {
+        const m = user.email.match(/^p\.(\d+)@/);
+        return m ? '+' + m[1] : 'ফোন অ্যাকাউন্ট';
+      }
+      if (profile && profile.email) return profile.email;
+      if (user && user.email) return user.email;
+      return 'সাইন-ইন করা অ্যাকাউন্ট';
+    }
+
+    function detectAuthMethod(user, fallbackMethod) {
+      if (fallbackMethod) return fallbackMethod;
+      if (user && Array.isArray(user.providerData) && user.providerData.some(p => p.providerId === 'google.com')) return 'google';
+      if (user && user.email && isSyntheticPhoneEmail(user.email)) return 'phone';
+      return 'email';
+    }
+
+    function authMethodLabelBn(method) {
+      if (method === 'google') return 'Google অ্যাকাউন্ট';
+      if (method === 'phone') return 'ফোন নম্বর ও পাসওয়ার্ড';
+      return 'ইমেইল ও পাসওয়ার্ড';
+    }
+
+    function mapAuthErrorBn(err) {
+      const code = (err && err.code) ? String(err.code) : '';
+      const msg = (err && err.message) ? String(err.message) : '';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return authUi.method === 'phone'
+          ? 'ফোন নম্বর অথবা পাসওয়ার্ড সঠিক নয়। নতুন হলে "নতুন অ্যাকাউন্ট" ট্যাবে রেজিস্ট্রেশন করুন।'
+          : 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়। নতুন হলে "নতুন অ্যাকাউন্ট" ট্যাবে রেজিস্ট্রেশন করুন।';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return authUi.method === 'phone'
+          ? 'এই ফোন নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। অনুগ্রহ করে লগইন করুন।'
+          : 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। অনুগ্রহ করে লগইন করুন।';
+      }
+      if (code === 'auth/invalid-email') return 'সঠিক ইমেইল ঠিকানা লিখুন।';
+      if (code === 'auth/weak-password') return 'পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।';
+      if (code === 'auth/too-many-requests') return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+      if (code === 'auth/network-request-failed') return 'ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ যাচাই করে আবার চেষ্টা করুন।';
+      if (code === 'auth/popup-blocked') return 'ব্রাউজারে পপআপ ব্লক করা আছে। নিচের লিংকে ক্লিক করে নতুন ট্যাবে খুলে লগইন করুন।';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'গুগল লগইন সম্পন্ন হওয়ার আগেই পপআপ বন্ধ হয়েছে।';
+      if (code === 'auth/unauthorized-domain') return 'এই ডোমেইনটি এখনো লগইনের জন্য অনুমোদিত নয়। অনুগ্রহ করে লাইভ লিংক থেকে চেষ্টা করুন।';
+      if (code === 'auth/operation-not-allowed') return 'এই লগইন পদ্ধতিটি বর্তমানে সক্রিয় নেই।';
+      return msg ? `লগইন ব্যর্থ হয়েছে: ${msg}` : 'লগইন সম্পন্ন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+    }
+
+    function buildSyncSnapshot() {
+      return {
+        theme: state.theme,
+        cityId: state.cityId,
+        gpsCity: state.gpsCity,
+        qariId: state.qariId,
+        audioSpeed: state.audioSpeed,
+        mazhab: state.mazhab,
+        quranFontSize: state.quranFontSize,
+        fontDefaultV24Applied: true,
+        showAr: state.showAr,
+        showPron: state.showPron,
+        markedSurahs: state.markedSurahs,
+        ayahRepeatMap: state.ayahRepeatMap,
+        ayahHighlights: state.ayahHighlights,
+        hadithFontSize: state.hadithFontSize,
+        hadithShowAr: state.hadithShowAr,
+        hadithShowTrans: state.hadithShowTrans,
+        markedHadithBooks: state.markedHadithBooks,
+        markedBukhariChapters: state.markedBukhariChapters,
+        markedMuslimChapters: state.markedMuslimChapters,
+        markedChaptersByBook: state.markedChaptersByBook,
+        hadithBookmarks: state.hadithBookmarks,
+        hadithBookmarkCats: state.hadithBookmarkCats,
+        hadithBookmarkCatMap: state.hadithBookmarkCatMap,
+        showTrans: state.showTrans,
+        bookmarks: state.bookmarks,
+        ayahBookmarkCats: state.ayahBookmarkCats,
+        ayahBookmarkCatMap: state.ayahBookmarkCatMap,
+        researchNotes: state.researchNotes,
+        favDuas: state.favDuas,
+        favSunnahs: state.favSunnahs,
+        sunnahBookmarkCats: state.sunnahBookmarkCats,
+        sunnahBookmarkCatMap: state.sunnahBookmarkCatMap,
+        showTajweed: state.showTajweed,
+        compareTrans: state.compareTrans,
+        mushafMode: state.mushafMode,
+        hifzMemorized: state.hifzMemorized,
+        khatamJuz: state.khatamJuz,
+        ayahTags: state.ayahTags,
+        lastReadSurah: state.lastReadSurah,
+        lastReadAyah: state.lastReadAyah,
+        tasbihPresetId: state.tasbihPresetId,
+        tasbihCount: state.tasbihCount,
+        tasbihTarget: state.tasbihTarget,
+        tasbihRounds: state.tasbihRounds,
+        tasbihTodayTotal: state.tasbihTodayTotal,
+        tasbihLog: state.tasbihLog,
+        tasbihDailyGoal: state.tasbihDailyGoal,
+        customTasbihPresets: state.customTasbihPresets,
+        tasbihDate: todayKey(),
+        tasbihSound: state.tasbihSound,
+        amalLog: state.amalLog,
+        customAmalItems: state.customAmalItems,
+        amalNotes: state.amalNotes,
+        qazaTracker: state.qazaTracker,
+        gameStats: state.gameStats,
+        quitHabits: state.quitHabits,
+        quitCravingsWon: state.quitCravingsWon
+      };
+    }
+
+    function applyCloudSnapshot(snap) {
+      if (!snap || typeof snap !== 'object') return;
+      cloudAuth.applyingRemote = true;
+      try {
+        const assignIf = (k, check) => { if (snap[k] !== undefined && (!check || check(snap[k]))) state[k] = snap[k]; };
+        assignIf('theme', v => typeof v === 'string');
+        assignIf('cityId', v => typeof v === 'string');
+        assignIf('gpsCity', v => v === null || typeof v === 'object');
+        assignIf('qariId', v => typeof v === 'string');
+        assignIf('audioSpeed', v => typeof v === 'number');
+        assignIf('mazhab', v => v === 'hanafi' || v === 'shafi');
+        assignIf('quranFontSize', v => typeof v === 'number');
+        assignIf('showAr', v => typeof v === 'boolean');
+        assignIf('showPron', v => typeof v === 'boolean');
+        assignIf('showTrans', v => typeof v === 'boolean');
+        assignIf('markedSurahs', Array.isArray);
+        assignIf('ayahRepeatMap', v => v && typeof v === 'object');
+        assignIf('ayahHighlights', v => v && typeof v === 'object');
+        assignIf('hadithFontSize', v => typeof v === 'number');
+        assignIf('hadithShowAr', v => typeof v === 'boolean');
+        assignIf('hadithShowTrans', v => typeof v === 'boolean');
+        assignIf('markedHadithBooks', Array.isArray);
+        assignIf('markedBukhariChapters', Array.isArray);
+        assignIf('markedMuslimChapters', Array.isArray);
+        assignIf('markedChaptersByBook', v => v && typeof v === 'object');
+        assignIf('hadithBookmarks', Array.isArray);
+        assignIf('hadithBookmarkCats', v => Array.isArray(v) && v.length > 0);
+        assignIf('hadithBookmarkCatMap', v => v && typeof v === 'object');
+        assignIf('bookmarks', Array.isArray);
+        assignIf('ayahBookmarkCats', v => Array.isArray(v) && v.length > 0);
+        assignIf('ayahBookmarkCatMap', v => v && typeof v === 'object');
+        assignIf('researchNotes', v => v && typeof v === 'object');
+        assignIf('favDuas', Array.isArray);
+        assignIf('favSunnahs', Array.isArray);
+        assignIf('sunnahBookmarkCats', v => Array.isArray(v) && v.length > 0);
+        assignIf('sunnahBookmarkCatMap', v => v && typeof v === 'object');
+        assignIf('showTajweed', v => typeof v === 'boolean');
+        assignIf('compareTrans', v => typeof v === 'boolean');
+        assignIf('mushafMode', v => typeof v === 'boolean');
+        assignIf('hifzMemorized', v => v && typeof v === 'object');
+        assignIf('khatamJuz', Array.isArray);
+        assignIf('ayahTags', v => v && typeof v === 'object');
+        assignIf('lastReadSurah', v => typeof v === 'number');
+        assignIf('lastReadAyah', v => typeof v === 'number');
+        assignIf('tasbihPresetId', v => typeof v === 'string');
+        assignIf('tasbihCount', v => typeof v === 'number');
+        assignIf('tasbihTarget', v => typeof v === 'number');
+        assignIf('tasbihRounds', v => typeof v === 'number');
+        assignIf('tasbihLog', v => v && typeof v === 'object');
+        assignIf('tasbihDailyGoal', v => typeof v === 'number');
+        assignIf('customTasbihPresets', Array.isArray);
+        assignIf('tasbihSound', v => typeof v === 'boolean');
+        if (snap.tasbihDate === todayKey() && typeof snap.tasbihTodayTotal === 'number') {
+          state.tasbihTodayTotal = snap.tasbihTodayTotal;
+        }
+        assignIf('amalLog', v => v && typeof v === 'object');
+        assignIf('customAmalItems', Array.isArray);
+        assignIf('amalNotes', v => v && typeof v === 'object');
+        assignIf('qazaTracker', v => v && typeof v === 'object');
+        assignIf('gameStats', v => v && typeof v === 'object');
+        assignIf('quitHabits', Array.isArray);
+        assignIf('quitCravingsWon', v => typeof v === 'number');
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSyncSnapshot()));
+        } catch {}
+        applyTheme(state.theme || 'dark');
+        initHeader();
+        render();
+      } finally {
+        cloudAuth.applyingRemote = false;
+      }
+    }
+
+    function updateAccountHeaderUI() {
+      const btn = document.getElementById('account-header-btn');
+      const lbl = document.getElementById('account-header-label');
+      if (!btn || !lbl) return;
+      if (cloudAuth.user) {
+        const name = (cloudAuth.profile && cloudAuth.profile.displayName) || cloudAuth.user.displayName || 'অ্যাকাউন্ট';
+        const firstWord = String(name).trim().split(/\s+/)[0].slice(0, 12);
+        btn.className = 'inline-flex items-center gap-1.5 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-1.5 cursor-pointer font-semibold transition-colors max-w-[126px]';
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span><span id="account-header-label" class="truncate">${escapeHtml(firstWord)}</span>`;
+        btn.title = `${name} — অ্যাকাউন্ট ও ক্লাউড সিঙ্ক`;
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] rounded-xl px-2.5 py-1.5 hover:border-[var(--success)] hover:text-[var(--success)] cursor-pointer font-semibold transition-colors max-w-[120px]';
+        btn.innerHTML = `${ico('user','w-3.5 h-3.5 shrink-0')}<span id="account-header-label" class="truncate">লগইন</span>`;
+        btn.title = 'অ্যাকাউন্ট ও লগইন';
+      }
+    }
+
+    function scheduleCloudStateSync(immediate = false) {
+      if (cloudAuth.applyingRemote || !cloudAuth.user || !cloudAuth.db || !cloudAuth.sdk) return;
+      clearTimeout(cloudAuth.syncTimer);
+      cloudAuth.syncTimer = setTimeout(() => {
+        pushCloudStateNow().catch(() => {});
+      }, immediate ? 50 : 1200);
+    }
+
+    async function pushCloudStateNow() {
+      if (!cloudAuth.user || !cloudAuth.db || !cloudAuth.sdk) return false;
+      const { doc, setDoc, updateDoc, serverTimestamp } = cloudAuth.sdk;
+      const uid = cloudAuth.user.uid;
+      const path = `userStates/${uid}`;
+      const payloadStr = JSON.stringify(buildSyncSnapshot());
+      if (payloadStr.length > 680000) {
+        cloudAuth.syncStatus = 'error';
+        return false;
+      }
+      const nowMs = getLocalStateTs() || Date.now();
+      setLocalStateTs(nowMs);
+      cloudAuth.syncStatus = 'syncing';
+      try {
+        const ref = doc(cloudAuth.db, 'userStates', uid);
+        if (cloudAuth.hasCloudStateDoc) {
+          await updateDoc(ref, {
+            payload: payloadStr,
+            schemaVersion: 1,
+            deviceUpdatedAtMs: nowMs,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          await setDoc(ref, {
+            ownerId: uid,
+            payload: payloadStr,
+            schemaVersion: 1,
+            deviceUpdatedAtMs: nowMs,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          cloudAuth.hasCloudStateDoc = true;
+        }
+        cloudAuth.syncStatus = 'synced';
+        cloudAuth.lastSyncMs = Date.now();
+        refreshOpenProfileModal();
+        return true;
+      } catch (err) {
+        cloudAuth.syncStatus = 'error';
+        refreshOpenProfileModal();
+        handleFirestoreError(err, cloudAuth.hasCloudStateDoc ? OperationType.UPDATE : OperationType.CREATE, path);
+      }
+    }
+
+    async function ensureUserProfileDoc(user, opts = {}) {
+      if (!user || !cloudAuth.db || !cloudAuth.sdk) return null;
+      const { doc, getDoc, setDoc, updateDoc, serverTimestamp } = cloudAuth.sdk;
+      const ref = doc(cloudAuth.db, 'users', user.uid);
+      const path = `users/${user.uid}`;
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          const patch = {};
+          if (opts.displayName && opts.displayName !== data.displayName) patch.displayName = opts.displayName.slice(0, 100);
+          if (opts.phoneNumber && opts.phoneNumber !== data.phoneNumber) patch.phoneNumber = opts.phoneNumber.slice(0, 25);
+          if (Object.keys(patch).length > 0) {
+            patch.updatedAt = serverTimestamp();
+            await updateDoc(ref, patch);
+            cloudAuth.profile = { ...data, ...patch };
+          } else {
+            cloudAuth.profile = data;
+          }
+          return cloudAuth.profile;
+        }
+        const method = detectAuthMethod(user, opts.authMethod);
+        const cleanEmail = (method === 'phone' || isSyntheticPhoneEmail(user.email)) ? '' : String(user.email || '').slice(0, 320);
+        let cleanPhone = String(opts.phoneNumber || user.phoneNumber || '').slice(0, 25);
+        if (!cleanPhone && isSyntheticPhoneEmail(user.email)) {
+          const m = user.email.match(/^p\.(\d+)@/);
+          if (m) cleanPhone = '+' + m[1];
+        }
+        const fallbackName = cleanPhone || (cleanEmail ? cleanEmail.split('@')[0] : 'ফুরকান ব্যবহারকারী');
+        const displayName = String(opts.displayName || user.displayName || fallbackName).trim().slice(0, 100) || 'ফুরকান ব্যবহারকারী';
+        const photoURL = (user.photoURL && /^https?:\/\//.test(user.photoURL)) ? user.photoURL.slice(0, 2048) : '';
+        const docBody = {
+          uid: user.uid,
+          displayName,
+          authMethod: method,
+          email: cleanEmail,
+          phoneNumber: cleanPhone,
+          photoURL,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        };
+        await setDoc(ref, docBody);
+        cloudAuth.profile = docBody;
+        return docBody;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, path);
+      }
+    }
+
+    function subscribeUserCloudState(user) {
+      if (cloudAuth.unsubState) {
+        try { cloudAuth.unsubState(); } catch {}
+        cloudAuth.unsubState = null;
+      }
+      if (!user || !cloudAuth.db || !cloudAuth.sdk) return;
+      const { doc, onSnapshot } = cloudAuth.sdk;
+      const ref = doc(cloudAuth.db, 'userStates', user.uid);
+      const path = `userStates/${user.uid}`;
+      cloudAuth.unsubState = onSnapshot(
+        ref,
+        (snap) => {
+          if (snap.exists()) {
+            cloudAuth.hasCloudStateDoc = true;
+            const data = snap.data();
+            const remoteMs = Number(data && data.deviceUpdatedAtMs ? data.deviceUpdatedAtMs : 0);
+            const localMs = getLocalStateTs();
+            cloudAuth.syncStatus = 'synced';
+            cloudAuth.lastSyncMs = Date.now();
+            if (data && typeof data.payload === 'string' && remoteMs > localMs) {
+              try {
+                const parsed = JSON.parse(data.payload);
+                setLocalStateTs(remoteMs);
+                applyCloudSnapshot(parsed);
+              } catch {}
+            }
+            refreshOpenProfileModal();
+          } else {
+            cloudAuth.hasCloudStateDoc = false;
+            pushCloudStateNow().catch(() => {});
+          }
+        },
+        (err) => {
+          cloudAuth.syncStatus = 'error';
+          refreshOpenProfileModal();
+          try { handleFirestoreError(err, OperationType.GET, path); } catch {}
+        }
+      );
+    }
+
+    function closeAuthOverlay(markGuestSkipped = false) {
+      if (markGuestSkipped) {
+        try { sessionStorage.setItem(GUEST_SKIP_KEY, '1'); } catch {}
+      }
+      const ov = document.getElementById('auth-screen-overlay');
+      if (ov) {
+        ov.classList.add('hidden');
+        ov.innerHTML = '';
+      }
+    }
+
+    function openAuthOverlay(initialMode = 'login') {
+      authUi.mode = initialMode === 'signup' ? 'signup' : 'login';
+      authUi.errorMsg = '';
+      authUi.infoMsg = '';
+      authUi.showOpenBrowserLink = false;
+      renderAuthOverlay();
+    }
+
+    function renderAuthOverlay() {
+      const ov = document.getElementById('auth-screen-overlay');
+      if (!ov) return;
+      const isSignup = authUi.mode === 'signup';
+      const isPhone = authUi.method === 'phone';
+      const standaloneHref = (() => {
+        try {
+          const u = new URL(window.location.href);
+          if (u.hostname === '127.0.0.1') u.hostname = 'localhost';
+          return u.toString();
+        } catch { return window.location.href; }
+      })();
+      const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
+      const showBrowserFallback = authUi.showOpenBrowserLink || inIframe;
+
+      ov.innerHTML = `
+        <div class="min-h-full flex flex-col items-center justify-center px-[6px] py-5 sm:py-8">
+          <div class="w-full max-w-[430px] auth-card-shell p-4 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl emerald-pill border border-soft-success flex items-center justify-center shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2L14.8 5.2L19 5L18.8 9.2L22 12L18.8 14.8L19 19L14.8 18.8L12 22L9.2 18.8L5 19L5.2 14.8L2 12L5.2 9.2L5 5L9.2 5.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M13.8 8.6C12.1 8.8 10.8 10.2 10.8 12C10.8 13.8 12.1 15.2 13.8 15.4C12.9 16 11.7 16.1 10.6 15.6C9 14.9 8.2 13.1 8.8 11.3C9.3 9.7 10.9 8.5 12.6 8.5C13 8.5 13.4 8.5 13.8 8.6Z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-lg font-extrabold tracking-tight leading-tight">Furkan TV</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-snug">আপনার আমল, তাসবিহ, বুকমার্ক ও নোট সব ডিভাইসে নিরাপদে সংরক্ষণ করুন</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 p-1 rounded-2xl bg-[var(--content)] border border-[var(--border)]" role="tablist" aria-label="লগইন বা নতুন অ্যাকাউন্ট">
+              <button id="auth-mode-login" type="button" role="tab" aria-selected="${!isSignup}" class="auth-seg-btn ${!isSignup ? 'active' : ''}">লগইন</button>
+              <button id="auth-mode-signup" type="button" role="tab" aria-selected="${isSignup}" class="auth-seg-btn ${isSignup ? 'active' : ''}">নতুন অ্যাকাউন্ট</button>
+            </div>
+
+            <button id="auth-google-btn" type="button" class="auth-google-btn" ${authUi.busy ? 'disabled' : ''}>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.12A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.29 14.27a7.21 7.21 0 0 1 0-4.54V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.12z"/>
+                <path fill="#EA4335" d="M12 4.78c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.12C6.23 6.89 8.88 4.78 12 4.78z"/>
+              </svg>
+              <span>${isSignup ? 'Google দিয়ে অ্যাকাউন্ট খুলুন' : 'Google দিয়ে লগইন করুন'}</span>
+            </button>
+
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-px bg-[var(--border)]"></div>
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">অথবা</span>
+              <div class="flex-1 h-px bg-[var(--border)]"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-[6px]">
+              <button id="auth-method-phone" type="button" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${isPhone ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--success)]'}">
+                ${ico('phone','w-4 h-4 shrink-0')}<span>ফোন নম্বর</span>
+              </button>
+              <button id="auth-method-email" type="button" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${!isPhone ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--success)]'}">
+                ${ico('mail','w-4 h-4 shrink-0')}<span>ইমেইল</span>
+              </button>
+            </div>
+
+            <form id="auth-cred-form" class="space-y-3" novalidate>
+              ${isSignup ? `
+                <div class="space-y-1">
+                  <label for="auth-name-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">আপনার নাম</label>
+                  <div class="auth-input-wrap">
+                    ${ico('user','w-4 h-4 text-[var(--muted-foreground)] shrink-0')}
+                    <input id="auth-name-input" type="text" maxlength="80" autocomplete="name" placeholder="যেমন: মেহেদী হাসান" value="${escapeHtml(authUi.nameVal)}" />
+                  </div>
+                </div>
+              ` : ''}
+
+              ${isPhone ? `
+                <div class="space-y-1">
+                  <label for="auth-phone-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">মোবাইল নম্বর</label>
+                  <div class="auth-input-wrap">
+                    ${ico('phone','w-4 h-4 text-[var(--muted-foreground)] shrink-0')}
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">+880</span>
+                    <input id="auth-phone-input" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="017XXXXXXXX" value="${escapeHtml(authUi.phoneVal)}" />
+                  </div>
+                </div>
+              ` : `
+                <div class="space-y-1">
+                  <label for="auth-email-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">ইমেইল ঠিকানা</label>
+                  <div class="auth-input-wrap">
+                    ${ico('mail','w-4 h-4 text-[var(--muted-foreground)] shrink-0')}
+                    <input id="auth-email-input" type="email" maxlength="160" autocomplete="email" placeholder="example@email.com" value="${escapeHtml(authUi.emailVal)}" />
+                  </div>
+                </div>
+              `}
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="auth-pass-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">পাসওয়ার্ড</label>
+                  ${(!isSignup && !isPhone) ? `<button id="auth-reset-pass-btn" type="button" class="text-xs font-semibold text-[var(--success)] hover:underline cursor-pointer">পাসওয়ার্ড ভুলে গেছেন?</button>` : ''}
+                </div>
+                <div class="auth-input-wrap">
+                  ${ico('lock','w-4 h-4 text-[var(--muted-foreground)] shrink-0')}
+                  <input id="auth-pass-input" type="${authUi.showPass ? 'text' : 'password'}" minlength="6" maxlength="128" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? 'অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন' : 'আপনার পাসওয়ার্ড লিখুন'}" value="${escapeHtml(authUi.passVal)}" />
+                  <button id="auth-toggle-pass" type="button" aria-label="পাসওয়ার্ড দেখুন" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer p-1">
+                    ${ico(authUi.showPass ? 'eyeOff' : 'eye','w-4 h-4')}
+                  </button>
+                </div>
+              </div>
+
+              ${isSignup ? `
+                <div class="space-y-1">
+                  <label for="auth-confirm-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">পাসওয়ার্ড নিশ্চিত করুন</label>
+                  <div class="auth-input-wrap">
+                    ${ico('shield','w-4 h-4 text-[var(--muted-foreground)] shrink-0')}
+                    <input id="auth-confirm-input" type="${authUi.showConfirm ? 'text' : 'password'}" minlength="6" maxlength="128" autocomplete="new-password" placeholder="একই পাসওয়ার্ড আবার লিখুন" value="${escapeHtml(authUi.confirmVal)}" />
+                    <button id="auth-toggle-confirm" type="button" aria-label="পাসওয়ার্ড দেখুন" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer p-1">
+                      ${ico(authUi.showConfirm ? 'eyeOff' : 'eye','w-4 h-4')}
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${authUi.errorMsg ? `
+                <div class="rounded-xl px-3 py-2.5 text-xs font-semibold border border-[#ef4444]/60 bg-[#ef4444]/10 text-[#f87171] flex items-start gap-2">
+                  ${ico('alert','w-4 h-4 shrink-0 mt-0.5')}
+                  <span>${escapeHtml(authUi.errorMsg)}</span>
+                </div>
+              ` : ''}
+
+              ${authUi.infoMsg ? `
+                <div class="rounded-xl px-3 py-2.5 text-xs font-semibold border border-[var(--success)] emerald-tint text-[var(--success)] flex items-start gap-2">
+                  ${ico('checkCircle','w-4 h-4 shrink-0 mt-0.5')}
+                  <span>${escapeHtml(authUi.infoMsg)}</span>
+                </div>
+              ` : ''}
+
+              ${showBrowserFallback ? `
+                <div class="rounded-xl px-3 py-2 text-xs bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)]">Google পপআপ না খুললে নতুন ট্যাবে খুলুন:</span>
+                  <a href="${escapeHtml(standaloneHref)}" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--success)] hover:underline shrink-0">ব্রাউজারে খুলুন</a>
+                </div>
+              ` : ''}
+
+              <button id="auth-submit-btn" type="submit" class="auth-primary-btn" ${authUi.busy ? 'disabled' : ''}>
+                ${authUi.busy
+                  ? `<svg class="w-4 h-4 auth-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9" opacity="0.28"/><path d="M21 12a9 9 0 0 0-9-9"/></svg><span>অপেক্ষা করুন...</span>`
+                  : `<span>${isSignup ? 'নতুন অ্যাকাউন্ট তৈরি করুন' : 'লগইন করুন'}</span>`
+                }
+              </button>
+            </form>
+
+            <div class="pt-2 border-t border-[var(--border)] flex flex-col items-center gap-2">
+              <button id="auth-guest-btn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold text-[var(--foreground)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <span>অতিথি হিসেবে প্রবেশ করুন</span>
+                ${ico('arrowRight','w-3.5 h-3.5 text-[var(--success)]')}
+              </button>
+              <p class="text-xs text-[var(--muted-foreground)] text-center">অফলাইনেও অ্যাপের সব সুবিধা চালু থাকবে; পরে যেকোনো সময় লগইন করতে পারবেন।</p>
+            </div>
+          </div>
+        </div>
+      `;
+      ov.classList.remove('hidden');
+      bindAuthOverlayEvents();
+    }
+
+    function syncAuthInputsFromDom() {
+      const n = document.getElementById('auth-name-input');
+      const p = document.getElementById('auth-phone-input');
+      const e = document.getElementById('auth-email-input');
+      const pw = document.getElementById('auth-pass-input');
+      const cpw = document.getElementById('auth-confirm-input');
+      if (n) authUi.nameVal = n.value;
+      if (p) authUi.phoneVal = p.value;
+      if (e) authUi.emailVal = e.value;
+      if (pw) authUi.passVal = pw.value;
+      if (cpw) authUi.confirmVal = cpw.value;
+    }
+
+    function bindAuthOverlayEvents() {
+      const mLogin = document.getElementById('auth-mode-login');
+      const mSignup = document.getElementById('auth-mode-signup');
+      const mPhone = document.getElementById('auth-method-phone');
+      const mEmail = document.getElementById('auth-method-email');
+      const gBtn = document.getElementById('auth-google-btn');
+      const form = document.getElementById('auth-cred-form');
+      const tPass = document.getElementById('auth-toggle-pass');
+      const tConfirm = document.getElementById('auth-toggle-confirm');
+      const resetBtn = document.getElementById('auth-reset-pass-btn');
+      const guestBtn = document.getElementById('auth-guest-btn');
+
+      if (mLogin) mLogin.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.mode = 'login'; authUi.errorMsg = ''; authUi.infoMsg = '';
+        renderAuthOverlay();
+      });
+      if (mSignup) mSignup.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.mode = 'signup'; authUi.errorMsg = ''; authUi.infoMsg = '';
+        renderAuthOverlay();
+      });
+      if (mPhone) mPhone.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.method = 'phone'; authUi.errorMsg = ''; authUi.infoMsg = '';
+        renderAuthOverlay();
+      });
+      if (mEmail) mEmail.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.method = 'email'; authUi.errorMsg = ''; authUi.infoMsg = '';
+        renderAuthOverlay();
+      });
+      if (tPass) tPass.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.showPass = !authUi.showPass;
+        renderAuthOverlay();
+      });
+      if (tConfirm) tConfirm.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        authUi.showConfirm = !authUi.showConfirm;
+        renderAuthOverlay();
+      });
+      if (guestBtn) guestBtn.addEventListener('click', () => {
+        closeAuthOverlay(true);
+      });
+      if (gBtn) gBtn.addEventListener('click', () => {
+        handleGoogleSignIn();
+      });
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        syncAuthInputsFromDom();
+        handlePasswordReset();
+      });
+      if (form) form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        syncAuthInputsFromDom();
+        handleCredentialSubmit();
+      });
+    }
+
+    async function handleGoogleSignIn() {
+      try {
+        const standaloneUrl = new URL(window.location.href);
+        if (standaloneUrl.hostname === '127.0.0.1') {
+          standaloneUrl.hostname = 'localhost';
+          window.location.replace(standaloneUrl.toString());
+          return;
+        }
+      } catch {}
+      authUi.errorMsg = '';
+      authUi.infoMsg = '';
+      if (!cloudAuth.ready) await initFirebaseCloud();
+      if (!cloudAuth.auth || !cloudAuth.sdk) {
+        authUi.errorMsg = 'ক্লাউড সংযোগ প্রস্তুত হয়নি। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।';
+        renderAuthOverlay();
+        return;
+      }
+      authUi.busy = true;
+      renderAuthOverlay();
+      try {
+        const { GoogleAuthProvider, signInWithPopup } = cloudAuth.sdk;
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const cred = await signInWithPopup(cloudAuth.auth, provider);
+        if (cred && cred.user) {
+          await ensureUserProfileDoc(cred.user, { authMethod: 'google' });
+          closeAuthOverlay(false);
+          updateAccountHeaderUI();
+          showToast('আলহামদুলিল্লাহ! Google দিয়ে সফলভাবে লগইন হয়েছে');
+        }
+      } catch (err) {
+        const code = err && err.code ? String(err.code) : '';
+        if (['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/unauthorized-domain'].includes(code)) {
+          authUi.showOpenBrowserLink = true;
+        }
+        authUi.errorMsg = mapAuthErrorBn(err);
+      } finally {
+        authUi.busy = false;
+        if (!cloudAuth.user) renderAuthOverlay();
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = String(authUi.emailVal || '').trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        authUi.errorMsg = 'পাসওয়ার্ড রিসেট লিংক পেতে আগে আপনার সঠিক ইমেইল ঠিকানা লিখুন।';
+        authUi.infoMsg = '';
+        renderAuthOverlay();
+        return;
+      }
+      if (!cloudAuth.ready) await initFirebaseCloud();
+      if (!cloudAuth.auth || !cloudAuth.sdk) {
+        authUi.errorMsg = 'ইন্টারনেট সংযোগ পাওয়া যায়নি।';
+        renderAuthOverlay();
+        return;
+      }
+      authUi.busy = true;
+      authUi.errorMsg = '';
+      authUi.infoMsg = '';
+      renderAuthOverlay();
+      try {
+        await cloudAuth.sdk.sendPasswordResetEmail(cloudAuth.auth, email);
+        authUi.infoMsg = `${email} ঠিকানায় পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে। ইনবক্স বা স্প্যাম ফোল্ডার দেখুন।`;
+      } catch (err) {
+        authUi.errorMsg = mapAuthErrorBn(err);
+      } finally {
+        authUi.busy = false;
+        renderAuthOverlay();
+      }
+    }
+
+    async function handleCredentialSubmit() {
+      authUi.errorMsg = '';
+      authUi.infoMsg = '';
+      const isSignup = authUi.mode === 'signup';
+      const isPhone = authUi.method === 'phone';
+      const password = String(authUi.passVal || '');
+      let authEmail = '';
+      let cleanPhone = '';
+      let cleanName = String(authUi.nameVal || '').trim();
+
+      if (isSignup && cleanName.length < 2) {
+        authUi.errorMsg = 'অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন (কমপক্ষে ২ অক্ষর)।';
+        renderAuthOverlay();
+        return;
+      }
+
+      if (isPhone) {
+        const norm = normalizePhoneDigits(authUi.phoneVal);
+        if (!norm.ok) {
+          authUi.errorMsg = norm.error;
+          renderAuthOverlay();
+          return;
+        }
+        cleanPhone = norm.e164;
+        authEmail = phoneDigitsToAuthIdentifier(norm.digits);
+      } else {
+        const em = String(authUi.emailVal || '').trim();
+        if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+          authUi.errorMsg = 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন।';
+          renderAuthOverlay();
+          return;
+        }
+        authEmail = em;
+      }
+
+      if (password.length < 6) {
+        authUi.errorMsg = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+        renderAuthOverlay();
+        return;
+      }
+      if (isSignup && password !== String(authUi.confirmVal || '')) {
+        authUi.errorMsg = 'দুটি পাসওয়ার্ড মেলেনি। অনুগ্রহ করে একই পাসওয়ার্ড লিখুন।';
+        renderAuthOverlay();
+        return;
+      }
+
+      if (!cloudAuth.ready) await initFirebaseCloud();
+      if (!cloudAuth.auth || !cloudAuth.sdk) {
+        authUi.errorMsg = 'ক্লাউড সংযোগ প্রস্তুত হয়নি। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।';
+        renderAuthOverlay();
+        return;
+      }
+
+      authUi.busy = true;
+      renderAuthOverlay();
+      try {
+        const { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } = cloudAuth.sdk;
+        let cred;
+        if (isSignup) {
+          cred = await createUserWithEmailAndPassword(cloudAuth.auth, authEmail, password);
+          if (cred && cred.user && cleanName) {
+            try { await updateProfile(cred.user, { displayName: cleanName }); } catch {}
+          }
+        } else {
+          cred = await signInWithEmailAndPassword(cloudAuth.auth, authEmail, password);
+        }
+        if (cred && cred.user) {
+          await ensureUserProfileDoc(cred.user, {
+            authMethod: isPhone ? 'phone' : 'email',
+            displayName: cleanName || cred.user.displayName || '',
+            phoneNumber: cleanPhone,
+          });
+          authUi.passVal = '';
+          authUi.confirmVal = '';
+          closeAuthOverlay(false);
+          updateAccountHeaderUI();
+          showToast(isSignup ? 'আলহামদুলিল্লাহ! নতুন অ্যাকাউন্ট তৈরি ও লগইন সম্পন্ন' : 'আলহামদুলিল্লাহ! সফলভাবে লগইন হয়েছে');
+        }
+      } catch (err) {
+        authUi.errorMsg = mapAuthErrorBn(err);
+      } finally {
+        authUi.busy = false;
+        if (!cloudAuth.user) renderAuthOverlay();
+      }
+    }
+
+    function closeAccountProfileModal() {
+      const m = document.getElementById('account-profile-modal');
+      if (m) { m.classList.add('hidden'); m.innerHTML = ''; }
+      authUi.profileEditName = false;
+    }
+
+    function refreshOpenProfileModal() {
+      const m = document.getElementById('account-profile-modal');
+      if (m && !m.classList.contains('hidden')) openAccountProfileModal();
+    }
+
+    function openAccountProfileModal() {
+      if (!cloudAuth.user) {
+        openAuthOverlay('login');
+        return;
+      }
+      const m = document.getElementById('account-profile-modal');
+      if (!m) return;
+      const user = cloudAuth.user;
+      const profile = cloudAuth.profile || {};
+      const displayName = profile.displayName || user.displayName || 'ফুরকান ব্যবহারকারী';
+      const identityText = formatDisplayIdentity(user, profile);
+      const method = detectAuthMethod(user, profile.authMethod);
+      const initial = String(displayName).trim().charAt(0).toUpperCase() || 'F';
+      const photo = profile.photoURL || user.photoURL || '';
+      const syncLabel = cloudAuth.syncStatus === 'syncing'
+        ? 'সিঙ্ক হচ্ছে...'
+        : (cloudAuth.syncStatus === 'synced' ? 'ক্লাউডে সুরক্ষিত' : (cloudAuth.syncStatus === 'error' ? 'সিঙ্ক ত্রুটি — আবার চেষ্টা করুন' : 'প্রস্তুত'));
+      const syncTimeText = cloudAuth.lastSyncMs
+        ? `সর্বশেষ সিঙ্ক: ${toBnNum(new Date(cloudAuth.lastSyncMs).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }))}`
+        : 'সব ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়';
+
+      m.innerHTML = `
+        <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">${ico('user','w-4 h-4 text-[var(--success)]')}<span>আমার অ্যাকাউন্ট</span></h3>
+            <button id="acc-prof-close" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs cursor-pointer">✕</button>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+            ${photo && /^https?:\/\//.test(photo)
+              ? `<img src="${escapeHtml(photo)}" alt="" referrerpolicy="no-referrer" class="w-12 h-12 rounded-2xl object-cover border border-[var(--success)] shrink-0" />`
+              : `<div class="w-12 h-12 rounded-2xl emerald-pill border border-[var(--success)] flex items-center justify-center text-base font-extrabold shrink-0">${escapeHtml(initial)}</div>`
+            }
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <p class="text-sm font-bold truncate">${escapeHtml(displayName)}</p>
+                <button id="acc-edit-name-btn" type="button" title="নাম পরিবর্তন করুন" class="text-[var(--muted-foreground)] hover:text-[var(--success)] cursor-pointer p-0.5 shrink-0">${ico('note','w-3.5 h-3.5')}</button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(identityText)}</p>
+              <span class="inline-flex items-center gap-1 mt-1 text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold">${escapeHtml(authMethodLabelBn(method))}</span>
+            </div>
+          </div>
+
+          ${authUi.profileEditName ? `
+            <form id="acc-name-form" class="flex items-center gap-2">
+              <input id="acc-name-input" type="text" maxlength="80" value="${escapeHtml(displayName)}" class="flex-1 min-w-0 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--success)]" placeholder="নতুন নাম লিখুন" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer shrink-0">সেভ</button>
+            </form>
+          ` : ''}
+
+          <div class="p-3 rounded-2xl emerald-tint border border-soft-success flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${ico('cloud','w-5 h-5 text-[var(--success)] shrink-0')}
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[var(--success)] truncate">${syncLabel}</p>
+                <p class="text-xs text-[var(--muted-foreground)] truncate">${syncTimeText}</p>
+              </div>
+            </div>
+            <button id="acc-sync-now-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0">
+              ${ico('refresh','w-3.5 h-3.5 text-[var(--success)]')}<span>সিঙ্ক</span>
+            </button>
+          </div>
+
+          <div class="pt-1 flex items-center gap-2">
+            <button id="acc-logout-btn" type="button" class="w-full py-2.5 px-3 rounded-xl border border-[#ef4444]/60 text-[#f87171] bg-[#ef4444]/10 hover:bg-[#ef4444]/20 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              ${ico('logOut','w-4 h-4')}<span>লগআউট করুন</span>
+            </button>
+          </div>
+        </div>
+      `;
+      m.classList.remove('hidden');
+
+      const closeBtn = document.getElementById('acc-prof-close');
+      if (closeBtn) closeBtn.addEventListener('click', closeAccountProfileModal);
+      const editBtn = document.getElementById('acc-edit-name-btn');
+      if (editBtn) editBtn.addEventListener('click', () => {
+        authUi.profileEditName = !authUi.profileEditName;
+        openAccountProfileModal();
+      });
+      const nameForm = document.getElementById('acc-name-form');
+      if (nameForm) nameForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const inp = document.getElementById('acc-name-input');
+        const newName = inp ? inp.value.trim().slice(0, 80) : '';
+        if (newName.length < 2) { showToast('নাম কমপক্ষে ২ অক্ষরের হতে হবে'); return; }
+        try {
+          if (cloudAuth.sdk && cloudAuth.user) {
+            try { await cloudAuth.sdk.updateProfile(cloudAuth.user, { displayName: newName }); } catch {}
+            await ensureUserProfileDoc(cloudAuth.user, { displayName: newName });
+          }
+          authUi.profileEditName = false;
+          updateAccountHeaderUI();
+          openAccountProfileModal();
+          showToast('নাম আপডেট হয়েছে');
+        } catch {
+          showToast('নাম আপডেট করা যায়নি');
+        }
+      });
+      const syncBtn = document.getElementById('acc-sync-now-btn');
+      if (syncBtn) syncBtn.addEventListener('click', async () => {
+        try {
+          await pushCloudStateNow();
+          showToast('সব তথ্য ক্লাউডে সিঙ্ক হয়েছে');
+        } catch {
+          showToast('সিঙ্ক ব্যর্থ হয়েছে, ইন্টারনেট যাচাই করুন');
+        }
+      });
+      const logoutBtn = document.getElementById('acc-logout-btn');
+      if (logoutBtn) logoutBtn.addEventListener('click', async () => {
+        try {
+          if (cloudAuth.unsubState) { cloudAuth.unsubState(); cloudAuth.unsubState = null; }
+          if (cloudAuth.auth && cloudAuth.sdk) await cloudAuth.sdk.signOut(cloudAuth.auth);
+          cloudAuth.user = null;
+          cloudAuth.profile = null;
+          cloudAuth.hasCloudStateDoc = false;
+          cloudAuth.syncStatus = 'idle';
+          closeAccountProfileModal();
+          updateAccountHeaderUI();
+          showToast('সফলভাবে লগআউট সম্পন্ন হয়েছে');
+        } catch {
+          showToast('লগআউট করতে সমস্যা হয়েছে');
+        }
+      });
+    }
+
+    async function initFirebaseCloud() {
+      if (cloudAuth.ready) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        cloudAuth.offline = true;
+        cloudAuth.syncStatus = 'offline';
+        return;
+      }
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'),
+        ]);
+        const app = appMod.initializeApp(FIREBASE_APPLET_CONFIG);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app, FIREBASE_APPLET_CONFIG.firestoreDatabaseId);
+        cloudAuth.sdk = { ...authMod, ...fsMod };
+        cloudAuth.app = app;
+        cloudAuth.auth = auth;
+        cloudAuth.db = db;
+        cloudAuth.ready = true;
+        cloudAuth.offline = false;
+
+        authMod.onAuthStateChanged(auth, async (user) => {
+          if (cloudAuth.unsubState) {
+            try { cloudAuth.unsubState(); } catch {}
+            cloudAuth.unsubState = null;
+          }
+          cloudAuth.user = user || null;
+          if (user) {
+            closeAuthOverlay(false);
+            try {
+              await ensureUserProfileDoc(user);
+            } catch {}
+            updateAccountHeaderUI();
+            subscribeUserCloudState(user);
+          } else {
+            cloudAuth.profile = null;
+            cloudAuth.hasCloudStateDoc = false;
+            cloudAuth.syncStatus = 'idle';
+            updateAccountHeaderUI();
+            let skipped = false;
+            try { skipped = sessionStorage.getItem(GUEST_SKIP_KEY) === '1'; } catch {}
+            const ov = document.getElementById('auth-screen-overlay');
+            if (!skipped && ov && ov.classList.contains('hidden')) {
+              renderAuthOverlay();
+            }
+          }
+        });
+      } catch (err) {
+        cloudAuth.offline = true;
+        cloudAuth.syncStatus = 'offline';
+        console.warn('Cloud sync unavailable offline:', err && err.message ? err.message : err);
+      }
+    }
+
+    const accHdrBtn = document.getElementById('account-header-btn');
+    if (accHdrBtn) {
+      accHdrBtn.addEventListener('click', () => {
+        if (cloudAuth.user) openAccountProfileModal();
+        else openAuthOverlay('login');
+      });
+    }
+    const accProfModal = document.getElementById('account-profile-modal');
+    if (accProfModal) {
+      accProfModal.addEventListener('click', (e) => {
+        if (e.target === accProfModal) closeAccountProfileModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const pm = document.getElementById('account-profile-modal');
+        if (pm && !pm.classList.contains('hidden')) closeAccountProfileModal();
+      }
+    });
+
+
     // Register offline Service Worker & Install App button
     if ('serviceWorker' in navigator) {
       let swRefreshing = false;
@@ -11546,6 +12753,12 @@ ${h.bn}
     applyTheme(state.theme || 'dark');
     render();
     ensureQuranLoaded();
+    updateAccountHeaderUI();
+    try {
+      const guestSkipped = sessionStorage.getItem(GUEST_SKIP_KEY) === '1';
+      if (!guestSkipped) renderAuthOverlay();
+    } catch {}
+    initFirebaseCloud();
     setInterval(updateLiveCountdown, 1000);
   })();
 </script>

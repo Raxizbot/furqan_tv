@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection users (ID: {userId} == request.auth.uid)
+//    fields: uid: string (required, immutable, == userId, size 1..128),
+//            displayName: string (required, size 1..100),
+//            authMethod: string (required, in ['google', 'email', 'phone']),
+//            email: string (optional, size <= 320, valid email or empty),
+//            phoneNumber: string (optional, size <= 25, E.164 digits or empty),
+//            photoURL: string (optional, size <= 2048, http/https URL or empty),
+//            createdAt: timestamp (required, immutable),
+//            updatedAt: timestamp (required)
+// 2. Collection userStates (ID: {userId} == request.auth.uid)
+//    fields: ownerId: string (required, immutable, == userId, size 1..128),
+//            payload: string (required, size <= 700000),
+//            schemaVersion: int (required, 1..100),
+//            deviceUpdatedAtMs: int (required, >= 0),
+//            createdAt: timestamp (required, immutable),
+//            updatedAt: timestamp (required)
+//
+// Access Matrix:
+// - users/{userId}: get/delete: owner only; list: denied; create: owner only with uid == userId and valid schema;
+//   update: owner only with valid schema and immutable uid, createdAt.
+// - userStates/{userId}: get/delete: owner only; list: denied; create: owner only with ownerId == userId and valid schema;
+//   update: owner only with valid schema and immutable ownerId, createdAt.
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && (email == '' || email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$"));
+    }
+
+    function isValidPhone(phone) {
+      return phone is string
+        && phone.size() <= 25
+        && (phone == '' || phone.matches("^[+]?[0-9]{7,18}$"));
+    }
+
+    function isValidUrl(url) {
+      return url is string
+        && url.size() <= 2048
+        && (url == '' || url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidUserProfile(data) {
+      return hasRequiredFields(data, ['uid', 'displayName', 'authMethod', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['uid', 'displayName', 'authMethod', 'email', 'phoneNumber', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.authMethod is string
+        && (data.authMethod == 'google' || data.authMethod == 'email' || data.authMethod == 'phone')
+        && (!('email' in data) || isValidEmail(data.email))
+        && (!('phoneNumber' in data) || isValidPhone(data.phoneNumber))
+        && (!('photoURL' in data) || isValidUrl(data.photoURL))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserAppState(data) {
+      return hasRequiredFields(data, ['ownerId', 'payload', 'schemaVersion', 'deviceUpdatedAtMs', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'payload', 'schemaVersion', 'deviceUpdatedAtMs', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.payload is string
+        && data.payload.size() <= 700000
+        && data.schemaVersion is int
+        && data.schemaVersion >= 1
+        && data.schemaVersion <= 100
+        && data.deviceUpdatedAtMs is int
+        && data.deviceUpdatedAtMs >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /userStates/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.ownerId == userId
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidUserAppState(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserAppState(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
