@@ -235,14 +235,14 @@
     .bg-soft-card { background: color-mix(in srgb, var(--card) 88%, transparent); }
     .bg-soft-content { background: color-mix(in srgb, var(--content) 40%, transparent); }
     .bg-soft-border { background: color-mix(in srgb, var(--border) 60%, transparent); }
-    /* Uniform 4px horizontal + compact vertical padding across ALL outer & nested blocks */
+    /* Uniform 4px horizontal + 8px vertical padding across ALL outer & nested blocks */
     #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
-      padding: 6px 4px !important;
+      padding: 8px 4px !important;
     }
     #main-content .surah-sticky-bar {
-      padding: 5px 4px !important;
+      padding: 8px 4px !important;
     }
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="p-"],
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="px-"],
@@ -253,21 +253,23 @@
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="p-"],
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="px-"],
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="py-"] {
-      padding: 5px 4px !important;
+      padding: 8px 4px !important;
     }
-    /* Uniform 4px spacing between ALL outer & nested inner blocks, cards, grids, and flex rows */
+    /* Uniform 8px vertical spacing + 4px horizontal gap across ALL outer & nested blocks, cards, grids, and flex rows */
     #main-content [class*="space-y-"] > :not([hidden]) ~ :not([hidden]) {
-      margin-top: 4px !important;
+      margin-top: 8px !important;
     }
     #main-content .grid[class*="gap-"],
     #main-content .flex-col[class*="gap-"],
     #main-content .flex.items-start[class*="gap-"] {
-      gap: 4px !important;
+      row-gap: 8px !important;
+      column-gap: 4px !important;
     }
     #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-2"],
     #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-3"],
     #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-4"] {
-      gap: 4px !important;
+      row-gap: 8px !important;
+      column-gap: 4px !important;
     }
     /* Preserve tiny inline badge/counter boxes (like 7-day bar frames) */
     #main-content .h-9.rounded-md {
@@ -283,9 +285,9 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app-shell">
     <div id="top-chrome">
-      <div class="max-w-5xl mx-auto px-[4px] py-[4px] space-y-1.5">
+      <div class="max-w-5xl mx-auto px-[4px] py-[6px] space-y-2">
 
-<header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-[5px] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+<header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-[8px] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-xl emerald-pill flex items-center justify-center shrink-0 border border-[var(--border)]">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -312,7 +314,7 @@
       </div>
     </div>
     <div id="main-scroll">
-      <div class="max-w-5xl mx-auto px-[4px] py-[4px] pb-8">
+      <div class="max-w-5xl mx-auto px-[4px] pt-[8px] pb-8">
         <main id="main-content" class="min-w-0"></main>
       </div>
     </div>
