@@ -491,11 +491,32 @@
     #main-content .surah-sticky-bar {
       padding: 8px 10px !important;
     }
-    /* Preserve exact pinned Ayah audio control box geometry */
+    /* --- GLOBAL MINIMUM 14px READABLE FONT SIZE ACROSS THE ENTIRE APP --- */
+    .text-xs,
+    .text-\[13px\],
+    .text-\[12px\],
+    .text-\[11px\],
+    .text-\[10px\],
+    .text-\[9px\],
+    .home-sec-label,
+    #hl-popover,
+    .icon-count-pill {
+      font-size: 14px !important;
+      line-height: 1.4;
+    }
+    .icon-count-pill {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      top: -8px;
+      right: -8px;
+      line-height: 1 !important;
+    }
+    /* Keep pinned Ayah audio bar crisp & spacious at 14px */
     #main-content :is(section, article, button, div).rounded-2xl :is(div, article).ayah-rep-box.rounded-lg[class*="p-"],
     #main-content :is(section, article, button, div).rounded-2xl .ayah-rep-box {
       padding: 0 !important;
-      height: 28px !important;
+      height: 34px !important;
     }
     #main-content .ayah-rep-box > button,
     #main-content .ayah-rep-box > .ayah-rep-counter {
@@ -577,7 +598,7 @@
     <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[4px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
     <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center p-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-4 z-40 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[var(--card)] border border-[var(--success)] text-xs font-bold text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg><span>উপরে</span></button>
+    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-3 z-40 w-10 h-10 rounded-full inline-flex items-center justify-center bg-[var(--card)] border border-[var(--success)] text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
     <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
   </div>
   <script src="./data/quran.js"></script>
@@ -1190,6 +1211,27 @@
       return JSON.parse(txt);
     }
 
+    const SURAH_MEANINGS_BN = [
+      'সূচনা', 'গাভী', 'ইমরানের পরিবার', 'নারী', 'খাদ্য পরিবেশিত টেবিল', 'গৃহপালিত পশু',
+      'উঁচু প্রাচীর', 'যুদ্ধলব্ধ সম্পদ', 'তাওবা', 'নবী ইউনুস (আ.)', 'নবী হুদ (আ.)', 'নবী ইউসুফ (আ.)',
+      'বজ্রনাদ', 'নবী ইব্রাহীম (আ.)', 'পাথুরে উপত্যকা', 'মৌমাছি', 'রাত্রিকালীন ভ্রমণ', 'গুহা',
+      'মারইয়াম (আ.)', 'ত্বহা', 'নবীগণ', 'হজ্জ', 'মুমিনগণ', 'আলো',
+      'সত্য-মিথ্যার মানদণ্ড', 'কবিগণ', 'পিঁপড়া', 'কাহিনী', 'মাকড়সা', 'রোমান জাতি',
+      'হাকীম লুকমান', 'সিজদা', 'সম্মিলিত বাহিনী', 'সাবা জাতি', 'সৃষ্টিকর্তা', 'ইয়াসীন',
+      'সারিবদ্ধভাবে দাঁড়ানো', 'ছাদ', 'দলসমূহ', 'ক্ষমাকারী', 'সুস্পষ্ট বিবরণ', 'পরামর্শ',
+      'স্বর্ণালংকার', 'ধোঁয়া', 'নতজানু', 'বালুর পাহাড়', 'নবী মুহাম্মদ (ﷺ)', 'বিজয়',
+      'কক্ষসমূহ', 'ক্বাফ', 'বিক্ষেপকারী বায়ু', 'তূর পর্বত', 'নক্ষত্র', 'চন্দ্র',
+      'পরম করুণাময়', 'অবশ্যম্ভাবী ঘটনা', 'লোহা', 'বাদানুবাদকারিণী', 'সমাবেশ', 'পরীক্ষিতা নারী',
+      'সারিবদ্ধ সৈন্যদল', 'জুমুআ', 'মুনাফিকগণ', 'পারস্পরিক লোকসান', 'তালাক', 'নিষিদ্ধকরণ',
+      'সার্বভৌমত্ব', 'কলম', 'নিশ্চিত সত্য', 'ঊর্ধ্বারোহণের পথ', 'নবী নূহ (আ.)', 'জিন জাতি',
+      'বস্ত্রাবৃত', 'কম্বল-আবৃত', 'কিয়ামত', 'মানুষ', 'প্রেরিত বায়ুসমূহ', 'মহাসংবাদ',
+      'প্রবল আকর্ষণকারী', 'তিনি ভ্রূ কুঁচকালেন', 'নিষ্প্রভকরণ', 'বিদীর্ণ হওয়া', 'মাপে কম দানকারী', 'খণ্ড-বিখণ্ড হওয়া',
+      'নক্ষত্রপুঞ্জ', 'রাতের আগন্তুক', 'সর্বশ্রেষ্ঠ', 'আচ্ছন্নকারী ঘটনা', 'প্রভাত', 'নগরী',
+      'সূর্য', 'রাত্রি', 'পূর্বাহ্ণ', 'বক্ষ প্রশস্তকরণ', 'ডুমুর ফল', 'রক্তপিণ্ড',
+      'মহিমান্বিত রাত্রি', 'সুস্পষ্ট প্রমাণ', 'ভূমিকম্প', 'দ্রুতগামী অশ্ব', 'মহাপ্রলয়', 'প্রাচুর্যের প্রতিযোগিতা',
+      'মহাকাল', 'পরনিন্দাকারী', 'হাতি', 'কুরাইশ গোত্র', 'নিত্যপ্রয়োজনীয় সাহায্য', 'অশেষ কল্যাণ',
+      'কাফিরগণ', 'সাহায্য', 'পাকানো রশি', 'একনিষ্ঠতা', 'ঊষা', 'মানবজাতি'
+    ];
     let FQ = { bismillah: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', bismillahPron: 'বিছমিল্লাহির রাহমানির রাহিম।', source: '', surahs: [] };
     let QURAN_DATA = FQ.surahs.map(s => ({
       num: s.n,
@@ -1198,7 +1240,7 @@
       nameEn: 'Surah ' + s.en,
       nameAr: s.ar,
       typeBn: s.rev,
-      meaningBn: s.enMean,
+      meaningBn: SURAH_MEANINGS_BN[(s.n || 1) - 1] || s.enMean,
       juz: s.juz,
       desc: s.desc || '',
       ayahs: s.a.map(a => ({ no: a[0], globalNo: a[1], juz: a[2], ar: a[3], pron: a[4], bn: a[5] }))
@@ -1234,7 +1276,7 @@
               nameEn: 'Surah ' + s.en,
               nameAr: s.ar,
               typeBn: s.rev,
-              meaningBn: s.enMean,
+              meaningBn: SURAH_MEANINGS_BN[(s.n || 1) - 1] || s.enMean,
               juz: s.juz,
               desc: s.desc || '',
               ayahs
@@ -2373,7 +2415,7 @@
       showAr: saved.showAr !== undefined ? saved.showAr : true,
       showPron: saved.showPron !== undefined ? saved.showPron : true,
       showTrans: saved.showTrans !== undefined ? saved.showTrans : true,
-      showSurahDesc: true,
+      showSurahDesc: false,
       surahOptsOpen: false,
       bookmarks: saved.bookmarks || [],
       ayahBookmarkCats: (Array.isArray(saved.ayahBookmarkCats) && saved.ayahBookmarkCats.length) ? saved.ayahBookmarkCats : [
@@ -3069,7 +3111,7 @@
                   <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.sunrise)}–${formatShortTime(times.ishraq)}</strong>
                 </div>
                 <div class="px-1">
-                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_zawal')}</span>
+                  <span class="block text-sm text-[var(--muted-foreground)] truncate">দ্বিপ্রহর</span>
                   <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.zawalStart)}–${formatShortTime(times.dhuhr)}</strong>
                 </div>
                 <div class="px-1">
@@ -3803,12 +3845,16 @@
       const pop = document.getElementById('hl-popover');
       if (!pop || !rect) return;
       pop.classList.add('open');
-      const pw = pop.offsetWidth || 210;
-      const ph = pop.offsetHeight || 38;
+      const pw = pop.offsetWidth || 220;
+      const ph = pop.offsetHeight || 44;
       let left = rect.left + (rect.width / 2) - (pw / 2);
       left = Math.max(8, Math.min(window.innerWidth - pw - 8, left));
-      let top = rect.top - ph - 10;
-      if (top < 8) top = Math.min(window.innerHeight - ph - 8, rect.bottom + 10);
+      const safeBottom = window.innerHeight - 68;
+      let top = rect.bottom + 12;
+      if (top + ph > safeBottom) {
+        const above = rect.top - ph - 12;
+        top = above >= 8 ? above : Math.max(8, safeBottom - ph);
+      }
       pop.style.left = Math.round(left) + 'px';
       pop.style.top = Math.round(top) + 'px';
     }
@@ -5887,17 +5933,16 @@
               <!-- Right Surah Content (Banner, Explanation & Ayahs) -->
               <section class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-4 space-y-3 sm:space-y-4">
               <div class="relative emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1.5">
-                <!-- Top-Right Corner Full-Surah Continuous Play Button -->
-                <div class="flex items-center justify-end gap-1.5 sm:absolute sm:top-3 sm:right-3 mb-2 sm:mb-0">
-                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="সম্পূর্ণ সূরা ধারাবাহিকভাবে শুনুন" class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer flex items-center gap-1.5 ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--success)] hover:border-[var(--success)]'}">
-                    ${state.playingSurahNum === currentSurah.num
-                      ? (state.isAudioPaused ? `${ico('play','w-3 h-3')}<span>চালু করুন</span>` : `${ico('pause','w-3 h-3')}<span>বিরতি (${toBnNum(state.playingAyahNo || 1)}/${toBnNum(currentSurah.ayahs.length)})</span>`)
-                      : `${ico('play','w-3 h-3')}<span>সম্পূর্ণ সূরা</span>`}
+                <!-- Top-Right Corner Pure Icon-Only Full-Surah Play/Pause Button -->
+                <div class="flex items-center justify-end gap-1.5 sm:absolute sm:top-3 sm:right-3 mb-1.5 sm:mb-0">
+                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-9 h-9 rounded-full border cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
+                    ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-4 h-4') : ico('play','w-4 h-4')}
                   </button>
-                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="তিলাওয়াত বন্ধ করুন" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold cursor-pointer hover:border-[var(--error)] inline-flex items-center justify-center">${ico('stop','w-3 h-3')}</button>` : ''}
+                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center">${ico('stop','w-3.5 h-3.5')}</button>` : ''}
                 </div>
-                <h2 class="text-base sm:text-lg font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">${currentSurah.meaningBn} • ${currentSurah.typeBn} • মোট আয়াত: ${toBnNum(currentSurah.ayahs.length)} • পারা ${toBnNum(currentSurah.juz)}</p>
+                <h2 class="text-lg sm:text-xl font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
+                <p class="text-sm font-semibold text-[var(--success)]">অর্থ: ${currentSurah.meaningBn}</p>
+                <p class="text-sm text-[var(--muted-foreground)]">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</p>
                 ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
                   <div class="pt-2 space-y-0.5">
                     <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
@@ -6161,7 +6206,7 @@
                           <p class="text-sm font-bold truncate">${s.nameBn}</p>
                           <span class="arabic-text text-sm text-[var(--success)] shrink-0">${s.nameAr}</span>
                         </div>
-                        <p class="text-xs text-[var(--muted-foreground)] truncate">${s.typeBn} • ${toBnNum(s.ayahs.length)} আয়াত • পারা ${toBnNum(s.juz)}</p>
+                        <p class="text-xs text-[var(--muted-foreground)] truncate">${s.meaningBn} • ${s.typeBn} • ${toBnNum(s.ayahs.length)} আয়াত</p>
                       </div>
                     </div>
                     <button data-mark-surah="${s.num}" type="button" title="${isMarked ? 'মার্ক সরান' : 'সূরা মার্ক করে রাখুন'}" aria-label="মার্ক করুন" class="mark-btn w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 text-base cursor-pointer ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">
@@ -6214,18 +6259,15 @@
       return `
         <div class="tab-panel space-y-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('dua','w-4 h-4 text-[var(--success)]')}<span>ফযীলতপূর্ণ দু'আ ও মাসনুন যিকির (${toBnNum(DUA_DATA.length)}টি)</span></h2>
-              <span class="text-xs text-[var(--muted-foreground)]">কুরআন ও সহীহ হাদিসের যাচাইকৃত উৎসসহ</span>
-            </div>
-            <input id="dua-search" type="search" value="${escapeHtml(state.duaQuery)}" placeholder="দু'আ, ফযীলত, উচ্চারণ বা রেফারেন্স খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
-            <div class="flex items-center gap-1.5 flex-wrap">
+            <h2 class="text-base font-bold flex items-center gap-1.5">${ico('dua','w-4 h-4 text-[var(--success)]')}<span>দু'আ ও মাসনুন যিকির (${toBnNum(DUA_DATA.length)}টি)</span></h2>
+            <input id="dua-search" type="search" value="${escapeHtml(state.duaQuery)}" placeholder="দু'আ, উচ্চারণ বা রেফারেন্স খুঁজুন..." class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               ${cats.map(c => {
                 const active = state.duaCat === c.id;
                 const isFav = c.id === 'fav';
                 const cnt = countFor(c.id);
                 return `
-                  <button data-dua-cat="${c.id}" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? (isFav ? 'warning-pill border-[var(--warning)]' : 'emerald-pill border-[var(--success)]') : (isFav && cnt > 0 ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]')}">${c.bn} (${toBnNum(cnt)})</button>
+                  <button data-dua-cat="${c.id}" type="button" class="shrink-0 px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${active ? (isFav ? 'warning-pill border-[var(--warning)]' : 'emerald-pill border-[var(--success)]') : (isFav && cnt > 0 ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]')}">${c.bn} (${toBnNum(cnt)})</button>
                 `;
               }).join('')}
             </div>
@@ -6555,7 +6597,6 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <h2 class="text-base font-bold flex items-center gap-1.5">${ico('lantern','w-4 h-4 text-[var(--success)]')}<span>দৈনন্দিন সুন্নাহসমূহ (${toBnNum(SUNNAH_DATA.length)}টি বিভাগ • ${toBnNum(totalItems)}টি সুন্নাহ)</span></h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">রাসূলুল্লাহ (ﷺ)-এর দৈনন্দিন জীবনের প্রামাণিক সুন্নাহ, বুকমার্ক, নোট, হাইলাইট ও হাদিস সূত্র</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
                 <button id="toggle-sunnah-favs" type="button" title="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" aria-label="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${state.favSunnahs.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.favSunnahs.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.favSunnahs.length, 'success')}</button>
@@ -7086,7 +7127,7 @@
                 <button id="toggle-hbm" type="button" title="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" aria-label="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.hadithBookmarks.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.hadithBookmarks.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.hadithBookmarks.length, 'success')}</button>
                 <button id="toggle-hnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${countNotesByPrefix('hadith:') ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}${iconCountBadge(countNotesByPrefix('hadith:'), 'primary')}</button>
               </div>
-              <span class="text-xs text-[var(--muted-foreground)]">${BUKHARI_LOADED ? '✓ সিহাহ সিত্তাহ + ১৯২৫ প্রেক্ষাপট ও ব্যাখ্যা অফলাইন প্রস্তুত' : 'হাদিস ডেটাবেজ প্রস্তুত হচ্ছে...'}</span>
+              ${!BUKHARI_LOADED ? '<span class="text-sm text-[var(--muted-foreground)]">হাদিস লোড হচ্ছে...</span>' : ''}
             </div>
           </div>
 
@@ -7112,7 +7153,7 @@
                           <p class="text-sm font-bold truncate">${b.nameBn}</p>
                           <span class="arabic-text text-sm text-[var(--success)] shrink-0">${b.nameAr}</span>
                         </div>
-                        <p class="text-xs text-[var(--muted-foreground)] truncate">${chapCnt ? `${toBnNum(chapCnt)}টি অধ্যায় • ` : ''}${toBnNum(b.totalCount)} হাদিস • ${b.authorBn}</p>
+                        <p class="text-sm text-[var(--muted-foreground)] truncate">${chapCnt ? `${toBnNum(chapCnt)} অধ্যায় • ` : ''}${toBnNum(b.totalCount)} হাদিস</p>
                       </div>
                     </div>
                     <button data-mark-hbook="${b.id}" type="button" title="${isMarked ? 'মার্ক সরান' : 'গ্রন্থ মার্ক করুন'}" aria-label="মার্ক করুন" class="mark-btn w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 text-base cursor-pointer ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">
@@ -7577,14 +7618,13 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <h2 class="text-base font-bold flex items-center gap-1.5">${ico('checkCircle','w-4 h-4 text-[var(--success)]')}<span>${t('tab_amal')}</span></h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${t('amal_subtitle')}</p>
               </div>
               <!-- Date Switcher (Edit Past Days) -->
-              <div class="flex items-center gap-1.5 flex-wrap text-xs">
-                <button id="amal-prev-day" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">← আগের দিন</button>
-                <span id="amal-selected-date-label" class="px-2.5 py-1.5 rounded-xl border ${isSelToday ? 'emerald-pill border-[var(--success)] font-bold' : 'warning-pill border-[var(--warning)] font-bold'}">${formatDateKeyBn(selDate)}</span>
-                <button id="amal-next-day" type="button" ${isSelToday ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] ${isSelToday ? 'opacity-40 cursor-not-allowed' : 'hover:border-[var(--success)] cursor-pointer'} font-semibold">পরের দিন →</button>
-                ${!isSelToday ? `<button id="amal-jump-today" type="button" class="px-2.5 py-1.5 rounded-xl emerald-pill border border-[var(--success)] cursor-pointer font-bold">আজে ফিরুন</button>` : ''}
+              <div class="flex items-center gap-1.5 w-full sm:w-auto text-sm">
+                <button id="amal-prev-day" type="button" title="আগের দিন" aria-label="আগের দিন" class="w-9 h-9 shrink-0 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-bold inline-flex items-center justify-center">‹</button>
+                <span id="amal-selected-date-label" class="flex-1 sm:flex-none text-center px-2.5 py-1.5 rounded-xl border truncate ${isSelToday ? 'emerald-pill border-[var(--success)] font-bold' : 'warning-pill border-[var(--warning)] font-bold'}">${formatDateKeyBn(selDate)}</span>
+                <button id="amal-next-day" type="button" title="পরের দিন" aria-label="পরের দিন" ${isSelToday ? 'disabled' : ''} class="w-9 h-9 shrink-0 rounded-xl bg-[var(--content)] border border-[var(--border)] ${isSelToday ? 'opacity-40 cursor-not-allowed' : 'hover:border-[var(--success)] cursor-pointer'} font-bold inline-flex items-center justify-center">›</button>
+                ${!isSelToday ? `<button id="amal-jump-today" type="button" class="px-2.5 py-1.5 shrink-0 rounded-xl emerald-pill border border-[var(--success)] cursor-pointer font-bold">আজ</button>` : ''}
               </div>
             </div>
 
@@ -7830,9 +7870,15 @@
               <div class="p-4 rounded-2xl border ${eligible ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'} text-center space-y-1">
                 <p class="text-xs text-[var(--muted-foreground)]">প্রদেয় যাকাত (২.৫%)</p>
                 <p id="zakat-due-val" class="text-3xl font-bold tabular-nums text-[var(--success)]">${fmtBDT(zakatDue)}</p>
-                <p id="zakat-status-msg" class="text-xs font-medium pt-1">
-                  ${eligible ? `${ico('checkCircle','w-3.5 h-3.5 text-[var(--success)]')} আপনার সম্পদ নিসাব পরিমাণ অতিক্রম করেছে — যাকাত ফরজ।` : `${ico('info','w-3.5 h-3.5 text-[var(--muted-foreground)]')} নিট সম্পদ নিসাবের কম হওয়ায় যাকাত ফরজ নয়।`}
+                <p id="zakat-status-msg" class="text-sm font-medium pt-1">
+                  ${eligible ? `${ico('checkCircle','w-4 h-4 text-[var(--success)]')} নিসাব অতিক্রম করেছে — যাকাত ফরজ` : `${ico('info','w-4 h-4 text-[var(--muted-foreground)]')} নিট সম্পদ নিসাবের নিচে`}
                 </p>
+                <div class="pt-2 space-y-1">
+                  <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
+                    <div class="h-full rounded-full ${eligible ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'}" style="width:${Math.min(100, Math.round((netWealth / Math.max(activeNisab, 1)) * 100))}%;"></div>
+                  </div>
+                  <p class="text-sm text-[var(--muted-foreground)] tabular-nums">নিসাবের ${toBnNum(Math.min(999, Math.round((netWealth / Math.max(activeNisab, 1)) * 100)))}%</p>
+                </div>
               </div>
               <div class="space-y-2 text-xs">
                 <div class="flex justify-between py-1.5 border-b border-[var(--border)]">
@@ -8835,7 +8881,6 @@
           if (isLoggedDay) hasTodayAnyLog = true;
           totalSelectedDayCost += dayCost;
 
-          // Previous-day comparison for motivating encouragement banner
           const prevEntry = logs[prevDk] || null;
           const prevCount = prevEntry ? Number(prevEntry.count || 0) : 0;
           const prevPrice = prevEntry ? Number(prevEntry.unitPrice !== undefined ? prevEntry.unitPrice : h.unitPrice || 0) : Number(h.unitPrice || 0);
@@ -8849,61 +8894,24 @@
           if (isLoggedDay && prevEntry) {
             const diffCount = prevCount - dayCount;
             const diffCost = prevCost - dayCost;
-            if (diffCount > 0 || diffCost > 0) {
-              let msg = '';
-              if (dayCount === 0) {
-                msg = `অভিনন্দন! মাশাআল্লাহ — আগের দিনের চেয়ে আজ ${toBnNum(diffCount)} ${escapeHtml(unit)} কমিয়ে সম্পূর্ণ মুক্ত দিন কাটিয়েছেন এবং ${fmtTk(Math.max(0, diffCost))} কম খরচ করেছেন!`;
-              } else if (diffCount > 0 && diffCost > 0) {
-                msg = `অভিনন্দন! আগের দিনের চেয়ে আজ ${toBnNum(diffCount)} ${escapeHtml(unit)} কমিয়েছেন এবং ${fmtTk(diffCost)} কম খরচ করেছেন!`;
-              } else if (diffCount > 0) {
-                msg = `অভিনন্দন! আগের দিনের চেয়ে আজ ${toBnNum(diffCount)} ${escapeHtml(unit)} কমিয়েছেন!`;
-              } else {
-                msg = `অভিনন্দন! আগের দিনের চেয়ে আজ ${fmtTk(diffCost)} কম খরচ করেছেন!`;
-              }
-              encourageHtml = `
-                <div class="px-3 py-2 rounded-xl emerald-tint border border-soft-success text-xs font-semibold text-[var(--success)] flex items-center gap-2">
-                  ${ico('trophy','w-4 h-4 shrink-0')}
-                  <span>${msg}</span>
-                </div>
-              `;
-            } else if (dayCount === 0 && prevCount === 0) {
-              encourageHtml = `
-                <div class="px-3 py-2 rounded-xl emerald-tint border border-soft-success text-xs font-semibold text-[var(--success)] flex items-center gap-2">
-                  ${ico('sparkle','w-4 h-4 shrink-0')}
-                  <span>অভিনন্দন! মাশাআল্লাহ — আগের দিনের মতো আজও সম্পূর্ণ মুক্ত দিন (০ ${escapeHtml(unit)}) ধরে রেখেছেন!</span>
-                </div>
-              `;
-            } else if (diffCount === 0 && dayCount > 0) {
-              encourageHtml = `
-                <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center gap-2">
-                  ${ico('info','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
-                  <span>আগের দিনের সমান (${toBnNum(dayCount)} ${escapeHtml(unit)}) — আগামীকাল অন্তত ১ ${escapeHtml(unit)} কমানোর চেষ্টা করুন ইনশাআল্লাহ।</span>
-                </div>
-              `;
-            } else if (diffCount < 0) {
-              encourageHtml = `
-                <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-soft-warning text-xs text-[var(--warning)] flex items-center gap-2">
-                  ${ico('alert','w-3.5 h-3.5 shrink-0')}
-                  <span>আগের দিনের চেয়ে আজ ${toBnNum(-diffCount)} ${escapeHtml(unit)} (${fmtTk(Math.max(0, -diffCost))}) বেশি হয়েছে — হতাশ হবেন না, আগামীকাল আবার কমিয়ে নিন ইনশাআল্লাহ।</span>
-                </div>
-              `;
+            if (dayCount === 0 && prevCount > 0) {
+              encourageHtml = `<div class="px-3 py-2 rounded-xl emerald-tint text-sm font-semibold text-[var(--success)] flex items-center gap-2">${ico('trophy','w-4 h-4 shrink-0')}<span>মাশাআল্লাহ! আজ ০ ${escapeHtml(unit)}—আগের দিনের চেয়ে ${fmtTk(diffCost)} সাশ্রয়!</span></div>`;
+            } else if (diffCount > 0 || diffCost > 0) {
+              const parts = [];
+              if (diffCount > 0) parts.push(`${toBnNum(diffCount)} ${escapeHtml(unit)} কম`);
+              if (diffCost > 0) parts.push(`${fmtTk(diffCost)} কম খরচ`);
+              encourageHtml = `<div class="px-3 py-2 rounded-xl emerald-tint text-sm font-semibold text-[var(--success)] flex items-center gap-2">${ico('trophy','w-4 h-4 shrink-0')}<span>অভিনন্দন! আগের দিনের চেয়ে আজ ${parts.join(' ও ')}।</span></div>`;
             }
           } else if (isLoggedDay && dayCount === 0) {
-            encourageHtml = `
-              <div class="px-3 py-2 rounded-xl emerald-tint border border-soft-success text-xs font-semibold text-[var(--success)] flex items-center gap-2">
-                ${ico('trophy','w-4 h-4 shrink-0')}
-                <span>অভিনন্দন! মাশাআল্লাহ — আজ একটি সম্পূর্ণ মুক্ত দিন (০ ${escapeHtml(unit)}) কাটিয়েছেন!</span>
-              </div>
-            `;
+            encourageHtml = `<div class="px-3 py-2 rounded-xl emerald-tint text-sm font-semibold text-[var(--success)] flex items-center gap-2">${ico('sparkle','w-4 h-4 shrink-0')}<span>মাশাআল্লাহ! আজ সম্পূর্ণ মুক্ত দিন (০ ${escapeHtml(unit)})।</span></div>`;
           }
 
-          // Monthly rows for this habit
           const monthRows = Object.entries(logs)
             .filter(([k]) => k.startsWith(mk + '-'))
             .map(([k, v]) => {
-              const cnt = Number(v.count || 0);
-              const pr = Number(v.unitPrice !== undefined ? v.unitPrice : h.unitPrice || 0);
-              return { dateKey: k, count: cnt, unitPrice: pr, cost: cnt * pr };
+              const c = Number(v.count || 0);
+              const p = Number(v.unitPrice !== undefined ? v.unitPrice : h.unitPrice || 0);
+              return { dateKey: k, count: c, unitPrice: p, cost: c * p };
             })
             .sort((a, b) => b.dateKey.localeCompare(a.dateKey));
 
@@ -8911,10 +8919,7 @@
           const mCost = monthRows.reduce((s, r) => s + r.cost, 0);
           const mCleanDays = monthRows.filter(r => r.count === 0).length;
 
-          // Baseline daily count for Savings -> Sadaqah estimation
-          const allCounts = Object.values(logs).map(v => Number(v.count || 0));
-          const maxObs = allCounts.length ? Math.max(...allCounts) : 0;
-          const baseCnt = h.dailyLimit > 0 ? Math.max(h.dailyLimit, 1) : Math.max(maxObs, 1);
+          const baseDaily = h.dailyLimit > 0 ? h.dailyLimit : Math.max(1, ...Object.values(logs).map(v => Number(v.count || 0)));
           for (const [logDk, v] of Object.entries(logs)) {
             const cnt = Number(v.count || 0);
             const pr = Number(v.unitPrice !== undefined ? v.unitPrice : h.unitPrice || 0);
@@ -8922,7 +8927,7 @@
             grandAllTimeCost += cTotal;
             grandAllTimeCount += cnt;
             if (cnt === 0) totalCleanDaysAll += 1;
-            if (cnt < baseCnt) totalSavedCost += (baseCnt - cnt) * pr;
+            if (baseDaily > 0 && cnt < baseDaily) totalSavedCost += (baseDaily - cnt) * pr;
             if (logDk.startsWith(selectedYear + '-')) {
               grandYearCost += cTotal;
               grandYearCount += cnt;
@@ -8935,16 +8940,11 @@
           }
 
           allHabitsMonthRows.push({
-            id: h.id,
-            name: h.name,
-            unit,
+            id: h.id, name: h.name, unit,
             unitPrice: Number(h.unitPrice || 0),
-            mCount,
-            mCost,
-            mCleanDays
+            mCount, mCost, mCleanDays
           });
 
-          // Clean streak ending today
           let cleanStreak = 0;
           for (let i = 0; i < 365; i++) {
             const d = shiftDateKey(tKey, -i);
@@ -8953,10 +8953,8 @@
             else break;
           }
 
-          // Also check longest consecutive 0-count clean streak in logs for milestone badges
           const zeroDates = Object.entries(logs).filter(([, v]) => Number(v.count) === 0).map(([k]) => k).sort();
-          let longestZeroRun = cleanStreak;
-          let curRun = 0;
+          let longestZeroRun = cleanStreak, curRun = 0;
           for (let zi = 0; zi < zeroDates.length; zi++) {
             if (zi === 0) curRun = 1;
             else curRun = (shiftDateKey(zeroDates[zi - 1], 1) === zeroDates[zi]) ? curRun + 1 : 1;
@@ -8964,67 +8962,55 @@
           }
           if (longestZeroRun > bestCleanStreakAll) bestCleanStreakAll = longestZeroRun;
           const overLimit = h.dailyLimit > 0 && dayCount > h.dailyLimit;
+          const limitPct = h.dailyLimit > 0 ? Math.min(100, Math.round((dayCount / h.dailyLimit) * 100)) : (dayCount > 0 ? 100 : 0);
 
           return `
-            <section id="quit-habit-card-${h.id}" class="bg-[var(--card)] border ${overLimit ? 'border-soft-error' : (isLoggedDay && dayCount === 0 ? 'border-soft-success' : 'border-[var(--border)]')} rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="w-6 h-6 rounded-lg emerald-pill text-xs font-bold flex items-center justify-center tabular-nums shrink-0">${toBnNum(idx + 1)}</span>
-                  <h3 class="text-sm sm:text-base font-bold truncate">${escapeHtml(h.name)}</h3>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">${fmtTk(h.unitPrice)} / ${escapeHtml(unit)}</span>
-                  ${isLoggedDay && dayCount === 0
-                    ? `<span class="px-2 py-0.5 rounded-full emerald-pill text-[11px] font-bold">মুক্ত দিন!</span>`
-                    : (overLimit ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold border border-[var(--error)] text-[var(--error)]">সীমা অতিক্রম</span>` : '')}
+            <section id="quit-habit-card-${h.id}" class="infog-card p-3 space-y-2.5 ${overLimit ? 'border-soft-error' : (isLoggedDay && dayCount === 0 ? 'border-soft-success' : '')}">
+              <!-- Compact 1-Row Habit Header -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-7 h-7 rounded-lg emerald-pill text-sm font-bold flex items-center justify-center tabular-nums shrink-0">${toBnNum(idx + 1)}</span>
+                  <h3 class="text-base font-bold truncate">${escapeHtml(h.name)}</h3>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="text-[11px] px-2 py-1 rounded-lg emerald-tint border border-soft-success text-[var(--success)] font-semibold inline-flex items-center gap-1 tabular-nums">${ico('flame','w-3 h-3')} ${toBnNum(cleanStreak)} মুক্ত দিন</span>
-                  <button data-quit-edit-habit="${h.id}" type="button" title="সম্পাদনা" class="text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">✎</button>
-                  <button data-quit-del-habit="${h.id}" type="button" title="মুছুন" class="inline-flex items-center text-xs px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">${ico('trash','w-3.5 h-3.5')}</button>
+                  <span class="px-2 py-0.5 rounded-full emerald-tint text-[var(--success)] font-bold inline-flex items-center gap-1 tabular-nums text-sm">${ico('flame','w-3.5 h-3.5')} ${toBnNum(cleanStreak)} দি.</span>
+                  <button data-quit-edit-habit="${h.id}" type="button" title="সম্পাদনা" aria-label="সম্পাদনা" class="w-8 h-8 rounded-lg bg-[var(--content)] hover:text-[var(--success)] inline-flex items-center justify-center cursor-pointer">${ico('note','w-3.5 h-3.5')}</button>
+                  <button data-quit-del-habit="${h.id}" type="button" title="মুছুন" aria-label="মুছুন" class="w-8 h-8 rounded-lg bg-[var(--content)] hover:text-[var(--error)] inline-flex items-center justify-center cursor-pointer">${ico('trash','w-3.5 h-3.5')}</button>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                <!-- Quick +/- Counter -->
-                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col justify-between gap-2">
-                  <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
-                    <span>সংখ্যা (${escapeHtml(unit)})</span>
-                    ${h.dailyLimit > 0 ? `<span class="tabular-nums">সীমা: ${toBnNum(h.dailyLimit)} ${escapeHtml(unit)}</span>` : ''}
-                  </div>
-                  <div class="flex items-center justify-center gap-2">
-                    <button data-quit-dec="${h.id}" type="button" aria-label="১টি কমান" class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] text-base font-bold cursor-pointer">−</button>
-                    <input id="quit-cnt-${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-20 text-center text-xl font-extrabold bg-[var(--card)] border border-[var(--border)] rounded-xl py-1 tabular-nums focus:outline-none focus:border-[var(--success)]" />
-                    <button data-quit-inc="${h.id}" type="button" aria-label="১টি বাড়ান" class="w-9 h-9 rounded-xl emerald-pill border border-[var(--success)] text-base font-bold cursor-pointer">+</button>
-                  </div>
-                </div>
-
-                <!-- Per-unit Price & Save Actions -->
-                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col justify-between gap-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <label for="quit-price-${h.id}" class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">প্রতিটির দাম (৳)</label>
-                    <input id="quit-price-${h.id}" type="number" min="0" step="1" value="${dayPrice}" class="rep-num-input w-24 text-right text-xs font-bold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 tabular-nums focus:outline-none focus:border-[var(--success)]" />
+              <!-- Unified Single-Row Infographic Control Bar -->
+              <div class="infog-strip p-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5">
+                    <button data-quit-dec="${h.id}" type="button" aria-label="১টি কমান" class="w-9 h-9 rounded-xl bg-[var(--card)] hover:text-[var(--success)] text-lg font-bold cursor-pointer">−</button>
+                    <input id="quit-cnt-${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-14 text-center text-lg font-extrabold bg-[var(--card)] rounded-xl py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <button data-quit-inc="${h.id}" type="button" aria-label="১টি বাড়ান" class="w-9 h-9 rounded-xl emerald-pill text-lg font-bold cursor-pointer">+</button>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button data-quit-save-entry="${h.id}" type="button" class="flex-1 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1">${ico('save','w-3.5 h-3.5')}<span>সেভ</span></button>
-                    <button data-quit-zero="${h.id}" type="button" title="আজ ০টি (মুক্ত দিন) হিসেবে সেভ করুন" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-soft-success hover:border-[var(--success)] text-xs font-bold text-[var(--success)] cursor-pointer">০ মুক্ত দিন</button>
+                    <label for="quit-price-${h.id}" class="text-[var(--muted-foreground)] font-semibold">৳</label>
+                    <input id="quit-price-${h.id}" type="number" min="0" step="1" value="${dayPrice}" aria-label="প্রতিটির দাম" class="rep-num-input w-16 text-center text-sm font-bold bg-[var(--card)] rounded-xl py-1.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <button data-quit-save-entry="${h.id}" type="button" class="px-3 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer inline-flex items-center gap-1">${ico('save','w-3.5 h-3.5')}<span>সেভ</span></button>
+                    <button data-quit-zero="${h.id}" type="button" title="আজ ০টি (মুক্ত দিন)" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] text-[var(--success)] font-bold cursor-pointer">০</button>
                   </div>
                 </div>
+                ${h.dailyLimit > 0 ? `
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-1.5 rounded-full bg-[var(--card)] overflow-hidden">
+                      <div class="h-full rounded-full ${overLimit ? 'bg-[var(--error)]' : 'bg-[var(--success)]'}" style="width:${limitPct}%;"></div>
+                    </div>
+                    <span class="text-sm tabular-nums ${overLimit ? 'text-[var(--error)] font-bold' : 'text-[var(--muted-foreground)]'}">${toBnNum(dayCount)}/${toBnNum(h.dailyLimit)} ${escapeHtml(unit)}</span>
+                  </div>
+                ` : ''}
+              </div>
 
-                <!-- Selected Day & Month Cost Snapshot -->
-                <div class="p-3 rounded-xl emerald-tint border border-soft-success flex flex-col justify-between gap-1.5">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <span class="text-[11px] text-[var(--muted-foreground)]">${formatBnDateKey(dk)}</span>
-                    <span class="text-lg font-extrabold tabular-nums">${fmtTk(dayCost)}</span>
-                  </div>
-                  <p class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${toBnNum(dayCount)} ${escapeHtml(unit)} × ${fmtTk(dayPrice)}</p>
-                  <div class="pt-1.5 border-t border-[var(--border)] flex items-center justify-between text-[11px]">
-                    <span class="text-[var(--muted-foreground)]">${formatBnMonthKey(mk)}:</span>
-                    <strong class="tabular-nums text-[var(--warning)]">${toBnNum(mCount)} ${escapeHtml(unit)} • ${fmtTk(mCost)}</strong>
-                  </div>
-                </div>
+              <!-- Compact 2-Column Cost Snapshot Footer -->
+              <div class="flex items-center justify-between gap-2 text-sm px-0.5">
+                <span class="text-[var(--muted-foreground)] tabular-nums">দিন: <strong class="text-[var(--foreground)]">${fmtTk(dayCost)}</strong></span>
+                <span class="text-[var(--muted-foreground)] tabular-nums">মাস: <strong class="text-[var(--warning)]">${toBnNum(mCount)} ${escapeHtml(unit)} • ${fmtTk(mCost)}</strong></span>
               </div>
 
               ${encourageHtml}
-
             </section>
           `;
         }).join('');
@@ -9039,142 +9025,90 @@
           const diffC = prevMonthCost - grandMonthCost;
           const pct = Math.round((Math.abs(diffC) / prevMonthCost) * 100);
           if (diffC > 0) {
-            momHtml = `
-              <div class="p-3 rounded-xl emerald-tint border border-soft-success text-xs font-semibold text-[var(--success)] flex items-center gap-2">
-                ${ico('trophy','w-4 h-4 shrink-0')}
-                <span>গত মাসের (${formatBnMonthKey(prevMk)}: ${fmtTk(prevMonthCost)}) তুলনায় এই মাসে খরচ <strong>${toBnNum(pct)}%</strong> কমিয়েছেন এবং <strong>${fmtTk(diffC)}</strong> সাশ্রয় করেছেন!</span>
-              </div>
-            `;
+            momHtml = `<div class="px-3 py-2 rounded-xl emerald-tint text-sm font-semibold text-[var(--success)] flex items-center gap-2">${ico('trophy','w-4 h-4 shrink-0')}<span>গত মাসের চেয়ে <strong>${toBnNum(pct)}%</strong> কম খরচ (${fmtTk(diffC)} সাশ্রয়)!</span></div>`;
           } else if (diffC < 0) {
-            momHtml = `
-              <div class="p-3 rounded-xl bg-[var(--content)] border border-soft-warning text-xs text-[var(--warning)] flex items-center gap-2">
-                ${ico('alert','w-4 h-4 shrink-0')}
-                <span>গত মাসের (${formatBnMonthKey(prevMk)}: ${fmtTk(prevMonthCost)}) তুলনায় এই মাসে খরচ <strong>${toBnNum(pct)}%</strong> (${fmtTk(-diffC)}) বেশি হয়েছে—বাকি দিনগুলোতে কমিয়ে নিন ইনশাআল্লাহ।</span>
-              </div>
-            `;
-          } else {
-            momHtml = `
-              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center gap-2">
-                ${ico('info','w-4 h-4 text-[var(--success)] shrink-0')}
-                <span>গত মাসের (${formatBnMonthKey(prevMk)}) সমান খরচ (${fmtTk(grandMonthCost)})—পরের মাসে আরও কমানোর লক্ষ্য নিন।</span>
-              </div>
-            `;
+            momHtml = `<div class="px-3 py-2 rounded-xl bg-[var(--content)] text-sm text-[var(--warning)] flex items-center gap-2">${ico('alert','w-4 h-4 shrink-0')}<span>গত মাসের চেয়ে <strong>${toBnNum(pct)}%</strong> (${fmtTk(-diffC)}) বেশি খরচ হয়েছে।</span></div>`;
           }
-        } else {
-          momHtml = `
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)] flex items-center gap-2">
-              ${ico('chart','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
-              <span>গত মাস (${formatBnMonthKey(prevMk)}) এন্ট্রি না থাকায় তুলনামূলক শতকরা হার আগামী মাস থেকে স্বয়ংক্রিয়ভাবে দেখাবে।</span>
-            </div>
-          `;
         }
 
         summarySectionHtml = `
-          <!-- Combined All-Habits Monthly Expense Summary Table -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <!-- Compact Infographic Monthly Expense Table with Spend-Share Bars -->
+          <section class="infog-card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold flex items-center gap-1.5">${ico('coins','w-4 h-4 text-[var(--success)]')}<span>সকল অভ্যাসের মাসিক খরচের টেবিল — ${formatBnMonthKey(mk)}</span></h3>
-                <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">নতুন অভ্যাস যোগ করলেই এখানে স্বয়ংক্রিয়ভাবে নতুন সারি যুক্ত হবে</p>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button id="quit-prev-month" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">‹ আগের মাস</button>
-                <span class="text-xs font-bold px-3 py-1.5 rounded-xl emerald-pill">${formatBnMonthKey(mk)}</span>
-                <button id="quit-next-month" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">পরের মাস ›</button>
+              <h3 class="text-base font-bold flex items-center gap-1.5">${ico('coins','w-4 h-4 text-[var(--success)]')}<span>মাসিক হিসাব</span></h3>
+              <div class="flex items-center gap-1 bg-[var(--content)] rounded-xl p-0.5">
+                <button id="quit-prev-month" type="button" aria-label="আগের মাস" class="w-8 h-8 rounded-lg hover:text-[var(--success)] font-bold cursor-pointer">‹</button>
+                <span class="px-2 font-bold text-[var(--success)] text-sm">${formatBnMonthKey(mk)}</span>
+                <button id="quit-next-month" type="button" aria-label="পরের মাস" class="w-8 h-8 rounded-lg hover:text-[var(--success)] font-bold cursor-pointer">›</button>
               </div>
             </div>
 
-            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
-              <table class="w-full text-xs text-left">
-                <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
-                  <tr>
-                    <th class="px-3 py-2.5 font-bold">পণ্যের নাম</th>
-                    <th class="px-3 py-2.5 font-bold text-right">পণ্যের দাম</th>
-                    <th class="px-3 py-2.5 font-bold text-center">পণ্যের সংখ্যা</th>
-                    <th class="px-3 py-2.5 font-bold text-right">মোট টাকা</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[var(--border)]">
-                  ${allHabitsMonthRows.map(r => `
-                    <tr data-quit-scroll-card="${r.id}" title="ক্লিক করে ${escapeHtml(r.name)} ব্লকে যান" class="bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer transition-colors">
-                      <td class="px-3 py-2.5 font-bold whitespace-nowrap">${escapeHtml(r.name)}</td>
-                      <td class="px-3 py-2.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${fmtTk(r.unitPrice)} / ${escapeHtml(r.unit)}</td>
-                      <td class="px-3 py-2.5 text-center tabular-nums font-bold whitespace-nowrap">${toBnNum(r.mCount)} ${escapeHtml(r.unit)}</td>
-                      <td class="px-3 py-2.5 text-right tabular-nums font-bold whitespace-nowrap ${r.mCost > 0 ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${fmtTk(r.mCost)}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-                <tfoot class="bg-[var(--content)] border-t-2 border-[var(--border)] font-extrabold">
-                  <tr>
-                    <td class="px-3 py-2.5 text-[var(--foreground)]" colspan="2">সর্বমোট খরচ (${toBnNum(allHabitsMonthRows.length)}টি পণ্য)</td>
-                    <td class="px-3 py-2.5 text-center tabular-nums">${toBnNum(grandMonthCount)} টি</td>
-                    <td class="px-3 py-2.5 text-right tabular-nums text-[var(--warning)] text-sm">${fmtTk(grandMonthCost)}</td>
-                  </tr>
-                </tfoot>
-              </table>
+            <div class="infog-strip overflow-hidden">
+              <div class="divide-y divide-[var(--border)]">
+                ${allHabitsMonthRows.map(r => {
+                  const share = grandMonthCost > 0 ? Math.max(4, Math.round((r.mCost / grandMonthCost) * 100)) : 0;
+                  return `
+                    <div data-quit-scroll-card="${r.id}" class="px-3 py-2.5 hover:bg-[var(--card)] cursor-pointer transition-colors space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold truncate">${escapeHtml(r.name)}</span>
+                        <span class="tabular-nums font-bold shrink-0 ${r.mCost > 0 ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${toBnNum(r.mCount)} ${escapeHtml(r.unit)} • ${fmtTk(r.mCost)}</span>
+                      </div>
+                      ${grandMonthCost > 0 ? `<div class="w-full h-1.5 rounded-full bg-[var(--card)] overflow-hidden"><div class="h-full rounded-full bg-[var(--warning)]" style="width:${share}%;"></div></div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="px-3 py-2.5 border-t border-[var(--border)] bg-[var(--card)] flex items-center justify-between gap-2 font-extrabold">
+                <span>মোট (${toBnNum(allHabitsMonthRows.length)}টি)</span>
+                <span class="tabular-nums text-[var(--warning)]">${toBnNum(grandMonthCount)} টি • ${fmtTk(grandMonthCost)}</span>
+              </div>
             </div>
-
             ${momHtml}
           </section>
 
-          <!-- Savings -> Sadaqah Impact + Clean-Day Milestone Badges -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
-            <!-- Savings -> Sadaqah Card -->
-            <div class="p-3.5 rounded-xl emerald-tint border border-soft-success space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-[var(--success)] inline-flex items-center gap-1.5">${ico('heart','w-4 h-4')}<span>সাশ্রয় ও সদকা হিসাব</span></span>
-                <span class="text-lg font-extrabold text-[var(--success)] tabular-nums">${fmtTk(totalSavedCost)}</span>
+          <!-- Compact Sadaqah Ribbon + 5-Node Horizontal Milestone Progression Track -->
+          <section class="infog-card p-3.5 space-y-3">
+            <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+              <div class="min-w-0">
+                <p class="font-bold text-[var(--success)] flex items-center gap-1.5">${ico('heart','w-4 h-4')}<span>সাশ্রয় ও সদকা</span></p>
+                <p class="text-[var(--muted-foreground)]">${totalSavedCost >= 100 ? `প্রায় <strong>${toBnNum(mealsCount)} জন</strong> মানুষের ইফতার/খাবারের সমমূল্য` : 'অভ্যাস কমালেই এখানে সদকার হিসাব জমবে'}</p>
               </div>
-              <p class="text-xs text-[var(--foreground)] leading-relaxed">
-                ${totalSavedCost >= 100
-                  ? `মাশাআল্লাহ! দৈনিক সীমার চেয়ে অভ্যাস কমিয়ে আপনি আনুমানিক <strong>${fmtTk(totalSavedCost)}</strong> সাশ্রয় করেছেন—যা দিয়ে প্রায় <strong>${toBnNum(mealsCount)} জন</strong> অসহায় মানুষকে ইফতার বা খাবার খাওয়ানো সম্ভব!`
-                  : 'প্রতিদিন দৈনিক সীমার চেয়ে কমিয়ে অভ্যাস ত্যাগ করলেই এখানে আপনার সাশ্রয়কৃত টাকা ও সদকার হিসাব জমতে থাকবে ইনশাআল্লাহ।'}
-              </p>
+              <span class="text-lg font-extrabold text-[var(--success)] tabular-nums shrink-0">${fmtTk(totalSavedCost)}</span>
             </div>
 
-            <!-- Clean-Day Milestone Badges (3, 7, 15, 30, 40 days) -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
-                <span class="font-bold inline-flex items-center gap-1.5">${ico('trophy','w-4 h-4 text-[var(--success)]')}<span>মাইলস্টোন ও অর্জন ব্যাজ</span></span>
-                <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums">সর্বোচ্চ ধারাবাহিক/মোট মুক্ত দিন: <strong>${toBnNum(progressDays)} দিন</strong></span>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold inline-flex items-center gap-1.5">${ico('trophy','w-4 h-4 text-[var(--success)]')}<span>মাইলস্টোন</span></span>
+                <span class="text-[var(--muted-foreground)] tabular-nums">মুক্ত দিন: <strong class="text-[var(--foreground)]">${toBnNum(progressDays)}</strong></span>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div class="relative grid grid-cols-5 gap-1 pt-1">
+                <div class="waqt-track-line" aria-hidden="true"></div>
                 ${QUIT_MILESTONES.map(m => {
                   const unlocked = progressDays >= m.days;
                   return `
-                    <div class="p-2.5 rounded-xl border text-center space-y-1 ${unlocked ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] opacity-70'}">
-                      <div class="flex items-center justify-center">${ico(unlocked ? 'trophy' : 'shield', 'w-4 h-4')}</div>
-                      <p class="text-xs font-extrabold tabular-nums">${toBnNum(m.days)} দিন</p>
-                      <p class="text-[10px] font-semibold">${m.title}</p>
-                      <p class="text-[10px] opacity-80">${unlocked ? '✓ অর্জিত' : `আরও ${toBnNum(m.days - progressDays)} দিন`}</p>
+                    <div class="relative z-10 flex flex-col items-center text-center py-1 rounded-xl ${unlocked ? 'emerald-tint' : ''}">
+                      <div class="h-4 flex items-center justify-center mb-1">
+                        <span class="rounded-full ${unlocked ? 'w-3 h-3 bg-[var(--success)] waqt-dot-active' : 'w-2 h-2 bg-[var(--muted-foreground)] opacity-40'}"></span>
+                      </div>
+                      <span class="font-bold tabular-nums ${unlocked ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${toBnNum(m.days)}</span>
+                      <span class="text-[var(--muted-foreground)]">দিন</span>
                     </div>
                   `;
                 }).join('')}
               </div>
             </div>
-          </section>
 
-          <section class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center gap-2.5">
-            ${ico('info','w-4 h-4 text-[var(--success)] shrink-0')}
-            <span>মহান আল্লাহ বলেন: <em>“তোমরা নিজেদেরকে ধ্বংসের মুখে ঠেলে দিও না”</em> (সূরা আল-বাকারা ২:১৯৫) এবং <em>“অপচয় করো না”</em> (সূরা আল-আরাফ ৭:৩১)। ধাপে ধাপে কমিয়ে আল্লাহর সাহায্যে ক্ষতিকর অভ্যাস ত্যাগ করুন।</span>
-          </section>
-
-          <!-- Compact Bottom 2-Counter Summary: Yearly Total + Lifetime Total -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>${toBnNum(selectedYear)} সালের মোট খরচ</span></p>
-                  <p class="text-[10px] text-[var(--muted-foreground)] mt-0.5 tabular-nums">মোট ${toBnNum(grandYearCount)} টি</p>
-                </div>
-                <p class="text-lg sm:text-xl font-extrabold text-[var(--warning)] tabular-nums shrink-0">${fmtTk(grandYearCost)}</p>
+            <!-- Unified Yearly + Lifetime Totals Split -->
+            <div class="infog-strip grid grid-cols-2 divide-x divide-[var(--border)] py-2.5">
+              <div class="px-3 space-y-0.5">
+                <p class="text-[var(--muted-foreground)] flex items-center gap-1">${ico('calendar','w-3.5 h-3.5 text-[var(--warning)]')}<span>${toBnNum(selectedYear)} সাল</span></p>
+                <p class="text-lg font-extrabold text-[var(--warning)] tabular-nums leading-tight">${fmtTk(grandYearCost)}</p>
+                <p class="text-[var(--muted-foreground)] tabular-nums">${toBnNum(grandYearCount)} টি</p>
               </div>
-              <div class="p-3 rounded-xl emerald-tint border border-soft-success flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[11px] font-semibold text-[var(--foreground)] flex items-center gap-1">${ico('coins','w-3.5 h-3.5 text-[var(--success)]')}<span>সারাজীবনের মোট খরচ</span></p>
-                  <p class="text-[10px] text-[var(--muted-foreground)] mt-0.5 tabular-nums">সর্বমোট ${toBnNum(grandAllTimeCount)} টি</p>
-                </div>
-                <p class="text-lg sm:text-xl font-extrabold text-[var(--warning)] tabular-nums shrink-0">${fmtTk(grandAllTimeCost)}</p>
+              <div class="px-3 space-y-0.5">
+                <p class="text-[var(--muted-foreground)] flex items-center gap-1">${ico('coins','w-3.5 h-3.5 text-[var(--success)]')}<span>সারাজীবন</span></p>
+                <p class="text-lg font-extrabold text-[var(--success)] tabular-nums leading-tight">${fmtTk(grandAllTimeCost)}</p>
+                <p class="text-[var(--muted-foreground)] tabular-nums">${toBnNum(grandAllTimeCount)} টি</p>
               </div>
             </div>
           </section>
@@ -9192,8 +9126,7 @@
         for (let i = 0; i < firstDow; i++) cells.push('<div></div>');
         for (let d = 1; d <= daysInM; d++) {
           const cellDk = `${cy}-${String(cm).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          let hasAnyLog = false;
-          let sumCnt = 0;
+          let hasAnyLog = false, sumCnt = 0;
           for (const h of state.quitHabits) {
             const e = h.logs && h.logs[cellDk];
             if (e) { hasAnyLog = true; sumCnt += Number(e.count || 0); }
@@ -9204,60 +9137,53 @@
             ? `<span class="w-1.5 h-1.5 rounded-full ${sumCnt === 0 ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'}"></span>`
             : '<span class="w-1.5 h-1.5"></span>';
           cells.push(`
-            <button data-quit-pick-date="${cellDk}" type="button" class="py-1.5 rounded-xl border text-xs font-bold tabular-nums flex flex-col items-center justify-center gap-0.5 cursor-pointer ${isSel ? 'emerald-pill border-[var(--success)]' : (isToday ? 'bg-[var(--card)] border-soft-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]')}">
+            <button data-quit-pick-date="${cellDk}" type="button" class="py-1 rounded-xl text-sm font-bold tabular-nums flex flex-col items-center justify-center gap-0.5 cursor-pointer ${isSel ? 'emerald-pill' : (isToday ? 'bg-[var(--card)] ring-1 ring-[var(--success)]' : 'bg-[var(--content)] hover:text-[var(--success)]')}">
               <span>${toBnNum(d)}</span>
               ${dot}
             </button>
           `);
         }
         topCalHtml = `
-          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <button id="quit-cal-prev" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">‹ আগের মাস</button>
-              <span class="text-xs font-bold text-[var(--success)]">${formatBnMonthKey(mk)}</span>
-              <button id="quit-cal-next" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">পরের মাস ›</button>
+              <button id="quit-cal-prev" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] font-bold cursor-pointer">‹</button>
+              <span class="font-bold text-[var(--success)]">${formatBnMonthKey(mk)}</span>
+              <button id="quit-cal-next" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--content)] font-bold cursor-pointer">›</button>
             </div>
-            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[var(--muted-foreground)]">
-              ${weekNames.map(w => `<div class="py-0.5">${w}</div>`).join('')}
+            <div class="grid grid-cols-7 gap-1 text-center font-bold text-[var(--muted-foreground)]">
+              ${weekNames.map(w => `<div>${w}</div>`).join('')}
             </div>
             <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
-            <div class="flex items-center justify-center gap-4 text-[10px] text-[var(--muted-foreground)] pt-0.5">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>মুক্ত দিন (০)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>এন্ট্রি করা দিন</span>
-            </div>
           </div>
         `;
       }
 
       return `
-        <div class="tab-panel space-y-4">
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="tab-panel">
+          <section class="infog-card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস ত্যাগ ও খরচ নিয়ন্ত্রণ ট্র্যাকার</span></h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">সবার উপরের ক্যালেন্ডার থেকে তারিখ বেছে একসাথে সব অভ্যাসের দৈনিক হিসাব ও মাসিক টেবিল রাখুন</p>
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button id="quit-sos-btn" type="button" class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-xl warning-pill border border-[var(--warning)] font-bold cursor-pointer">${ico('heart','w-3.5 h-3.5')}<span>এখন ইচ্ছা হচ্ছে!</span></button>
-                <button id="quit-add-habit-btn" type="button" class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] font-bold cursor-pointer">${ico('plus','w-3.5 h-3.5')}<span>নতুন অভ্যাস যোগ</span></button>
+              <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস ত্যাগ</span></h2>
+              <div class="flex items-center gap-1.5">
+                <button id="quit-sos-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl warning-pill font-bold cursor-pointer">${ico('heart','w-3.5 h-3.5')}<span>ইচ্ছা দমন</span></button>
+                <button id="quit-add-habit-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer">${ico('plus','w-3.5 h-3.5')}<span>যোগ</span></button>
               </div>
             </div>
 
             ${hasHabits ? `
-              <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <button id="quit-toggle-cal" type="button" class="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-xl border font-bold cursor-pointer ${state.quitCalOpen ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${ico('calendar','w-3.5 h-3.5')}<span>ক্যালেন্ডার</span></button>
-                  <button id="quit-prev-day" type="button" title="আগের দিন" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">‹</button>
-                  <input id="quit-date-input" type="date" value="${dk}" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--success)]" />
-                  <button id="quit-next-day" type="button" title="পরের দিন" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold cursor-pointer">›</button>
-                  ${dk !== tKey ? `<button id="quit-today-btn" type="button" class="px-2.5 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer">আজ</button>` : ''}
+              <div class="flex items-center justify-between gap-1.5 flex-wrap pt-2 border-t border-[var(--border)]">
+                <div class="flex items-center gap-1 flex-wrap">
+                  <button id="quit-toggle-cal" type="button" aria-label="ক্যালেন্ডার" title="ক্যালেন্ডার" class="w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer ${state.quitCalOpen ? 'emerald-pill' : 'bg-[var(--content)] hover:text-[var(--success)]'}">${ico('calendar','w-4 h-4')}</button>
+                  <button id="quit-prev-day" type="button" title="আগের দিন" class="w-8 h-9 rounded-xl bg-[var(--content)] font-bold cursor-pointer">‹</button>
+                  <input id="quit-date-input" type="date" value="${dk}" class="bg-[var(--content)] rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                  <button id="quit-next-day" type="button" title="পরের দিন" class="w-8 h-9 rounded-xl bg-[var(--content)] font-bold cursor-pointer">›</button>
+                  ${dk !== tKey ? `<button id="quit-today-btn" type="button" class="px-2.5 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer">আজ</button>` : ''}
                 </div>
-                <span class="text-xs px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] tabular-nums">${formatBnDateKey(dk)}-এর মোট খরচ: <strong class="text-[var(--warning)]">${fmtTk(totalSelectedDayCost)}</strong></span>
+                <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] tabular-nums font-bold text-[var(--warning)]">${fmtTk(totalSelectedDayCost)}</span>
               </div>
               ${hasTodayAnyLog && hasPrevAnyLog && totalSelectedDayCost < totalPrevDayCost ? `
-                <div class="px-3.5 py-2.5 rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center gap-2">
+                <div class="px-3 py-2 rounded-xl emerald-tint font-bold text-[var(--success)] flex items-center gap-2">
                   ${ico('trophy','w-4 h-4 shrink-0')}
-                  <span>অভিনন্দন! সব অভ্যাস মিলিয়ে আগের দিনের (${formatBnDateKey(prevDk)}) চেয়ে আজ মোট ${fmtTk(totalPrevDayCost - totalSelectedDayCost)} কম খরচ করেছেন!</span>
+                  <span>অভিনন্দন! আগের দিনের চেয়ে আজ ${fmtTk(totalPrevDayCost - totalSelectedDayCost)} কম খরচ!</span>
                 </div>
               ` : ''}
               ${topCalHtml}
