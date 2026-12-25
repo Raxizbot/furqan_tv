@@ -286,12 +286,12 @@
     .mem-card:hover:not(:disabled) { transform: translateY(-2px); }
     /* --- 3 BUILT-IN THEMES: DARK EMERALD (DEFAULT), SOFT LIGHT, WARM MUSHAF --- */
     html[data-theme="dark"] {
-      --background: #0b1117;
-      --foreground: #e8eef4;
-      --card: #121b23;
-      --content: #18232d;
-      --border: #243340;
-      --muted-foreground: #93a4b5;
+      --background: #080e13;
+      --foreground: #eaf0f6;
+      --card: #0f1821;
+      --content: #15212d;
+      --border: rgba(148, 179, 200, 0.13);
+      --muted-foreground: #8ea3b6;
       --success: #10b981;
       --warning: #f59e0b;
       --error: #f43f5e;
@@ -299,12 +299,12 @@
       --primary-foreground: #052016;
     }
     html[data-theme="light"] {
-      --background: #f3f7f5;
+      --background: #f2f6f4;
       --foreground: #12241e;
       --card: #ffffff;
-      --content: #ebf2ef;
-      --border: #d0dfd8;
-      --muted-foreground: #4c645c;
+      --content: #ecf3ef;
+      --border: rgba(15, 52, 40, 0.10);
+      --muted-foreground: #4c655c;
       --success: #047857;
       --warning: #b45309;
       --error: #be123c;
@@ -314,9 +314,9 @@
     html[data-theme="mushaf"] {
       --background: #f4ede0;
       --foreground: #2a2013;
-      --card: #fbf7ee;
-      --content: #efe5d0;
-      --border: #d8c8a8;
+      --card: #fcf8ef;
+      --content: #efe5d2;
+      --border: rgba(84, 62, 32, 0.14);
       --muted-foreground: #6c5b43;
       --success: #166534;
       --warning: #a16207;
@@ -408,46 +408,90 @@
     .bg-soft-card { background: color-mix(in srgb, var(--card) 88%, transparent); }
     .bg-soft-content { background: color-mix(in srgb, var(--content) 40%, transparent); }
     .bg-soft-border { background: color-mix(in srgb, var(--border) 60%, transparent); }
-    /* Uniform 4px horizontal + 8px vertical padding across ALL outer & nested blocks */
+    /* --- CLEAN INFOGRAPHIC DESIGN SYSTEM: BREATHING ROOM, HAIRLINE ELEVATION, ZERO BORDER SOUP --- */
+    #mobile-bottom-nav {
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .home-sec-label {
+      padding-left: 2px;
+      margin-top: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    .home-sec-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--success);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    .infog-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="light"] .infog-card,
+    html[data-theme="mushaf"] .infog-card {
+      box-shadow: 0 2px 10px -4px rgba(15, 45, 35, 0.08);
+    }
+    .infog-strip {
+      background: var(--content);
+      border-radius: 0.85rem;
+    }
+    .infog-quote-emerald {
+      border-left: 3px solid var(--success) !important;
+    }
+    .infog-quote-amber {
+      border-left: 3px solid var(--warning) !important;
+    }
+    .infog-hadith-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .waqt-track-line {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 13px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 9999px;
+    }
+    .waqt-dot-active {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 24%, transparent);
+    }
+    /* Balanced airy card padding (replaces cramped 4px text-on-border squeeze) */
+    #main-content > .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #main-content > .tab-panel > * {
+      margin-top: 0 !important;
+    }
     #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
-      padding: 8px 4px !important;
+      padding: 12px 11px;
+    }
+    @media (min-width: 640px) {
+      #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
+      #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
+      #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
+        padding: 14px 16px;
+      }
     }
     #main-content .surah-sticky-bar {
-      padding: 8px 4px !important;
+      padding: 8px 10px !important;
     }
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="p-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="px-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="py-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="p-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="px-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="py-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="p-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="px-"],
-    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="py-"] {
-      padding: 8px 4px !important;
-    }
-    /* Uniform 8px vertical spacing + 4px horizontal gap across ALL outer & nested blocks, cards, grids, and flex rows */
-    #main-content [class*="space-y-"] > :not([hidden]) ~ :not([hidden]) {
-      margin-top: 8px !important;
-    }
-    #main-content .grid[class*="gap-"],
-    #main-content .flex-col[class*="gap-"],
-    #main-content .flex.items-start[class*="gap-"] {
-      row-gap: 8px !important;
-      column-gap: 4px !important;
-    }
-    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-2"],
-    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-3"],
-    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-4"] {
-      row-gap: 8px !important;
-      column-gap: 4px !important;
-    }
-    /* Preserve tiny inline badge/counter boxes (like 7-day bar frames & ayah audio bar) */
-    #main-content .h-9.rounded-md {
-      padding: 2px !important;
-    }
+    /* Preserve exact pinned Ayah audio control box geometry */
     #main-content :is(section, article, button, div).rounded-2xl :is(div, article).ayah-rep-box.rounded-lg[class*="p-"],
     #main-content :is(section, article, button, div).rounded-2xl .ayah-rep-box {
       padding: 0 !important;
@@ -457,46 +501,51 @@
     #main-content .ayah-rep-box > .ayah-rep-counter {
       height: 100% !important;
     }
-    @media (max-width: 639px) {
-      #main-content :is(section, article, button, div).rounded-2xl {
-        border-radius: 0.75rem;
-      }
-    }
+    /* Harmonious heatmap tone without noisy borders */
+    .heat-lvl-0 { background: var(--content); color: var(--muted-foreground); border-color: transparent; }
+    .heat-lvl-1 { background: color-mix(in srgb, var(--success) 24%, var(--content)); color: var(--foreground); border-color: transparent; }
+    .heat-lvl-2 { background: color-mix(in srgb, var(--success) 54%, var(--content)); color: var(--foreground); border-color: transparent; }
+    .heat-lvl-3 { background: var(--success); color: var(--primary-foreground); border-color: transparent; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app-shell">
     <div id="top-chrome">
-      <div class="max-w-5xl mx-auto px-[4px] py-[6px] space-y-2">
+      <div class="max-w-5xl mx-auto px-2 sm:px-4 pt-2 pb-1">
 
-<header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-[8px] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-xl emerald-pill flex items-center justify-center shrink-0 border border-[var(--border)]">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2L14.8 5.2L19 5L18.8 9.2L22 12L18.8 14.8L19 19L14.8 18.8L12 22L9.2 18.8L5 19L5.2 14.8L2 12L5.2 9.2L5 5L9.2 5.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M13.8 8.6C12.1 8.8 10.8 10.2 10.8 12C10.8 13.8 12.1 15.2 13.8 15.4C12.9 16 11.7 16.1 10.6 15.6C9 14.9 8.2 13.1 8.8 11.3C9.3 9.7 10.9 8.5 12.6 8.5C13 8.5 13.4 8.5 13.8 8.6Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="app-title" class="text-base sm:text-lg font-bold tracking-tight truncate">Furkan TV</h1>
-            <span id="hijri-badge" class="text-xs px-2 py-0.5 rounded-full emerald-pill font-medium"></span>
+<header class="infog-card px-3 py-2.5 space-y-2 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl emerald-pill flex items-center justify-center shrink-0">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L14.8 5.2L19 5L18.8 9.2L22 12L18.8 14.8L19 19L14.8 18.8L12 22L9.2 18.8L5 19L5.2 14.8L2 12L5.2 9.2L5 5L9.2 5.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M13.8 8.6C12.1 8.8 10.8 10.2 10.8 12C10.8 13.8 12.1 15.2 13.8 15.4C12.9 16 11.7 16.1 10.6 15.6C9 14.9 8.2 13.1 8.8 11.3C9.3 9.7 10.9 8.5 12.6 8.5C13 8.5 13.4 8.5 13.8 8.6Z" fill="currentColor"/>
+            </svg>
           </div>
-          <p id="date-subtitle" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+          <div class="min-w-0">
+            <h1 id="app-title" class="text-[15px] sm:text-base font-bold tracking-tight leading-tight truncate">Furkan TV</h1>
+            <p id="date-subtitle" class="text-[11px] text-[var(--muted-foreground)] truncate leading-snug"></p>
+          </div>
         </div>
+        <span id="hijri-badge" class="sm:hidden shrink-0 text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-semibold"></span>
       </div>
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <div id="city-select" class="relative" aria-label="বিভাগ ও জেলা নির্বাচন"></div>
-        <button id="gps-locate-btn" type="button" title="অটো GPS লোকেশন শনাক্ত করুন" aria-label="অটো GPS লোকেশন" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span class="hidden sm:inline">GPS</span></button>
-        <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
-        <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium">হানাফি</button>
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="city-select" class="relative" aria-label="বিভাগ ও জেলা নির্বাচন"></div>
+          <button id="gps-locate-btn" type="button" title="অটো GPS লোকেশন শনাক্ত করুন" aria-label="অটো GPS লোকেশন" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] rounded-xl px-2.5 py-1.5 hover:text-[var(--success)] cursor-pointer font-medium transition-colors"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span class="hidden sm:inline">GPS</span></button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="hijri-badge-desktop" class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full emerald-pill font-semibold"></span>
+          <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
+        <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] rounded-xl px-3 py-1.5 hover:text-[var(--success)] cursor-pointer font-semibold transition-colors">হানাফি</button>
+        </div>
       </div>
     </header>
 
       </div>
     </div>
     <div id="main-scroll">
-      <div class="max-w-5xl mx-auto px-[4px] pt-[8px] pb-8">
+      <div class="max-w-5xl mx-auto px-2 sm:px-4 pt-2 pb-10">
         <main id="main-content" class="min-w-0"></main>
       </div>
     </div>
@@ -567,6 +616,7 @@
         tab_quran: 'কুরআন',
         tab_hadith: 'হাদিস',
         tab_tasbih: 'তাসবিহ',
+        tab_amal: 'আমল ট্র্যাকার',
         hanafi: 'হানাফি',
         shafi: 'শাফিঈ',
         current_waqt: 'বর্তমান ওয়াক্ত',
@@ -896,7 +946,7 @@
         ticks.push(`<line x1="120" y1="${120 - r2}" x2="120" y2="${120 - r1}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" transform="rotate(${deg} 120 120)"/>`);
       }
       const cls = compact
-        ? 'w-36 h-36 sm:w-[148px] sm:h-[148px] max-w-full shrink-0 select-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]'
+        ? 'w-[108px] h-[108px] sm:w-[132px] sm:h-[132px] max-w-full shrink-0 select-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.38)]'
         : 'w-full h-full select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.42)]';
       const nLbl = 'N';
       const sLbl = 'S';
@@ -2682,7 +2732,7 @@
       }
 
       wrap.innerHTML = `
-        <button id="city-picker-btn" type="button" aria-haspopup="true" aria-expanded="${cityMenuOpen ? 'true' : 'false'}" class="inline-flex items-center gap-1.5 text-xs bg-[var(--content)] text-[var(--foreground)] border ${cityMenuOpen ? 'border-[var(--success)]' : 'border-[var(--border)]'} hover:border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-medium max-w-[155px]">
+        <button id="city-picker-btn" type="button" aria-haspopup="true" aria-expanded="${cityMenuOpen ? 'true' : 'false'}" class="inline-flex items-center gap-1.5 text-xs bg-[var(--content)] text-[var(--foreground)] ${cityMenuOpen ? 'ring-1 ring-[var(--success)]' : ''} hover:text-[var(--success)] rounded-xl px-2.5 py-1.5 cursor-pointer font-semibold max-w-[155px] transition-colors">
           <span class="truncate">${escapeHtml(curLabel)}</span>
           <svg class="w-3.5 h-3.5 shrink-0 transition-transform ${cityMenuOpen ? 'rotate-180 text-[var(--success)]' : 'text-[var(--muted-foreground)]'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -2767,7 +2817,10 @@
       const dayName = BN_DAYS[d.getDay()];
       const monthName = BN_MONTHS[d.getMonth()];
       document.getElementById('date-subtitle').textContent = `${dayName}, ${toBnNum(d.getDate())} ${monthName} ${toBnNum(d.getFullYear())} • ${city.bn}`;
-      document.getElementById('hijri-badge').textContent = getHijriDateString(d);
+      const hStr = getHijriDateString(d);
+      document.getElementById('hijri-badge').textContent = hStr;
+      const hDesk = document.getElementById('hijri-badge-desktop');
+      if (hDesk) hDesk.textContent = hStr;
     }
 
     function getWaqtStatus(times) {
@@ -2829,31 +2882,47 @@
        7. VIEW RENDERERS
        ========================================================================= */
 
-    /* --- TAB 1: HOME & PRAYER TIMES --- */
+    /* --- TAB 1: HOME & PRAYER TIMES (CLEAN INFOGRAPHIC EDITION) --- */
+    function formatShortTime(decHours) {
+      let totalMins = Math.round(((decHours % 24) + 24) % 24 * 60);
+      if (totalMins >= 1440) totalMins = 0;
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${toBnNum(h12)}:${toBnNum(String(m).padStart(2, '0'))}`;
+    }
+
     function renderHome() {
       const city = getCity();
       const times = computePrayerTimes(city, new Date(), state.mazhab);
       const { current, next, list } = getWaqtStatus(times);
       const dayOfYear = Math.floor((times.cityDate - new Date(times.cityDate.getFullYear(), 0, 0)) / 86400000);
-      const dailyHadith = HADITH_DATA[dayOfYear % HADITH_DATA.length];
       const dailySurah = QURAN_DATA.length ? QURAN_DATA[dayOfYear % QURAN_DATA.length] : { num: 1, nameBn: 'সূরা আল-ফাতিহা', ayahs: [{ no: 1, ar: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', bn: 'শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।' }] };
+      const dailyHadith = HADITH_DATA[dayOfYear % HADITH_DATA.length];
       const dailyAyah = dailySurah.ayahs[0];
-      const todayAmal = state.amalLog[todayKey()] || {};
-      const amalDone = AMAL_ITEMS.filter(i => todayAmal[i.id]).length;
 
-      const scheduleRows = list.map(w => {
-        const isCurrent = current && current.id === w.id;
+      // Compute current waqt elapsed percentage for visual progress gauge
+      let waqtDur = next.start - current.start;
+      if (waqtDur <= 0) waqtDur += 24;
+      let waqtElapsed = times.nowHours - current.start;
+      if (waqtElapsed < 0) waqtElapsed += 24;
+      const waqtPct = Math.max(4, Math.min(98, Math.round((waqtElapsed / Math.max(waqtDur, 0.1)) * 100)));
+
+      // Visual 5-Waqt Horizontal Infographic Timeline
+      const curIdx = list.findIndex(w => current && w.id === current.id);
+      const waqtTimelineHtml = list.map((w, idx) => {
+        const isCurrent = idx === curIdx;
+        const isPassed = curIdx >= 0 && idx < curIdx;
+        const dotCls = isCurrent
+          ? 'w-3 h-3 bg-[var(--success)] waqt-dot-active'
+          : (isPassed ? 'w-2 h-2 bg-[var(--success)] opacity-60' : 'w-2 h-2 bg-[var(--muted-foreground)] opacity-35');
         return `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${isCurrent ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full ${isCurrent ? 'bg-[var(--success)]' : 'bg-[var(--muted-foreground)] opacity-40'}"></span>
-              <span class="text-sm font-semibold">${w.name}</span>
-              ${isCurrent ? `<span class="text-xs px-2 py-0.5 rounded-full emerald-pill font-medium">${t('current_waqt')}</span>` : ''}
+          <div class="relative z-10 flex flex-col items-center text-center py-1.5 px-0.5 rounded-xl transition-colors ${isCurrent ? 'emerald-tint' : ''}">
+            <div class="h-4 flex items-center justify-center mb-1">
+              <span class="rounded-full ${dotCls}"></span>
             </div>
-            <div class="text-right tabular-nums">
-              <span class="text-sm font-bold">${formatClock(w.start)}</span>
-              <span class="text-xs text-[var(--muted-foreground)] ml-1.5 hidden sm:inline">— ${formatClock(w.end)}</span>
-            </div>
+            <span class="text-[11px] leading-tight ${isCurrent ? 'font-bold text-[var(--success)]' : 'font-medium text-[var(--muted-foreground)]'}">${w.name}</span>
+            <span class="text-xs sm:text-[13px] font-bold tabular-nums mt-0.5 ${isCurrent ? 'text-[var(--foreground)]' : 'text-[var(--foreground)] opacity-85'}">${formatShortTime(w.start)}</span>
           </div>
         `;
       }).join('');
@@ -2862,9 +2931,11 @@
       const homeDialRot = -state.compassHeading;
       const homeNeedleRot = homeQibla.bearing - state.compassHeading;
 
-      // Home Qaza Namaz & Qaza Roza summary
+      // Home Qaza Namaz (6 balanced tiles) + Qaza Roza (featured bottom bar)
       const hQaza = state.qazaTracker || { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, roza: 0 };
-      const hTotalQazaNamaz = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'].reduce((s, k) => s + (Number(hQaza[k]) || 0), 0);
+      const qazaNamazItems = QAZA_ITEMS_DEF.filter(q => q.id !== 'roza');
+      const qazaRozaItem = QAZA_ITEMS_DEF.find(q => q.id === 'roza') || { id: 'roza', bn: 'কাযা রোজা' };
+      const hTotalQazaNamaz = qazaNamazItems.reduce((s, q) => s + (Number(hQaza[q.id]) || 0), 0);
       const hTotalQazaRoza = Number(hQaza.roza) || 0;
 
       // Home Habit Quit Yearly & Lifetime Cost summary (linked to 'quit' tab)
@@ -2886,20 +2957,21 @@
       }
       const hFmtTk = n => `৳ ${toBnNum(Math.round(Number(n) || 0).toLocaleString('en-IN'))}`;
 
-      // Home Tasbih Statistics summary
+      // Home Tasbih Statistics summary with matching circular SVG ring
       const hTasbihStats = getTasbihStats();
       const hTasbihGoal = state.tasbihDailyGoal || 300;
       const hTasbihPct = Math.min(100, Math.round((hTasbihStats.todayVal / Math.max(hTasbihGoal, 1)) * 100));
+      const hRingC = 2 * Math.PI * 24;
+      const hTasbihRingOff = hRingC * (1 - hTasbihPct / 100);
 
-      // Home Amal Tracker Progress summary (synced with prayer status, Jumuah & custom amals)
+      // Home Amal Tracker Progress summary
       const hAmalSum = getAmalDaySummary(todayKey());
       const hAmalTotalPts = hAmalSum.totalPts;
       const hAmalEarnedPts = hAmalSum.earnedPts;
       const hAmalPct = hAmalSum.pct;
       const hAmalDoneCnt = hAmalSum.doneCnt;
       const hAmalTotalCnt = hAmalSum.totalCnt;
-      const hAmalRingC = 2 * Math.PI * 26;
-      const hAmalRingOff = hAmalRingC * (1 - hAmalPct / 100);
+      const hAmalRingOff = hRingC * (1 - hAmalPct / 100);
       const hAmalLast7 = [];
       const hAmalDayNamesBn = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
       for (let bi = 6; bi >= 0; bi--) {
@@ -2911,240 +2983,254 @@
 
       const companion = getHomeCompanionSuggestion(times.cityDate);
       const homeLastSurah = QURAN_DATA.length ? QURAN_DATA.find(s => s.num === state.lastReadSurah) : null;
+      const hadithIsLong = (dailyHadith.bn || '').length > 210;
 
       return `
-        <div class="tab-panel space-y-4">
-          <!-- Contextual Companion & Resume Quran Strip -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+        <div class="tab-panel">
+          <!-- 1. Slim Greeting & Quick Resume Strip -->
+          <section class="infog-card infog-quote-emerald px-3.5 py-2.5 flex items-center justify-between gap-2.5 flex-wrap">
             <div class="min-w-0 space-y-0.5">
-              <p class="text-xs font-bold text-[var(--success)] flex items-center gap-1.5">${ico('sparkle','w-3.5 h-3.5')}<span>${companion.greeting}</span></p>
-              <p class="text-xs text-[var(--muted-foreground)]">${companion.text}</p>
+              <p class="text-xs font-bold text-[var(--success)] flex items-center gap-1.5">${ico('sparkle','w-3.5 h-3.5 shrink-0')}<span>${companion.greeting}</span></p>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">${companion.text}</p>
             </div>
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
-              ${homeLastSurah ? `<button data-home-resume-quran="${homeLastSurah.num}:${state.lastReadAyah || 1}" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">${ico('book','w-3.5 h-3.5 text-[var(--success)]')}<span>শেষ পাঠ: ${escapeHtml(homeLastSurah.shortBn)} (${toBnNum(state.lastReadAyah || 1)})</span></button>` : ''}
-              <button data-home-companion="${companion.action}" type="button" class="px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer">${companion.btnLabel}</button>
+            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+              ${homeLastSurah ? `<button data-home-resume-quran="${homeLastSurah.num}:${state.lastReadAyah || 1}" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] hover:text-[var(--success)] text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors">${ico('book','w-3.5 h-3.5 text-[var(--success)]')}<span>${escapeHtml(homeLastSurah.shortBn)} (${toBnNum(state.lastReadAyah || 1)})</span></button>` : ''}
+              <button data-home-companion="${companion.action}" type="button" class="px-2.5 py-1.5 rounded-xl emerald-pill text-[11px] font-bold cursor-pointer">${companion.btnLabel}</button>
             </div>
           </section>
 
-          <!-- Hero Waqt Card -->
-          <section class="relative overflow-hidden hero-surface border border-[var(--border)] rounded-2xl p-4 sm:p-6">
-            <svg class="absolute right-2 top-2 w-36 h-36 opacity-[0.06] pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <!-- 2. Unified Prayer, Qibla & 5-Waqt Visual Timeline Infographic Hub -->
+          <section class="relative overflow-hidden hero-surface infog-card p-3.5 sm:p-5 space-y-3.5">
+            <svg class="absolute -right-4 -top-4 w-36 h-36 opacity-[0.045] pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
               <polygon points="60,4 74,40 112,28 84,56 116,80 76,82 82,116 56,88 30,114 40,78 4,72 38,52 16,22 50,38" stroke="currentColor" stroke-width="2"/>
               <circle cx="60" cy="60" r="24" stroke="currentColor" stroke-width="2"/>
             </svg>
-            <div class="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <div class="md:col-span-5 space-y-2">
+
+            <!-- Hero Row: Countdown + Compact Qibla Compass side-by-side -->
+            <div class="relative flex items-center justify-between gap-3">
+              <div class="flex-1 min-w-0 space-y-1.5">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs px-2.5 py-1 rounded-full emerald-pill font-semibold">${t('current_waqt')}: ${current.name}</span>
-                  <span class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums" id="live-city-clock"></span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-bold">${t('current_waqt')}: ${current.name}</span>
+                  <span class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums" id="live-city-clock"></span>
                 </div>
-                <div class="flex items-baseline gap-3 flex-wrap pt-1">
-                  <div>
-                    <p class="text-xs text-[var(--muted-foreground)]">${t('next_waqt')}: <strong class="text-[var(--foreground)]">${next.name}</strong> (${formatClock(next.start)})</p>
-                    <p id="live-countdown" class="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums mt-0.5">${formatCountdown(next.start - times.nowHours)}</p>
+                <p id="live-countdown" class="text-[32px] sm:text-4xl font-extrabold tracking-tight leading-none tabular-nums pt-0.5">${formatCountdown(next.start - times.nowHours)}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">${t('next_waqt')}: <strong class="text-[var(--foreground)]">${next.name}</strong> • ${formatClock(next.start)}</p>
+                <div class="pt-1 max-w-[240px]">
+                  <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                    <div class="h-full rounded-full bg-[var(--success)]" style="width:${waqtPct}%;"></div>
                   </div>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)]">${t('method_note')} • ${state.mazhab === 'hanafi' ? t('hanafi') : t('shafi')}</p>
               </div>
 
-              <!-- Full-Block Clickable Qibla Compass Widget right beside Countdown -->
-              <button id="home-qibla-card" data-jump="tools" type="button" title="বড় কিবলা কম্পাস খুলতে ট্যাপ করুন" aria-label="কিবলা কম্পাস — বড় কম্পাস খুলুন" class="md:col-span-3 w-full h-full min-h-[152px] bg-soft-card border border-[var(--border)] hover:border-[var(--success)] rounded-xl p-2 flex items-center justify-center card-hover cursor-pointer">
+              <!-- Compact Borderless Clickable Qibla Mini-Compass -->
+              <button id="home-qibla-card" data-jump="tools" type="button" title="বড় কিবলা কম্পাস খুলতে ট্যাপ করুন" aria-label="কিবলা কম্পাস — বড় কম্পাস খুলুন" class="shrink-0 flex flex-col items-center justify-center p-1 rounded-2xl hover:bg-[var(--content)] transition-colors cursor-pointer">
                 ${renderQiblaCompassSvg({ dialRot: homeDialRot, needleRot: homeNeedleRot, idPrefix: 'hq', compact: true, dialId: 'home-qibla-dial', needleId: 'home-qibla-needle' })}
+                <span class="text-[10px] font-semibold text-[var(--muted-foreground)] mt-0.5">কিবলা ${toBnNum(Math.round(homeQibla.bearing))}° ↗</span>
               </button>
+            </div>
 
-              <!-- Sehri / Iftar / Sunrise Strip -->
-              <div class="md:col-span-4 grid grid-cols-2 gap-2.5">
-                <div class="bg-soft-card border border-[var(--border)] rounded-xl p-3">
-                  <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">${ico('moon','w-3.5 h-3.5 text-[var(--success)]')}<span>${t('sehri_end')}</span></p>
-                  <p class="text-sm font-bold tabular-nums mt-1">${formatClock(times.fajr)}</p>
+            <!-- Visual 5-Waqt Horizontal Infographic Timeline -->
+            <div class="relative pt-2.5 border-t border-[var(--border)]">
+              <div class="relative grid grid-cols-5 gap-1">
+                <div class="waqt-track-line" aria-hidden="true"></div>
+                ${waqtTimelineHtml}
+              </div>
+            </div>
+
+            <!-- Unified 4-Column Fasting & Sun Milestones Strip -->
+            <div class="infog-strip grid grid-cols-4 divide-x divide-[var(--border)] text-center py-2">
+              <div class="px-1">
+                <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('moon','w-3 h-3 text-[var(--success)]')}<span>সাহরি</span></span>
+                <strong class="block text-xs font-bold tabular-nums mt-0.5">${formatShortTime(times.fajr)}</strong>
+              </div>
+              <div class="px-1">
+                <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('sunrise','w-3 h-3 text-[var(--warning)]')}<span>সূর্যোদয়</span></span>
+                <strong class="block text-xs font-bold tabular-nums mt-0.5">${formatShortTime(times.sunrise)}</strong>
+              </div>
+              <div class="px-1">
+                <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('sun','w-3 h-3 text-[var(--warning)]')}<span>ইশরাক</span></span>
+                <strong class="block text-xs font-bold tabular-nums mt-0.5">${formatShortTime(times.ishraq)}</strong>
+              </div>
+              <div class="px-1">
+                <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('sunset','w-3 h-3 text-[var(--warning)]')}<span>ইফতার</span></span>
+                <strong class="block text-xs font-bold tabular-nums mt-0.5">${formatShortTime(times.maghrib)}</strong>
+              </div>
+            </div>
+
+            <!-- Compact 3-Column Prohibited Prayer Times Infographic Strip -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+                <span class="font-semibold inline-flex items-center gap-1">${ico('alert','w-3 h-3 text-[var(--warning)]')}<span>${t('prohibited_times')}</span></span>
+                <span class="text-[10px] opacity-80">${city.bn} • ${state.mazhab === 'hanafi' ? t('hanafi') : t('shafi')}</span>
+              </div>
+              <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2 text-[11px]">
+                <div class="px-1">
+                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_sunrise')}</span>
+                  <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.sunrise)}–${formatShortTime(times.ishraq)}</strong>
                 </div>
-                <div class="bg-soft-card border border-[var(--border)] rounded-xl p-3">
-                  <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">${ico('sunset','w-3.5 h-3.5 text-[var(--warning)]')}<span>${t('iftar_time')}</span></p>
-                  <p class="text-sm font-bold tabular-nums mt-1">${formatClock(times.maghrib)}</p>
+                <div class="px-1">
+                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_zawal')}</span>
+                  <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.zawalStart)}–${formatShortTime(times.dhuhr)}</strong>
                 </div>
-                <div class="bg-soft-card border border-[var(--border)] rounded-xl p-3">
-                  <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">${ico('sunrise','w-3.5 h-3.5 text-[var(--warning)]')}<span>${t('sunrise')}</span></p>
-                  <p class="text-sm font-bold tabular-nums mt-1">${formatClock(times.sunrise)}</p>
-                </div>
-                <div class="bg-soft-card border border-[var(--border)] rounded-xl p-3">
-                  <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">${ico('sun','w-3.5 h-3.5 text-[var(--warning)]')}<span>${t('ishraq')}</span></p>
-                  <p class="text-sm font-bold tabular-nums mt-1">${formatClock(times.ishraq)}</p>
+                <div class="px-1">
+                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_sunset')}</span>
+                  <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.sunsetStart)}–${formatShortTime(times.sunset)}</strong>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Main Two-Column Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Left Column: Prayer Schedule + Tasbih Statistics & Amal Progress -->
-            <div class="lg:col-span-7 space-y-4">
-            <!-- Prayer Schedule + Prohibited Times -->
-            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-bold">${t('prayer_schedule')}</h2>
-                <span class="text-xs text-[var(--muted-foreground)]">${city.bn}</span>
-              </div>
-              <div class="space-y-2">${scheduleRows}</div>
+          <!-- Main Balanced Two-Column Grid on Desktop -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <!-- Left Column: Qaza, Quit Stats, Tasbih & Amal Infographics -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="home-sec-label"><span>কাযা ও অভ্যাস ত্যাগ ট্র্যাকার</span></div>
 
-              <div class="pt-2 border-t border-[var(--border)]">
-                <p class="text-xs font-semibold text-[var(--muted-foreground)] mb-2 flex items-center gap-1.5">${ico('alert','w-3.5 h-3.5 text-[var(--warning)]')}<span>${t('prohibited_times')}</span></p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                  <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="text-[var(--muted-foreground)] block">${t('prohibited_sunrise')}</span>
-                    <strong class="tabular-nums">${formatClock(times.sunrise)} – ${formatClock(times.ishraq)}</strong>
-                  </div>
-                  <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="text-[var(--muted-foreground)] block">${t('prohibited_zawal')}</span>
-                    <strong class="tabular-nums">${formatClock(times.zawalStart)} – ${formatClock(times.dhuhr)}</strong>
-                  </div>
-                  <div class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="text-[var(--muted-foreground)] block">${t('prohibited_sunset')}</span>
-                    <strong class="tabular-nums">${formatClock(times.sunsetStart)} – ${formatClock(times.sunset)}</strong>
+              <!-- 3. Balanced Qaza Tracker (3x2 Namaz Grid + Full-Width Roza Bar -> Zero Empty Gaps!) -->
+              <section id="qaza-tracker-panel" class="infog-card p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('repeat','w-4 h-4 text-[var(--warning)]')}<span>কাযা নামাজ ও রোজা</span></h2>
+                  <div class="flex items-center gap-1.5 text-[11px]">
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">নামাজ <strong class="text-[var(--foreground)]">${toBnNum(hTotalQazaNamaz)}</strong></span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">রোজা <strong class="text-[var(--foreground)]">${toBnNum(hTotalQazaRoza)}</strong></span>
                   </div>
                 </div>
-              </div>
-            </section>
-
-            <div class="home-sec-label"><span>কাযা ও অভ্যাস ত্যাগ ট্র্যাকার</span></div>
-            <!-- Qaza Namaz & Qaza Roza Tracker (Compact, Right Below Prayer Schedule) -->
-            <section id="qaza-tracker-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('repeat','w-4 h-4 text-[var(--warning)]')}<span>কাযা নামাজ ও কাযা রোজা ট্র্যাকার</span></h2>
-                <p class="text-xs text-[var(--muted-foreground)]">বাকি নামাজ: <strong class="text-[var(--foreground)] tabular-nums">${toBnNum(hTotalQazaNamaz)}</strong> ওয়াক্ত • রোজা: <strong class="text-[var(--foreground)] tabular-nums">${toBnNum(hTotalQazaRoza)}</strong> দিন</p>
-              </div>
-              <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-                ${QAZA_ITEMS_DEF.map(q => {
-                  const cnt = Number(hQaza[q.id]) || 0;
-                  return `
-                    <div class="px-1.5 py-1.5 rounded-xl bg-[var(--content)] border ${cnt > 0 ? 'border-soft-warning' : 'border-[var(--border)]'} space-y-1">
-                      <span class="block text-center text-[11px] font-semibold truncate pb-1 border-b border-[var(--border)]">${q.bn}</span>
-                      <div class="flex items-center justify-center gap-0.5">
-                        <button data-qaza-step="${q.id}:-1" type="button" title="আদায় সম্পন্ন (−১)" class="w-5 h-5 shrink-0 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] font-bold text-[11px] cursor-pointer leading-none">−</button>
-                        <input data-qaza-input="${q.id}" type="number" inputmode="numeric" min="0" max="99999" value="${cnt}" class="rep-num-input w-6 text-center text-[11px] font-bold tabular-nums bg-transparent focus:outline-none" />
-                        <button data-qaza-step="${q.id}:1" type="button" title="যোগ করুন (+১)" class="w-5 h-5 shrink-0 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] font-bold text-[11px] cursor-pointer leading-none">+</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-
-            <!-- Habit Quit Yearly & Lifetime Spending Summary (Clickable -> Opens Habit Quit Tab) -->
-            <button id="home-quit-stats" data-jump="quit" type="button" title="অভ্যাস ত্যাগ সেকশনে যেতে ক্লিক করুন" class="card-hover w-full text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] rounded-2xl p-3.5 space-y-2.5 cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-xs sm:text-sm font-bold flex items-center gap-1.5 min-w-0 truncate">${ico('shield','w-4 h-4 text-[var(--success)]')}<span class="truncate">অভ্যাস ত্যাগ — বাৎসরিক ও সারাজীবনের খরচ</span></h2>
-                <span class="text-xs font-semibold text-[var(--success)] shrink-0 whitespace-nowrap"><span class="hidden sm:inline">অভ্যাস ত্যাগ </span>→</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>${toBnNum(hQuitYear)} সালের মোট খরচ</span></p>
-                    <p class="text-[10px] text-[var(--muted-foreground)] mt-0.5 tabular-nums">মোট ${toBnNum(hQuitYearCount)} টি</p>
-                  </div>
-                  <p class="text-lg font-extrabold text-[var(--warning)] tabular-nums shrink-0">${hFmtTk(hQuitYearCost)}</p>
-                </div>
-                <div class="p-3 rounded-xl emerald-tint border border-soft-success flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-[var(--foreground)] flex items-center gap-1">${ico('coins','w-3.5 h-3.5 text-[var(--success)]')}<span>সারাজীবনের মোট খরচ</span></p>
-                    <p class="text-[10px] text-[var(--muted-foreground)] mt-0.5 tabular-nums">সর্বমোট ${toBnNum(hQuitLifeCount)} টি</p>
-                  </div>
-                  <p class="text-lg font-extrabold text-[var(--warning)] tabular-nums shrink-0">${hFmtTk(hQuitLifeCost)}</p>
-                </div>
-              </div>
-            </button>
-
-            <div class="home-sec-label"><span>দৈনিক তাসবিহ ও আমল অগ্রগতি</span></div>
-            <!-- Tasbih Statistics & Today Amal Progress (Clickable Cards) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Tasbih Statistics Card -->
-              <button id="home-tasbih-stats" data-jump="tasbih" type="button" title="তাসবিহ সেকশনে যেতে ক্লিক করুন" class="card-hover text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] rounded-2xl p-4 space-y-3 cursor-pointer flex flex-col justify-between">
-                <div class="space-y-2.5 w-full">
-                  <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('chart','w-4 h-4 text-[var(--success)]')}<span>তাসবিহ পরিসংখ্যান</span></h2>
-                    <span class="text-xs font-semibold text-[var(--success)]">তাসবিহ →</span>
-                  </div>
-                  <div class="space-y-1">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="text-[var(--muted-foreground)]">দৈনিক লক্ষ্য</span>
-                      <span class="font-bold tabular-nums text-[var(--success)]">${toBnNum(hTasbihStats.todayVal)} / ${toBnNum(hTasbihGoal)} (${toBnNum(hTasbihPct)}%)</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-                      <div class="h-full bg-[var(--success)] rounded-full transition-all" style="width:${hTasbihPct}%;"></div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                    <div class="p-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                      <span class="inline-flex items-center justify-center gap-0.5 text-[var(--muted-foreground)]">${ico('flame','w-3 h-3 text-[var(--warning)]')}<span>স্ট্রিক</span></span>
-                      <strong class="block text-xs font-bold tabular-nums mt-0.5">${toBnNum(hTasbihStats.streak)} দিন</strong>
-                    </div>
-                    <div class="p-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                      <span class="inline-flex items-center justify-center gap-0.5 text-[var(--muted-foreground)]">${ico('calendar','w-3 h-3 text-[var(--success)]')}<span>৭ দিনে</span></span>
-                      <strong class="block text-xs font-bold tabular-nums mt-0.5">${toBnNum(hTasbihStats.weekTotal)}</strong>
-                    </div>
-                    <div class="p-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                      <span class="inline-flex items-center justify-center gap-0.5 text-[var(--muted-foreground)]">${ico('trophy','w-3 h-3 text-[var(--warning)]')}<span>সর্বমোট</span></span>
-                      <strong class="block text-xs font-bold tabular-nums mt-0.5">${toBnNum(hTasbihStats.lifetime)}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="grid grid-cols-7 gap-1 pt-2 border-t border-[var(--border)] items-end w-full">
-                  ${hTasbihStats.last7.map(d => {
-                    const barH = d.val > 0 ? Math.max(16, Math.round((d.val / hTasbihStats.maxVal) * 100)) : 6;
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  ${qazaNamazItems.map(q => {
+                    const cnt = Number(hQaza[q.id]) || 0;
                     return `
-                      <div class="flex flex-col items-center gap-0.5">
-                        <div class="w-full h-9 rounded-md bg-[var(--content)] border border-[var(--border)] flex items-end overflow-hidden p-0.5">
-                          <div class="w-full rounded-sm ${d.isToday ? 'bg-[var(--success)]' : 'bar-soft'}" style="height:${barH}%;"></div>
+                      <div class="px-2 py-2 rounded-xl ${cnt > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex flex-col items-center gap-1.5">
+                        <span class="text-[11px] font-semibold truncate">${q.bn}</span>
+                        <div class="flex items-center justify-center gap-1">
+                          <button data-qaza-step="${q.id}:-1" type="button" title="আদায় সম্পন্ন (−১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] font-bold text-xs cursor-pointer leading-none transition-colors">−</button>
+                          <input data-qaza-input="${q.id}" type="number" inputmode="numeric" min="0" max="99999" value="${cnt}" class="rep-num-input w-7 text-center text-xs font-bold tabular-nums bg-transparent focus:outline-none" />
+                          <button data-qaza-step="${q.id}:1" type="button" title="যোগ করুন (+১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--warning)] font-bold text-xs cursor-pointer leading-none transition-colors">+</button>
                         </div>
-                        <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
                       </div>
                     `;
                   }).join('')}
                 </div>
-              </button>
-
-              <!-- Today Amal Tracker Progress Card -->
-              <button id="home-amal-progress" data-jump="amal" type="button" title="আমল ট্র্যাকার সেকশনে যেতে ক্লিক করুন" class="card-hover text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] rounded-2xl p-4 space-y-3 cursor-pointer flex flex-col justify-between">
-                <div class="space-y-2.5 w-full">
-                  <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('checkCircle','w-4 h-4 text-[var(--success)]')}<span>${t('amal_progress')}</span></h2>
-                    <span class="text-xs font-semibold text-[var(--success)]">আমল →</span>
-                  </div>
-                  <div class="flex items-center gap-3.5 py-1">
-                    <div class="relative w-16 h-16 shrink-0">
-                      <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
-                        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--content)" stroke-width="6"/>
-                        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--success)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${hAmalRingC.toFixed(1)}" stroke-dashoffset="${hAmalRingOff.toFixed(1)}"/>
-                      </svg>
-                      <span class="absolute inset-0 flex items-center justify-center text-sm font-bold tabular-nums text-[var(--success)]">${toBnNum(hAmalPct)}%</span>
-                    </div>
-                    <div class="space-y-1 min-w-0">
-                      <p class="text-sm font-bold tabular-nums">${toBnNum(hAmalDoneCnt)} / ${toBnNum(hAmalTotalCnt)}টি আমল</p>
-                      <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(hAmalEarnedPts)} / ${toBnNum(hAmalTotalPts)} পয়েন্ট অর্জিত</p>
-                      <p class="text-[11px] font-medium ${hAmalPct >= 75 ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${hAmalPct >= 80 ? 'মাশাআল্লাহ, চমৎকার অগ্রগতি!' : (hAmalPct > 0 ? 'আজকের আমল চলমান' : 'আজকের আমল শুরু করুন')}</p>
-                    </div>
+                <!-- Full-width balanced Qaza Roza strip -->
+                <div class="px-3 py-2 rounded-xl ${hTotalQazaRoza > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold flex items-center gap-1.5">${ico('moon','w-3.5 h-3.5 text-[var(--warning)]')}<span>${qazaRozaItem.bn}</span></span>
+                  <div class="flex items-center gap-1.5">
+                    <button data-qaza-step="roza:-1" type="button" title="আদায় সম্পন্ন (−১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] font-bold text-xs cursor-pointer leading-none">−</button>
+                    <input data-qaza-input="roza" type="number" inputmode="numeric" min="0" max="99999" value="${hTotalQazaRoza}" class="rep-num-input w-9 text-center text-xs font-bold tabular-nums bg-transparent focus:outline-none" />
+                    <button data-qaza-step="roza:1" type="button" title="যোগ করুন (+১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--warning)] font-bold text-xs cursor-pointer leading-none">+</button>
                   </div>
                 </div>
-                <div class="grid grid-cols-7 gap-1 pt-2 border-t border-[var(--border)] items-end w-full">
-                  ${hAmalLast7.map(d => {
-                    const barH = d.pct > 0 ? Math.max(16, d.pct) : 6;
-                    return `
-                      <div class="flex flex-col items-center gap-0.5">
-                        <div class="w-full h-9 rounded-md bg-[var(--content)] border border-[var(--border)] flex items-end overflow-hidden p-0.5">
-                          <div class="w-full rounded-sm ${d.isToday ? 'bg-[var(--success)]' : 'bar-soft'}" style="height:${barH}%;"></div>
-                        </div>
-                        <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
+              </section>
+
+              <!-- 4. Habit Quit Yearly & Lifetime Infographic Split (Clickable -> Quit Tab) -->
+              <button id="home-quit-stats" data-jump="quit" type="button" title="অভ্যাস ত্যাগ সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card w-full text-left p-3.5 space-y-2.5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm font-bold flex items-center gap-1.5 min-w-0 truncate">${ico('shield','w-4 h-4 text-[var(--success)]')}<span class="truncate">অভ্যাস ত্যাগ ও খরচ</span></h2>
+                  <span class="text-xs font-semibold text-[var(--success)] shrink-0">বিস্তারিত →</span>
+                </div>
+                <div class="infog-strip grid grid-cols-2 divide-x divide-[var(--border)] py-2.5">
+                  <div class="px-3 space-y-0.5">
+                    <p class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1">${ico('calendar','w-3 h-3 text-[var(--warning)]')}<span>${toBnNum(hQuitYear)} সালের খরচ</span></p>
+                    <p class="text-lg font-extrabold text-[var(--warning)] tabular-nums leading-tight">${hFmtTk(hQuitYearCost)}</p>
+                    <p class="text-[10px] text-[var(--muted-foreground)] tabular-nums">মোট ${toBnNum(hQuitYearCount)} বার</p>
+                  </div>
+                  <div class="px-3 space-y-0.5">
+                    <p class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1">${ico('coins','w-3 h-3 text-[var(--success)]')}<span>সারাজীবনের খরচ</span></p>
+                    <p class="text-lg font-extrabold text-[var(--success)] tabular-nums leading-tight">${hFmtTk(hQuitLifeCost)}</p>
+                    <p class="text-[10px] text-[var(--muted-foreground)] tabular-nums">মোট ${toBnNum(hQuitLifeCount)} বার</p>
+                  </div>
+                </div>
+              </button>
+
+              <div class="home-sec-label"><span>দৈনিক তাসবিহ ও আমল অগ্রগতি</span></div>
+
+              <!-- 5. Matching Spiritual Infographic Cards: Tasbih + Amal -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- Tasbih Infographic Card -->
+                <button id="home-tasbih-stats" data-jump="tasbih" type="button" title="তাসবিহ সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card text-left p-3.5 space-y-3 cursor-pointer flex flex-col justify-between">
+                  <div class="space-y-3 w-full">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('chart','w-4 h-4 text-[var(--success)]')}<span>তাসবিহ পরিসংখ্যান</span></h2>
+                      <span class="text-xs font-semibold text-[var(--success)]">তাসবিহ →</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="relative w-14 h-14 shrink-0">
+                        <svg viewBox="0 0 60 60" class="w-full h-full -rotate-90" aria-hidden="true">
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--content)" stroke-width="5.5"/>
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hTasbihRingOff.toFixed(1)}"/>
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold tabular-nums text-[var(--success)]">${toBnNum(hTasbihPct)}%</span>
                       </div>
-                    `;
-                  }).join('')}
-                </div>
-              </button>
-            </div>
+                      <div class="flex-1 min-w-0 space-y-1">
+                        <p class="text-sm font-bold tabular-nums">${toBnNum(hTasbihStats.todayVal)} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${toBnNum(hTasbihGoal)} বার</span></p>
+                        <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-1">
+                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">স্ট্রিক</span><strong class="text-[11px] font-bold tabular-nums">${toBnNum(hTasbihStats.streak)} দি.</strong></div>
+                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">৭ দিনে</span><strong class="text-[11px] font-bold text-[var(--success)] tabular-nums">${toBnNum(hTasbihStats.weekTotal)}</strong></div>
+                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">সর্বমোট</span><strong class="text-[11px] font-bold tabular-nums">${toBnNum(hTasbihStats.lifetime)}</strong></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Clean Borderless 7-Day Infographic Bars -->
+                  <div class="grid grid-cols-7 gap-1.5 pt-2.5 border-t border-[var(--border)] items-end w-full">
+                    ${hTasbihStats.last7.map(d => {
+                      const barH = d.val > 0 ? Math.max(18, Math.round((d.val / hTasbihStats.maxVal) * 100)) : 8;
+                      return `
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-full h-9 flex items-end justify-center border-b border-[var(--border)] pb-0.5">
+                            <div class="w-2.5 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${barH}%;"></div>
+                          </div>
+                          <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </button>
+
+                <!-- Amal Infographic Card -->
+                <button id="home-amal-progress" data-jump="amal" type="button" title="আমল ট্র্যাকার সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card text-left p-3.5 space-y-3 cursor-pointer flex flex-col justify-between">
+                  <div class="space-y-3 w-full">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('checkCircle','w-4 h-4 text-[var(--success)]')}<span>${t('amal_progress')}</span></h2>
+                      <span class="text-xs font-semibold text-[var(--success)]">আমল →</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="relative w-14 h-14 shrink-0">
+                        <svg viewBox="0 0 60 60" class="w-full h-full -rotate-90" aria-hidden="true">
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--content)" stroke-width="5.5"/>
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hAmalRingOff.toFixed(1)}"/>
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold tabular-nums text-[var(--success)]">${toBnNum(hAmalPct)}%</span>
+                      </div>
+                      <div class="flex-1 min-w-0 space-y-0.5">
+                        <p class="text-sm font-bold tabular-nums">${toBnNum(hAmalDoneCnt)} / ${toBnNum(hAmalTotalCnt)}টি আমল</p>
+                        <p class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${toBnNum(hAmalEarnedPts)} / ${toBnNum(hAmalTotalPts)} পয়েন্ট অর্জিত</p>
+                        <p class="text-[11px] font-medium ${hAmalPct >= 75 ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${hAmalPct >= 80 ? 'মাশাআল্লাহ, চমৎকার অগ্রগতি!' : (hAmalPct > 0 ? 'আজকের আমল চলমান' : 'আজকের আমল শুরু করুন')}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Matching Clean Borderless 7-Day Infographic Bars -->
+                  <div class="grid grid-cols-7 gap-1.5 pt-2.5 border-t border-[var(--border)] items-end w-full">
+                    ${hAmalLast7.map(d => {
+                      const barH = d.pct > 0 ? Math.max(18, d.pct) : 8;
+                      return `
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-full h-9 flex items-end justify-center border-b border-[var(--border)] pb-0.5">
+                            <div class="w-2.5 rounded-t-full transition-all ${d.pct > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${barH}%;"></div>
+                          </div>
+                          <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </button>
+              </div>
             </div>
 
-            <!-- Right Column: Quick Access + Daily Ayah & Hadith -->
-            <div class="lg:col-span-5 space-y-4">
-              <div class="home-sec-label"><span>আসন্ন ইসলামী দিবস ও আজকের অনুপ্রেরণা</span></div>
-            <!-- Ramadan & Important Islamic Events Countdown -->
+            <!-- Right Column: Milestones & Daily Inspiration -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="home-sec-label"><span>আসন্ন ইসলামী দিবস ও অনুপ্রেরণা</span></div>
+
+              <!-- 6. Ramadan & Islamic Milestones Infographic -->
               ${(() => {
                 const evData = getUpcomingIslamicEvents();
                 const ram = evData.ramadan;
@@ -3152,8 +3238,8 @@
                   ? {
                       title: `রমজান মুবারক • আজ ${toBnNum(evData.todayH.day)}তম রোজা`,
                       sub: evData.eidFitr ? `ঈদুল ফিতর: সম্ভাব্য ${evData.eidFitr.gregBn}` : 'বরকতময় মাস চলমান',
-                      badgeVal: evData.eidFitr ? `${toBnNum(evData.eidFitr.daysLeft)} দিন` : 'চলমান',
-                      badgeSub: evData.eidFitr ? 'ঈদ বাকি' : 'রমজান'
+                      badgeVal: evData.eidFitr ? toBnNum(evData.eidFitr.daysLeft) : 'চলমান',
+                      badgeSub: evData.eidFitr ? 'দিন বাকি' : 'রমজান'
                     }
                   : (ram ? {
                       title: ram.bn,
@@ -3164,60 +3250,63 @@
                 const otherEvents = evData.list.filter(x => x.id !== 'ramadan').slice(0, 4);
                 const fmtDays = d => d === 0 ? 'আজ' : (d === 1 ? 'আগামীকাল' : `${toBnNum(d)} দিন`);
                 return `
-                  <section id="home-islamic-countdown" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <section id="home-islamic-countdown" class="infog-card p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
                       <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('moon','w-4 h-4 text-[var(--success)]')}<span>রমজান ও ইসলামী দিবস</span></h2>
-                      <span class="text-[11px] text-[var(--muted-foreground)] font-medium">${getHijriDateString(new Date())}</span>
+                      <span class="text-[11px] text-[var(--muted-foreground)]">${getHijriDateString(new Date())}</span>
                     </div>
                     ${featured ? `
-                      <div class="emerald-tint border border-[var(--success)] rounded-xl p-3 flex items-center justify-between gap-3">
+                      <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-3">
                         <div class="min-w-0 space-y-0.5">
                           <p class="text-xs font-bold text-[var(--success)] flex items-center gap-1.5">${ico('moon','w-3.5 h-3.5')}<span>${featured.title}</span></p>
                           <p class="text-[11px] text-[var(--muted-foreground)]">${featured.sub}</p>
                         </div>
-                        <div class="shrink-0 text-center px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--success)]">
-                          <span class="block text-base font-bold leading-none text-[var(--success)] tabular-nums">${featured.badgeVal}</span>
+                        <div class="shrink-0 text-center px-3 py-1.5 rounded-xl bg-[var(--card)]">
+                          <span class="block text-lg font-extrabold leading-none text-[var(--success)] tabular-nums">${featured.badgeVal}</span>
                           <span class="block text-[10px] text-[var(--muted-foreground)] mt-0.5">${featured.badgeSub}</span>
                         </div>
                       </div>
                     ` : ''}
-                    <div class="space-y-1.5">
+                    <div class="grid grid-cols-2 gap-2">
                       ${otherEvents.map(ev => `
-                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                          <div class="flex items-center gap-2 min-w-0">
+                        <div class="p-2.5 rounded-xl bg-[var(--content)] flex flex-col justify-between gap-1.5">
+                          <div class="flex items-center justify-between gap-1">
                             <span class="text-[var(--success)] shrink-0">${ico(ev.icon,'w-3.5 h-3.5')}</span>
-                            <div class="min-w-0">
-                              <p class="text-xs font-semibold truncate">${ev.bn}</p>
-                              <p class="text-[11px] text-[var(--muted-foreground)] truncate">${ev.hijriLbl} • ${ev.gregBn}</p>
-                            </div>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full emerald-pill tabular-nums">${fmtDays(ev.daysLeft)}</span>
                           </div>
-                          <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-lg emerald-pill tabular-nums">${fmtDays(ev.daysLeft)}</span>
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold leading-snug truncate">${ev.bn}</p>
+                            <p class="text-[10px] text-[var(--muted-foreground)] truncate mt-0.5">${ev.hijriLbl} • ${ev.gregBn}</p>
+                          </div>
                         </div>
                       `).join('')}
                     </div>
-                    <p class="text-[10px] text-[var(--muted-foreground)] text-right">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
+                    <p class="text-[10px] text-[var(--muted-foreground)] text-right opacity-80">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
                   </section>
                 `;
               })()}
 
-              <!-- Daily Ayah -->
-              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
-                  <span class="text-xs text-[var(--muted-foreground)]">${dailySurah.nameBn}</span>
+              <!-- 7. Daily Ayah (Clean Editorial Quote Card) -->
+              <section class="infog-card infog-quote-emerald p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3 h-3')}<span>${t('daily_ayah')}</span></span>
+                  <span class="text-[11px] font-medium text-[var(--muted-foreground)]">${dailySurah.nameBn}</span>
                 </div>
-                <p class="arabic-text text-[24px] text-right pt-1">${dailyAyah.ar}</p>
-                <p class="text-xs leading-relaxed text-[var(--foreground)]">${dailyAyah.bn}</p>
+                <p class="arabic-text text-[24px] text-right pt-0.5">${dailyAyah.ar}</p>
+                <p class="text-xs leading-relaxed text-[var(--foreground)] opacity-90">${dailyAyah.bn}</p>
               </section>
 
-              <!-- Daily Hadith -->
-              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3.5 h-3.5')}<span>${t('daily_hadith')}</span></span>
-                  <span class="text-xs text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
+              <!-- 8. Daily Hadith (Clean Editorial Card with Expand/Collapse for Long Texts) -->
+              <section class="infog-card infog-quote-amber p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3 h-3')}<span>${t('daily_hadith')}</span></span>
+                  <span class="text-[11px] font-medium text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
                 </div>
-                <p class="text-xs leading-relaxed">${dailyHadith.bn}</p>
-                <p class="text-xs text-[var(--muted-foreground)]">— ${dailyHadith.narrator}</p>
+                <p id="home-hadith-body" class="text-xs leading-relaxed ${hadithIsLong ? 'infog-hadith-clamp' : ''}">${dailyHadith.bn}</p>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <p class="text-[11px] text-[var(--muted-foreground)]">— ${dailyHadith.narrator}</p>
+                  ${hadithIsLong ? `<button id="home-hadith-toggle" type="button" class="text-[11px] font-bold text-[var(--warning)] cursor-pointer hover:underline shrink-0">সম্পূর্ণ পড়ুন ↓</button>` : ''}
+                </div>
               </section>
             </div>
           </div>
@@ -5989,38 +6078,40 @@
 
       return `
         <div class="tab-panel space-y-4">
-          <!-- Menu Search & Filter Controls -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="flex-1 min-w-[200px] text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
-              <select id="juz-select" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-2 cursor-pointer">${juzOptions}</select>
+          <!-- Tidy Infographic Search & Filter Command Bar -->
+          <div class="infog-card p-3 sm:p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="flex-1 min-w-0 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+              <select id="juz-select" class="shrink-0 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-2 cursor-pointer">${juzOptions}</select>
             </div>
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
-              <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
-                <button id="filter-all-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.quranMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">
-                  সকল সূরা (${toBnNum(114)})
+            <div class="flex items-center justify-between gap-2 text-xs flex-wrap">
+              <div class="flex items-center gap-1.5 icon-filter-row">
+                <button id="filter-all-surahs" class="px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.quranMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-transparent'}">
+                  সকল (${toBnNum(114)})
                 </button>
-                <button id="filter-marked-surahs" type="button" title="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" aria-label="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${(state.quranMarkedOnly || state.markedSurahs.length) ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">
+                <button id="filter-marked-surahs" type="button" title="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" aria-label="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${(state.quranMarkedOnly || state.markedSurahs.length) ? 'icon-has-warn' : 'bg-[var(--content)] border-transparent hover:border-[var(--warning)]'}">
                   ★${iconCountBadge(state.markedSurahs.length, 'warn')}
                 </button>
-                <button id="toggle-qbm" type="button" title="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" aria-label="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.bookmarks.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                <button id="toggle-qbm" type="button" title="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" aria-label="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.bookmarks.length ? 'icon-has-success' : 'bg-[var(--content)] border-transparent hover:border-[var(--success)]'}">
                   ${state.bookmarks.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.bookmarks.length, 'success')}
                 </button>
-                <button id="toggle-qnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${countNotesByPrefix('ayah:') ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                <button id="toggle-qnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${countNotesByPrefix('ayah:') ? 'icon-has-primary' : 'bg-[var(--content)] border-transparent hover:border-[var(--primary)]'}">
                   ${UI_ICONS.note}${iconCountBadge(countNotesByPrefix('ayah:'), 'primary')}
                 </button>
-                <button id="toggle-qthemes" type="button" title="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(Object.keys(state.ayahTags || {}).length || QURAN_THEMES.length)})" aria-label="বিষয়ভিত্তিক ও ট্যাগ" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${Object.keys(state.ayahTags || {}).length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                <button id="toggle-qthemes" type="button" title="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(Object.keys(state.ayahTags || {}).length || QURAN_THEMES.length)})" aria-label="বিষয়ভিত্তিক ও ট্যাগ" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${Object.keys(state.ayahTags || {}).length ? 'icon-has-success' : 'bg-[var(--content)] border-transparent hover:border-[var(--success)]'}">
                   ${UI_ICONS.tag}${iconCountBadge(Object.keys(state.ayahTags || {}).length, 'success')}
                 </button>
-                <button id="toggle-khatam" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.khatamOpen ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-                  ${ico('trophy','w-3.5 h-3.5 text-[var(--success)]')}<span>খতমে কুরআন (${toBnNum((state.khatamJuz || []).length)}/৩০)</span>
-                </button>
               </div>
-              ${lastSurahObj ? `
-                <button data-open-surah="${lastSurahObj.num}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl emerald-tint border border-[var(--success)] text-xs font-semibold cursor-pointer">
-                  ${ico('play','w-3 h-3 text-[var(--success)]')}<span>শেষ পঠিত: ${toBnNum(lastSurahObj.num)}. ${lastSurahObj.nameBn}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="toggle-khatam" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl cursor-pointer font-semibold ${state.khatamOpen ? 'emerald-pill' : 'bg-[var(--content)] hover:text-[var(--success)]'}">
+                  ${ico('trophy','w-3.5 h-3.5 text-[var(--success)]')}<span>খতম (${toBnNum((state.khatamJuz || []).length)}/৩০)</span>
                 </button>
-              ` : ''}
+                ${lastSurahObj ? `
+                  <button data-open-surah="${lastSurahObj.num}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl emerald-pill text-xs font-semibold cursor-pointer">
+                    ${ico('play','w-3 h-3')}<span>${toBnNum(lastSurahObj.num)}. ${lastSurahObj.shortBn || lastSurahObj.nameBn}</span>
+                  </button>
+                ` : ''}
+              </div>
             </div>
           </div>
 
@@ -7262,18 +7353,18 @@
 
             <p class="text-xs text-[var(--muted-foreground)]">${t('tasbih_hint')}</p>
 
-            <!-- Stats & Controls -->
-            <div class="w-full grid grid-cols-3 gap-2 pt-1">
-              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                <span class="text-xs text-[var(--muted-foreground)] block">${t('round')}</span>
-                <strong id="tasbih-rounds-val" class="text-sm tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
+            <!-- Unified Segmented Stats Bar -->
+            <div class="w-full infog-strip grid grid-cols-3 divide-x divide-[var(--border)] py-2.5">
+              <div class="px-2">
+                <span class="text-[11px] text-[var(--muted-foreground)] block">${t('round')}</span>
+                <strong id="tasbih-rounds-val" class="text-sm font-bold tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                <span class="text-xs text-[var(--muted-foreground)] block">${t('today_total')}</span>
-                <strong id="tasbih-today-val" class="text-sm text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
+              <div class="px-2">
+                <span class="text-[11px] text-[var(--muted-foreground)] block">${t('today_total')}</span>
+                <strong id="tasbih-today-val" class="text-sm font-bold text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col items-center justify-center">
-                <label class="text-xs text-[var(--muted-foreground)]" for="tasbih-target-sel">${t('target')}</label>
+              <div class="px-2 flex flex-col items-center justify-center">
+                <label class="text-[11px] text-[var(--muted-foreground)]" for="tasbih-target-sel">${t('target')}</label>
                 <select id="tasbih-target-sel" class="text-xs font-bold bg-transparent focus:outline-none cursor-pointer">
                   ${targetOpts.map(v => `<option value="${v}" ${state.tasbihTarget === v ? 'selected' : ''}>${toBnNum(v)}</option>`).join('')}
                   <option value="0" ${state.tasbihTarget === 0 ? 'selected' : ''}>অসীম</option>
@@ -7310,27 +7401,29 @@
                   <div id="tasbih-goal-bar" class="h-full rounded-full bg-[var(--success)]" style="width:${goalPct}%;transition:width 0.25s ease;"></div>
                 </div>
               </div>
-              <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+              <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2">
+                <div class="px-1 flex items-center justify-center gap-1 leading-none">
                   ${ico('flame','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
                   <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">স্ট্রিক</span> <strong id="tasbih-streak-val" class="font-bold tabular-nums">${toBnNum(stats.streak)} দিন</strong></span>
                 </div>
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+                <div class="px-1 flex items-center justify-center gap-1 leading-none">
                   ${ico('calendar','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
                   <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">৭ দিনে</span> <strong id="tasbih-week-val" class="font-bold text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong></span>
                 </div>
-                <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-center gap-1 leading-none">
+                <div class="px-1 flex items-center justify-center gap-1 leading-none">
                   ${ico('trophy','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
                   <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">সর্বমোট</span> <strong id="tasbih-lifetime-val" class="font-bold tabular-nums">${toBnNum(stats.lifetime)}</strong></span>
                 </div>
               </div>
-              <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 74px;">
+              <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 76px;">
                 ${stats.last7.map(d => {
-                  const hPct = d.val > 0 ? Math.max(14, Math.round((d.val / stats.maxVal) * 100)) : 6;
+                  const hPct = d.val > 0 ? Math.max(16, Math.round((d.val / stats.maxVal) * 100)) : 8;
                   return `
                     <div class="flex flex-col items-center justify-end h-full gap-1" title="${d.label}: ${toBnNum(d.val)} বার">
                       <span class="text-[10px] tabular-nums text-[var(--muted-foreground)]">${d.val > 0 ? toBnNum(d.val) : ''}</span>
-                      <div class="w-full max-w-[26px] rounded-t-md ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'emerald-pill border border-[var(--success)]') : 'bg-[var(--content)] border border-[var(--border)]'}" style="height:${hPct}%;min-height:4px;"></div>
+                      <div class="w-full flex items-end justify-center flex-1 border-b border-[var(--border)] pb-0.5">
+                        <div class="w-3 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${hPct}%;min-height:4px;"></div>
+                      </div>
                       <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
                     </div>
                   `;
@@ -7502,43 +7595,53 @@
             ` : ''}
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
-              <!-- Selected Day Progress + Streak KPIs -->
-              <div class="lg:col-span-5 space-y-2.5">
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2 text-xs font-semibold">
-                    <span class="truncate">${isSelToday ? t('amal_progress') : 'নির্বাচিত দিনের অগ্রগতি'}</span>
-                    <span class="text-[var(--success)] tabular-nums shrink-0 whitespace-nowrap">${toBnNum(pct)}% (${toBnNum(doneCnt)}/${toBnNum(totalCnt)} • ${toBnNum(earnedPts)}/${toBnNum(totalPts)} প.)</span>
-                  </div>
-                  <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
-                    <div class="h-full bg-[var(--success)] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              <!-- Selected Day Circular Gauge + Unified KPI Strip -->
+              <div class="lg:col-span-5 space-y-3">
+                <div class="flex items-center gap-3.5">
+                  ${(() => {
+                    const aRingC = 2 * Math.PI * 24;
+                    const aRingOff = aRingC * (1 - pct / 100);
+                    return `
+                      <div class="relative w-14 h-14 shrink-0">
+                        <svg viewBox="0 0 60 60" class="w-full h-full -rotate-90" aria-hidden="true">
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--content)" stroke-width="5.5"/>
+                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${aRingC.toFixed(1)}" stroke-dashoffset="${aRingOff.toFixed(1)}"/>
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold tabular-nums text-[var(--success)]">${toBnNum(pct)}%</span>
+                      </div>
+                    `;
+                  })()}
+                  <div class="flex-1 min-w-0 space-y-0.5">
+                    <p class="text-xs font-semibold text-[var(--muted-foreground)]">${isSelToday ? t('amal_progress') : 'নির্বাচিত দিনের অগ্রগতি'}</p>
+                    <p class="text-sm font-bold tabular-nums">${toBnNum(doneCnt)} / ${toBnNum(totalCnt)}টি আমল <span class="text-xs font-normal text-[var(--muted-foreground)]">• ${toBnNum(earnedPts)}/${toBnNum(totalPts)} প.</span></p>
                   </div>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-xs">
-                  <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="inline-flex items-center justify-center gap-1 text-[11px] text-[var(--muted-foreground)]">${ico('flame','w-3.5 h-3.5 text-[var(--warning)]')}<span>স্ট্রিক</span></span>
-                    <strong class="block text-sm font-bold tabular-nums mt-0.5">${toBnNum(streak)} দিন</strong>
+                <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2 text-xs">
+                  <div class="px-1">
+                    <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('flame','w-3 h-3 text-[var(--warning)]')}<span>স্ট্রিক</span></span>
+                    <strong class="block text-xs sm:text-sm font-bold tabular-nums mt-0.5">${toBnNum(streak)} দিন</strong>
                   </div>
-                  <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="inline-flex items-center justify-center gap-1 text-[11px] text-[var(--muted-foreground)]">${ico('chart','w-3.5 h-3.5 text-[var(--success)]')}<span>৩০ দিন গড়</span></span>
-                    <strong class="block text-sm font-bold tabular-nums mt-0.5">${toBnNum(avg30)}%</strong>
+                  <div class="px-1">
+                    <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('chart','w-3 h-3 text-[var(--success)]')}<span>৩০ দিন গড়</span></span>
+                    <strong class="block text-xs sm:text-sm font-bold tabular-nums mt-0.5">${toBnNum(avg30)}%</strong>
                   </div>
-                  <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-                    <span class="inline-flex items-center justify-center gap-1 text-[11px] text-[var(--muted-foreground)]">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>সক্রিয় দিন</span></span>
-                    <strong class="block text-sm font-bold tabular-nums mt-0.5">${toBnNum(activeDays)}/৩০</strong>
+                  <div class="px-1">
+                    <span class="inline-flex items-center justify-center gap-1 text-[10px] text-[var(--muted-foreground)]">${ico('calendar','w-3 h-3 text-[var(--success)]')}<span>সক্রিয় দিন</span></span>
+                    <strong class="block text-xs sm:text-sm font-bold tabular-nums mt-0.5">${toBnNum(activeDays)}/৩০</strong>
                   </div>
                 </div>
               </div>
 
-              <!-- 30-Day Colored Progress Heatmap (Clickable to Jump & Edit!) -->
+              <!-- 30-Day Compact Infographic Heatmap (10x3 neat matrix) -->
               <div class="lg:col-span-7 space-y-2">
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span class="font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>গত ৩০ দিনের আমল হিটম্যাপ <span class="hidden sm:inline">(যেকোনো দিনে ট্যাপ করে আপডেট করুন)</span></span></span>
                 </div>
-                <div id="amal-heatmap-30" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5">
+                <div id="amal-heatmap-30" class="grid grid-cols-10 gap-1">
                   ${last30.map(d => {
                     const isSel = d.key === selDate;
                     return `
-                      <button data-amal-date="${d.key}" type="button" title="${d.label} — ${toBnNum(d.pct)}%" class="h-8 rounded-lg border text-xs font-bold tabular-nums cursor-pointer flex items-center justify-center transition-transform hover:scale-105 ${heatColor(d.pct)} ${isSel ? 'ring-2 ring-[var(--warning)]' : ''}">
+                      <button data-amal-date="${d.key}" type="button" title="${d.label} — ${toBnNum(d.pct)}%" class="h-7 rounded-md border text-[11px] font-bold tabular-nums cursor-pointer flex items-center justify-center transition-transform hover:scale-105 ${heatColor(d.pct)} ${isSel ? 'ring-2 ring-[var(--warning)]' : ''}">
                         ${toBnNum(d.dayNum)}
                       </button>
                     `;
@@ -9724,7 +9827,9 @@
           return `
             <div class="flex flex-col items-center justify-end h-full gap-1" title="${d.label}: ${toBnNum(d.val)} বার">
               <span class="text-[10px] tabular-nums text-[var(--muted-foreground)]">${d.val > 0 ? toBnNum(d.val) : ''}</span>
-              <div class="w-full max-w-[26px] rounded-t-md ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'emerald-pill border border-[var(--success)]') : 'bg-[var(--content)] border border-[var(--border)]'}" style="height:${hPct}%;min-height:4px;"></div>
+              <div class="w-full flex items-end justify-center flex-1 border-b border-[var(--border)] pb-0.5">
+                <div class="w-3 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${hPct}%;min-height:4px;"></div>
+              </div>
               <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
             </div>
           `;
@@ -9785,6 +9890,15 @@
       const main = document.getElementById('main-content');
 
       // Home Companion & Resume Quran listeners
+      const hhToggle = document.getElementById('home-hadith-toggle');
+      if (hhToggle) {
+        hhToggle.addEventListener('click', () => {
+          const body = document.getElementById('home-hadith-body');
+          if (!body) return;
+          const expanded = !body.classList.toggle('infog-hadith-clamp');
+          hhToggle.textContent = expanded ? 'সংক্ষিপ্ত করুন ↑' : 'সম্পূর্ণ পড়ুন ↓';
+        });
+      }
       main.querySelectorAll('[data-home-resume-quran]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [sNum, aNo] = btn.dataset.homeResumeQuran.split(':').map(Number);
