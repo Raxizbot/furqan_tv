@@ -598,7 +598,7 @@
     <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[4px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
     <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center p-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-3 z-40 w-10 h-10 rounded-full inline-flex items-center justify-center bg-[var(--card)] border border-[var(--success)] text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-3 z-40 w-10 h-10 rounded-full inline-flex items-center justify-center bg-[var(--card)] border border-[var(--success)] text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
     <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
   </div>
   <script src="./data/quran.js"></script>
@@ -716,6 +716,9 @@
       rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
       lantern: '<path d="M12 2v3"/><path d="M8 7h8l-1-2H9L8 7z"/><path d="M7 7h10l-1.5 10h-7L7 7z"/><path d="M9 17h6l-1 3h-4l-1-3z"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
       star8: '<rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
+      whatsapp: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 9.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.4.5c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.8 1.8.2.1.4.1.5 0l.5-.4c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.6.3-1.7.4-3.3-.4-1.5-.7-2.9-2.1-3.6-3.6-.8-1.6-.7-2.7-.4-3.3z"/>',
+      facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+      instagram: '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
       phone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
       plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
       chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -3133,15 +3136,15 @@
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('repeat','w-4 h-4 text-[var(--warning)]')}<span>কাযা নামাজ ও রোজা</span></h2>
                   <div class="flex items-center gap-1.5 text-[11px]">
-                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">নামাজ <strong class="text-[var(--foreground)]">${toBnNum(hTotalQazaNamaz)}</strong></span>
-                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">রোজা <strong class="text-[var(--foreground)]">${toBnNum(hTotalQazaRoza)}</strong></span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">নামাজ <strong id="home-qaza-namaz-total" class="text-[var(--foreground)]">${toBnNum(hTotalQazaNamaz)}</strong></span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">রোজা <strong id="home-qaza-roza-total" class="text-[var(--foreground)]">${toBnNum(hTotalQazaRoza)}</strong></span>
                   </div>
                 </div>
                 <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                   ${qazaNamazItems.map(q => {
                     const cnt = Number(hQaza[q.id]) || 0;
                     return `
-                      <div class="px-2 py-2 rounded-xl ${cnt > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex flex-col items-center gap-1.5">
+                      <div data-qaza-tile="${q.id}" class="px-2 py-2 rounded-xl ${cnt > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex flex-col items-center gap-1.5 transition-colors">
                         <span class="text-[11px] font-semibold truncate">${q.bn}</span>
                         <div class="flex items-center justify-center gap-1">
                           <button data-qaza-step="${q.id}:-1" type="button" title="আদায় সম্পন্ন (−১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] font-bold text-xs cursor-pointer leading-none transition-colors">−</button>
@@ -3153,7 +3156,7 @@
                   }).join('')}
                 </div>
                 <!-- Full-width balanced Qaza Roza strip -->
-                <div class="px-3 py-2 rounded-xl ${hTotalQazaRoza > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex items-center justify-between gap-2">
+                <div data-qaza-tile="roza" class="px-3 py-2 rounded-xl ${hTotalQazaRoza > 0 ? 'warning-pill' : 'bg-[var(--content)]'} flex items-center justify-between gap-2 transition-colors">
                   <span class="text-xs font-semibold flex items-center gap-1.5">${ico('moon','w-3.5 h-3.5 text-[var(--warning)]')}<span>${qazaRozaItem.bn}</span></span>
                   <div class="flex items-center gap-1.5">
                     <button data-qaza-step="roza:-1" type="button" title="আদায় সম্পন্ন (−১)" class="w-6 h-6 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] font-bold text-xs cursor-pointer leading-none">−</button>
@@ -5592,14 +5595,100 @@
             </div>
             ${pron ? `<label class="inline-flex items-center gap-1 cursor-pointer select-none"><input id="sc-toggle-pron" type="checkbox" checked class="accent-[var(--success)]" /><span>উচ্চারণ</span></label>` : ''}
           </div>
-          <div class="flex items-center gap-2 pt-1 border-t border-[var(--border)]">
-            <button id="sc-download-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer">${ico('download','w-3.5 h-3.5')}<span>PNG ডাউনলোড</span></button>
-            <button id="sc-native-share" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-semibold cursor-pointer">${ico('share','w-3.5 h-3.5')}<span>শেয়ার</span></button>
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <div class="grid grid-cols-2 gap-2">
+              <button id="sc-download-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl emerald-pill border border-[var(--success)] text-sm font-bold cursor-pointer">${ico('download','w-4 h-4')}<span>ডাউনলোড</span></button>
+              <button id="sc-native-share" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-sm font-bold cursor-pointer">${ico('share','w-4 h-4 text-[var(--success)]')}<span>শেয়ার করুন</span></button>
+            </div>
+            <!-- Direct Social Share Row: WhatsApp, Facebook, Instagram (Message/Story), Copy Image -->
+            <div class="grid grid-cols-4 gap-1.5 text-center">
+              <button data-sc-social="whatsapp" type="button" title="WhatsApp মেসেজ বা স্ট্যাটাসে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex flex-col items-center justify-center gap-1 cursor-pointer">
+                <span class="text-[var(--success)]">${ico('whatsapp','w-4 h-4')}</span>
+                <span class="text-sm font-semibold truncate max-w-full">হোয়াটসঅ্যাপ</span>
+              </button>
+              <button data-sc-social="facebook" type="button" title="Facebook পোস্ট বা স্টোরিতে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] flex flex-col items-center justify-center gap-1 cursor-pointer">
+                <span class="text-[var(--primary)]">${ico('facebook','w-4 h-4')}</span>
+                <span class="text-sm font-semibold truncate max-w-full">ফেসবুক</span>
+              </button>
+              <button data-sc-social="instagram" type="button" title="Instagram মেসেজ বা স্টোরিতে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--warning)] flex flex-col items-center justify-center gap-1 cursor-pointer">
+                <span class="text-[var(--warning)]">${ico('instagram','w-4 h-4')}</span>
+                <span class="text-sm font-semibold truncate max-w-full">ইনস্টাগ্রাম</span>
+              </button>
+              <button data-sc-social="copyimg" type="button" title="ছবি ক্লিপবোর্ডে কপি করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex flex-col items-center justify-center gap-1 cursor-pointer">
+                <span class="text-[var(--foreground)]">${ico('copy','w-4 h-4')}</span>
+                <span class="text-sm font-semibold truncate max-w-full">ছবি কপি</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
       modal.classList.remove('hidden');
+
+      let cachedPngBlob = null;
+      let cachedPngFile = null;
+      const refreshCachedCardBlob = () => {
+        cachedPngBlob = null;
+        cachedPngFile = null;
+        const canvas = document.getElementById('share-card-canvas');
+        if (!canvas || !shareCardCtx) return;
+        if (canvas.toBlob) {
+          canvas.toBlob(blob => {
+            if (!blob || !shareCardCtx) return;
+            cachedPngBlob = blob;
+            try { cachedPngFile = new File([blob], shareCardCtx.filename, { type: 'image/png' }); } catch {}
+          }, 'image/png');
+        }
+      };
+      const getPngBlobSyncFallback = () => {
+        if (cachedPngBlob) return cachedPngBlob;
+        const canvas = document.getElementById('share-card-canvas');
+        if (!canvas) return null;
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const bin = atob(dataUrl.split(',')[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          cachedPngBlob = new Blob([arr], { type: 'image/png' });
+          cachedPngFile = new File([cachedPngBlob], shareCardCtx.filename, { type: 'image/png' });
+          return cachedPngBlob;
+        } catch { return null; }
+      };
+      const buildShareText = () => {
+        if (!shareCardCtx) return 'Furkan TV';
+        const parts = [];
+        if (shareCardCtx.ar) parts.push(shareCardCtx.ar);
+        if (shareCardCtx.bn) parts.push(shareCardCtx.bn);
+        if (shareCardCtx.ref) parts.push(`— ${shareCardCtx.ref} | Furkan TV`);
+        return parts.join('\n\n');
+      };
+      const copyCardImageToClipboard = async () => {
+        const blob = getPngBlobSyncFallback();
+        if (blob && navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            return true;
+          } catch {}
+        }
+        return false;
+      };
+      const shareImageViaOsSheet = async (platformLabel) => {
+        getPngBlobSyncFallback();
+        const text = buildShareText();
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+          try {
+            if (cachedPngFile && (!navigator.canShare || navigator.canShare({ files: [cachedPngFile] }))) {
+              await navigator.share({ title: shareCardCtx.ref || 'Furkan TV', text, files: [cachedPngFile] });
+              return 'shared';
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return 'cancelled';
+          }
+        }
+        return 'unsupported';
+      };
+
       drawShareCardCanvas();
+      refreshCachedCardBlob();
 
       const closeBtn = document.getElementById('share-modal-close');
       if (closeBtn) closeBtn.addEventListener('click', closeShareCardModal);
@@ -5612,6 +5701,7 @@
             b.className = `px-2.5 py-1 rounded-lg border cursor-pointer ${act ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}`;
           });
           drawShareCardCanvas();
+          refreshCachedCardBlob();
         });
       });
       const pronChk = document.getElementById('sc-toggle-pron');
@@ -5620,6 +5710,7 @@
           if (!shareCardCtx) return;
           shareCardCtx.showPron = e.target.checked;
           drawShareCardCanvas();
+          refreshCachedCardBlob();
         });
       }
       const triggerDownload = () => {
@@ -5635,27 +5726,49 @@
       };
       const dlBtn = document.getElementById('sc-download-btn');
       if (dlBtn) dlBtn.addEventListener('click', triggerDownload);
+
       const shBtn = document.getElementById('sc-native-share');
       if (shBtn) {
-        shBtn.addEventListener('click', () => {
-          const canvas = document.getElementById('share-card-canvas');
-          if (!canvas || !shareCardCtx) return;
-          if (navigator.share && canvas.toBlob) {
-            canvas.toBlob(async blob => {
-              try {
-                const file = new File([blob], shareCardCtx.filename, { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                  await navigator.share({ title: shareCardCtx.ref, files: [file] });
-                  return;
-                }
-              } catch {}
-              triggerDownload();
-            }, 'image/png');
+        shBtn.addEventListener('click', async () => {
+          const res = await shareImageViaOsSheet('শেয়ার');
+          if (res === 'shared' || res === 'cancelled') return;
+          const copied = await copyCardImageToClipboard();
+          if (copied) {
+            showToast('ছবি কপি হয়েছে! এখন হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রামে পেস্ট করুন');
           } else {
-            triggerDownload();
+            showToast('সরাসরি শেয়ারের জন্য নিচের হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রাম বাটনে ট্যাপ করুন');
           }
         });
       }
+
+      modal.querySelectorAll('[data-sc-social]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const kind = btn.dataset.scSocial;
+          if (kind === 'copyimg') {
+            const ok = await copyCardImageToClipboard();
+            showToast(ok ? 'ইমেজ কার্ড কপি হয়েছে—যেকোনো অ্যাপে সরাসরি পেস্ট করুন' : 'এই ব্রাউজারে সরাসরি ছবি কপি সমর্থিত নয়');
+            return;
+          }
+          // On mobile/PWA, native Web Share with cached File preserves user gesture & lets user send directly to WhatsApp, Facebook Feed/Story, or Instagram DM/Story!
+          const nativeRes = await shareImageViaOsSheet(kind);
+          if (nativeRes === 'shared' || nativeRes === 'cancelled') return;
+
+          // Desktop/Web fallback (NEVER triggers file download): copy PNG image + open target platform
+          const copied = await copyCardImageToClipboard();
+          const shareTxt = buildShareText();
+          const appUrl = 'https://raxizbot.github.io/furqan_tv/';
+          if (kind === 'whatsapp') {
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareTxt)}`, '_blank', 'noopener,noreferrer');
+            showToast(copied ? 'ছবি কপি হয়েছে — WhatsApp-এ সরাসরি পেস্ট করে পাঠান' : 'WhatsApp-এ শেয়ারের জন্য খোলা হয়েছে');
+          } else if (kind === 'facebook') {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}&quote=${encodeURIComponent(shareTxt)}`, '_blank', 'noopener,noreferrer');
+            showToast(copied ? 'ছবি কপি হয়েছে — Facebook পোস্ট বা স্টোরিতে পেস্ট করুন' : 'Facebook শেয়ার পেজ খোলা হয়েছে');
+          } else if (kind === 'instagram') {
+            window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+            showToast(copied ? 'ছবি কপি হয়েছে — Instagram মেসেজ বা স্টোরিতে পেস্ট করুন' : 'Instagram খোলা হয়েছে');
+          }
+        });
+      });
     }
 
     function renderAyahCard(a, showSurahBadge) {
@@ -5932,17 +6045,18 @@
 
               <!-- Right Surah Content (Banner, Explanation & Ayahs) -->
               <section class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-4 space-y-3 sm:space-y-4">
-              <div class="relative emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1.5">
-                <!-- Top-Right Corner Pure Icon-Only Full-Surah Play/Pause Button -->
-                <div class="flex items-center justify-end gap-1.5 sm:absolute sm:top-3 sm:right-3 mb-1.5 sm:mb-0">
-                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-9 h-9 rounded-full border cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
-                    ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-4 h-4') : ico('play','w-4 h-4')}
-                  </button>
-                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center">${ico('stop','w-3.5 h-3.5')}</button>` : ''}
-                </div>
+              <div class="emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1.5">
                 <h2 class="text-lg sm:text-xl font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
                 <p class="text-sm font-semibold text-[var(--success)]">অর্থ: ${currentSurah.meaningBn}</p>
-                <p class="text-sm text-[var(--muted-foreground)]">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</p>
+                <div class="flex items-center justify-center gap-2 flex-wrap">
+                  <span class="text-sm text-[var(--muted-foreground)]">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-7 h-7 rounded-full border cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
+                      ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-3.5 h-3.5') : ico('play','w-3.5 h-3.5')}
+                    </button>
+                    ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center">${ico('stop','w-3 h-3')}</button>` : ''}
+                  </span>
+                </div>
                 ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
                   <div class="pt-2 space-y-0.5">
                     <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
@@ -8805,44 +8919,40 @@
 
       // Setup / Add / Edit Habit Form
       const formHtml = showForm ? `
-        <section class="bg-[var(--card)] border border-soft-success rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <section class="infog-card border-soft-success p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-bold flex items-center gap-1.5">${ico('shield','w-4 h-4 text-[var(--success)]')}<span>${editingHabit ? 'অভ্যাসের তথ্য সম্পাদনা করুন' : 'নতুন অভ্যাস ত্যাগ ট্র্যাকার যোগ করুন'}</span></h3>
-            ${hasHabits ? `<button id="quit-cancel-form-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">✕ বন্ধ</button>` : ''}
+            <h3 class="text-base font-bold flex items-center gap-1.5 min-w-0">${ico('shield','w-4 h-4 text-[var(--success)] shrink-0')}<span class="truncate">${editingHabit ? 'অভ্যাসের তথ্য সম্পাদনা করুন' : 'নতুন অভ্যাস যোগ করুন'}</span></h3>
+            ${hasHabits ? `<button id="quit-cancel-form-btn" type="button" title="বন্ধ করুন" aria-label="বন্ধ করুন" class="w-8 h-8 shrink-0 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] inline-flex items-center justify-center cursor-pointer">✕</button>` : ''}
           </div>
 
           ${!editingHabit ? `
             <div class="space-y-1.5">
-              <p class="text-[11px] font-semibold text-[var(--muted-foreground)]">দ্রুত শুরু (ট্যাপ করলেই ঘরগুলো পূরণ হবে, অথবা নিচে নিজের মতো লিখুন):</p>
+              <p class="text-sm font-semibold text-[var(--muted-foreground)]">দ্রুত নির্বাচন:</p>
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${QUIT_PRESETS.map((p, i) => `
-                  <button data-quit-preset="${i}" type="button" class="text-xs px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${escapeHtml(p.name)} (${fmtTk(p.unitPrice)}/${escapeHtml(p.unit)})</button>
+                  <button data-quit-preset="${i}" type="button" class="text-sm px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${escapeHtml(p.name)}</button>
                 `).join('')}
               </div>
             </div>
           ` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <div class="sm:col-span-2 lg:col-span-1">
-              <label for="quit-name-in" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">অভ্যাস / পণ্যের নাম *</label>
-              <input id="quit-name-in" type="text" maxlength="40" value="${escapeHtml(editingHabit ? editingHabit.name : '')}" placeholder="যেমন: সিগারেট ত্যাগ" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="quit-name-in" class="block text-sm font-semibold text-[var(--muted-foreground)] mb-1">অভ্যাস / পণ্যের নাম *</label>
+              <input id="quit-name-in" type="text" maxlength="40" value="${escapeHtml(editingHabit ? editingHabit.name : '')}" placeholder="যেমন: সিগারেট ত্যাগ" class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
             </div>
             <div>
-              <label for="quit-price-in" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">প্রতিটির দাম (টাকা) *</label>
-              <input id="quit-price-in" type="number" min="0" step="1" value="${editingHabit ? editingHabit.unitPrice : 15}" placeholder="১৫" class="rep-num-input w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)] tabular-nums" />
+              <label for="quit-price-in" class="block text-sm font-semibold text-[var(--muted-foreground)] mb-1">প্রতিটির দাম (টাকা) *</label>
+              <input id="quit-price-in" type="number" min="0" step="1" value="${editingHabit ? editingHabit.unitPrice : ''}" placeholder="যেমন: ১৫" class="rep-num-input w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)] tabular-nums" />
             </div>
             <div>
-              <label for="quit-unit-in" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">একক (যেমন: শলাকা / টি)</label>
-              <input id="quit-unit-in" type="text" maxlength="16" value="${escapeHtml(editingHabit ? editingHabit.unit : 'শলাকা')}" placeholder="শলাকা" class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
-            </div>
-            <div>
-              <label for="quit-limit-in" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">দৈনিক সর্বোচ্চ সীমা (ঐচ্ছিক)</label>
-              <input id="quit-limit-in" type="number" min="0" step="1" value="${editingHabit ? (editingHabit.dailyLimit || 0) : 5}" placeholder="৫" class="rep-num-input w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)] tabular-nums" />
+              <label for="quit-unit-in" class="block text-sm font-semibold text-[var(--muted-foreground)] mb-1">একক (শলাকা / টি)</label>
+              <input id="quit-unit-in" type="text" maxlength="16" value="${escapeHtml(editingHabit ? editingHabit.unit : 'টি')}" placeholder="টি" class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
             </div>
           </div>
 
           <div class="flex items-center justify-end gap-2 pt-1">
-            <button id="quit-save-habit-btn" type="button" class="px-4 py-2 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">${ico('save','w-3.5 h-3.5')}<span>${editingHabit ? 'আপডেট করুন' : 'যুক্ত করুন'}</span></button>
+            <button id="quit-save-habit-btn" type="button" class="px-4 py-2 rounded-xl emerald-pill border border-[var(--success)] text-sm font-bold cursor-pointer inline-flex items-center gap-1.5">${ico('save','w-4 h-4')}<span>${editingHabit ? 'আপডেট করুন' : 'যুক্ত করুন'}</span></button>
           </div>
         </section>
       ` : '';
@@ -9564,7 +9674,7 @@
       else if (state.activeTab === 'calendar') main.innerHTML = renderCalendar();
       else if (state.activeTab === 'tools') main.innerHTML = renderTools();
       else if (state.activeTab === 'games') main.innerHTML = renderGames();
-      else if (state.activeTab === 'quit') main.innerHTML = `<div class="tab-panel space-y-3">${renderQuitTracker()}</div>`;
+      else if (state.activeTab === 'quit') main.innerHTML = renderQuitTracker();
 
       attachViewListeners();
       if (keepTasbihScroll !== null) {
@@ -9862,7 +9972,7 @@
           if (!a) return;
           openShareCardModal({
             badge: 'আল-কুরআন',
-            ref: `সূরা ${s.nameBn} • আয়াত ${toBnNum(a.no)}`,
+            ref: `${s.nameBn} • আয়াত ${toBnNum(a.no)}`,
             ar: a.ar,
             pron: a.pron,
             bn: a.bn,
@@ -10513,6 +10623,26 @@ ${h.bn}
           showToast('কাস্টম আমল মুছে ফেলা হয়েছে');
         });
       });
+      const updateQazaDomLive = (changedId) => {
+        const qt = state.qazaTracker || { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, roza: 0 };
+        const namazTotal = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'].reduce((s, k) => s + (Number(qt[k]) || 0), 0);
+        const rozaTotal = Number(qt.roza) || 0;
+        const nmEl = document.getElementById('home-qaza-namaz-total');
+        if (nmEl) nmEl.textContent = toBnNum(namazTotal);
+        const rzEl = document.getElementById('home-qaza-roza-total');
+        if (rzEl) rzEl.textContent = toBnNum(rozaTotal);
+        const ids = changedId ? [changedId] : Object.keys(qt);
+        ids.forEach(qid => {
+          const val = Number(qt[qid]) || 0;
+          const inpEl = main.querySelector(`[data-qaza-input="${qid}"]`);
+          if (inpEl && inpEl.value !== String(val)) inpEl.value = String(val);
+          const tileEl = main.querySelector(`[data-qaza-tile="${qid}"]`);
+          if (tileEl) {
+            tileEl.classList.toggle('warning-pill', val > 0);
+            tileEl.classList.toggle('bg-[var(--content)]', val === 0);
+          }
+        });
+      };
       main.querySelectorAll('[data-qaza-step]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [qid, deltaStr] = btn.dataset.qazaStep.split(':');
@@ -10520,7 +10650,7 @@ ${h.bn}
           if (!state.qazaTracker) state.qazaTracker = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, roza: 0 };
           state.qazaTracker[qid] = Math.max(0, (Number(state.qazaTracker[qid]) || 0) + delta);
           persist();
-          render();
+          updateQazaDomLive(qid);
         });
       });
       main.querySelectorAll('[data-qaza-input]').forEach(inp => {
@@ -10529,7 +10659,7 @@ ${h.bn}
           if (!state.qazaTracker) state.qazaTracker = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, roza: 0 };
           state.qazaTracker[qid] = Math.max(0, Math.min(99999, parseInt(inp.value, 10) || 0));
           persist();
-          render();
+          updateQazaDomLive(qid);
         });
       });
       const muhSave = document.getElementById('amal-muhasabah-save');
@@ -10797,11 +10927,9 @@ ${h.bn}
           const nEl = document.getElementById('quit-name-in');
           const pEl = document.getElementById('quit-price-in');
           const uEl = document.getElementById('quit-unit-in');
-          const lEl = document.getElementById('quit-limit-in');
           if (nEl) nEl.value = p.name;
-          if (pEl) pEl.value = p.unitPrice;
           if (uEl) uEl.value = p.unit;
-          if (lEl) lEl.value = p.dailyLimit;
+          if (pEl) pEl.focus();
         });
       });
       const qSaveHabit = document.getElementById('quit-save-habit-btn');
@@ -10810,7 +10938,6 @@ ${h.bn}
           const name = (document.getElementById('quit-name-in')?.value || '').trim();
           const unitPrice = Math.max(0, Number(document.getElementById('quit-price-in')?.value || 0));
           const unit = (document.getElementById('quit-unit-in')?.value || '').trim() || 'টি';
-          const dailyLimit = Math.max(0, Math.round(Number(document.getElementById('quit-limit-in')?.value || 0)));
           if (!name) { showToast('অনুগ্রহ করে অভ্যাসের একটি নাম লিখুন'); return; }
           if (state.quitEditingId) {
             const target = state.quitHabits.find(h => h.id === state.quitEditingId);
@@ -10818,7 +10945,7 @@ ${h.bn}
               target.name = name;
               target.unitPrice = unitPrice;
               target.unit = unit;
-              target.dailyLimit = dailyLimit;
+              target.dailyLimit = 0;
             }
             showToast(`"${name}" আপডেট হয়েছে`);
           } else {
@@ -10827,7 +10954,7 @@ ${h.bn}
               name,
               unit,
               unitPrice,
-              dailyLimit,
+              dailyLimit: 0,
               createdAt: todayKey(),
               logs: {}
             };
