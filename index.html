@@ -104,6 +104,37 @@
     .hifz-blur { filter: blur(9px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
     .hifz-blur:hover { filter: blur(6px); }
     .hifz-blur.revealed { filter: none; user-select: text; }
+    .mushaf-page {
+      direction: rtl;
+      text-align: justify;
+      text-align-last: center;
+      line-height: 2.05;
+      word-spacing: 0.08em;
+      padding: 6px 8px;
+    }
+    .mushaf-ayah { display: inline; }
+    .mushaf-ayah.mushaf-playing {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      border-radius: 6px;
+    }
+    .mushaf-ayah-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.42em;
+      height: 1.42em;
+      padding: 0 0.24em;
+      margin: 0 0.24em;
+      border-radius: 9999px;
+      border: 1.5px solid color-mix(in srgb, var(--success) 55%, var(--border));
+      background: color-mix(in srgb, var(--success) 10%, transparent);
+      color: var(--success);
+      font-size: 0.58em;
+      font-weight: 700;
+      line-height: 1;
+      vertical-align: middle;
+      user-select: none;
+    }
     .game-opt-btn { transition: transform .12s ease, border-color .15s ease, background-color .15s ease; }
     .game-opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
     .mem-card { min-height: 92px; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
@@ -371,6 +402,10 @@
       try { if (state && state.lang) lang = state.lang; } catch {}
       if (lang === 'en') return String(val);
       return String(val).replace(/\d/g, d => BN_DIGITS[+d]);
+    }
+    const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    function toArNum(val) {
+      return String(val).replace(/\d/g, d => AR_DIGITS[+d]);
     }
 
     const UI_TEXT = {
@@ -2230,6 +2265,7 @@
       activeUserTag: '',
       showTajweed: saved.showTajweed || false,
       compareTrans: saved.compareTrans || false,
+      mushafMode: Boolean(saved.mushafMode),
       hifzMode: false,
       hifzHideArabic: true,
       hifzRevealed: {},
@@ -2390,6 +2426,7 @@
           sunnahBookmarkCatMap: state.sunnahBookmarkCatMap,
           showTajweed: state.showTajweed,
           compareTrans: state.compareTrans,
+          mushafMode: state.mushafMode,
           hifzMemorized: state.hifzMemorized,
           khatamJuz: state.khatamJuz,
           ayahTags: state.ayahTags,
@@ -5569,12 +5606,15 @@
                   <span class="text-xs sm:text-sm font-bold truncate">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 text-xs">
+                  <button id="quick-mushaf-toggle" type="button" aria-pressed="${state.mushafMode ? 'true' : 'false'}" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center justify-center font-semibold transition-colors ${state.mushafMode ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="${state.mushafMode ? 'সাধারণ মোডে ফিরে যান' : 'শুধু আরবি (মুসহাফ) মোড চালু করুন'}" aria-label="শুধু আরবি মোড">
+                    ${ico('book','w-3.5 h-3.5')}
+                  </button>
                   <button data-mark-surah="${currentSurah.num}" type="button" class="mark-btn px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold inline-flex items-center justify-center ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="${isMarked ? 'সূরা মার্ক সরান' : 'সূরা মার্ক করুন'}" aria-label="সূরা মার্ক করুন">
                     ${isMarked ? '★' : '☆'}
                   </button>
                   <button id="toggle-surah-opts" type="button" aria-expanded="${state.surahOptsOpen ? 'true' : 'false'}" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center justify-center gap-1 font-semibold transition-colors ${state.surahOptsOpen ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="পাঠ ও তিলাওয়াত অপশন" aria-label="অপশন">
                     ${ico('sliders','w-3.5 h-3.5')}
-                    ${!state.surahOptsOpen && (state.showTajweed || state.compareTrans || state.hifzMode) ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>' : ''}
+                    ${!state.surahOptsOpen && (state.showTajweed || state.compareTrans || state.hifzMode || state.mushafMode) ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>' : ''}
                     <span class="text-[10px] leading-none opacity-80">${state.surahOptsOpen ? '▴' : '▾'}</span>
                   </button>
                 </div>
@@ -5582,12 +5622,13 @@
               ${state.surahOptsOpen ? `
                 <div id="surah-opts-panel" class="mt-2.5 pt-2.5 border-t border-[var(--border)] space-y-2 text-xs">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <button id="toggle-ar" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showAr ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_ar')}</button>
-                    <button id="toggle-pron" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
-                    <button id="toggle-trans" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
+                    <button id="toggle-mushaf" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${state.mushafMode ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="শুধুমাত্র ধারাবাহিক আরবি তিলাওয়াত (মুসহাফ মোড)">${ico('book','w-3.5 h-3.5')} শুধু আরবি</button>
+                    <button id="toggle-ar" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showAr ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_ar')}</button>
+                    <button id="toggle-pron" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
+                    <button id="toggle-trans" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
                     <button id="toggle-tajweed" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${state.showTajweed ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="তাজউইদ কালার কোডিং চালু/বন্ধ">${ico('palette','w-3.5 h-3.5')} তাজউইদ</button>
-                    <button id="toggle-compare" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${state.compareTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="একাধিক অনুবাদকের তুলনামূলক পাঠ">${ico('library','w-3.5 h-3.5')} তুলনা</button>
-                    <button id="toggle-hifz" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${state.hifzMode ? 'warning-pill border-[var(--warning)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="হিফয (মুখস্থ) মোড চালু/বন্ধ">${ico('brain','w-3.5 h-3.5')} হিফয</button>
+                    <button id="toggle-compare" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${!state.mushafMode && state.compareTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="একাধিক অনুবাদকের তুলনামূলক পাঠ">${ico('library','w-3.5 h-3.5')} তুলনা</button>
+                    <button id="toggle-hifz" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${!state.mushafMode && state.hifzMode ? 'warning-pill border-[var(--warning)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="হিফয (মুখস্থ) মোড চালু/বন্ধ">${ico('brain','w-3.5 h-3.5')} হিফয</button>
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
                     <div class="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
@@ -5618,7 +5659,7 @@
               </div>
             ` : ''}
 
-            ${state.hifzMode ? (() => {
+            ${(!state.mushafMode && state.hifzMode) ? (() => {
               const memCnt = currentSurah.ayahs.filter(x => state.hifzMemorized[`${currentSurah.num}:${x.no}`]).length;
               const memPct = Math.round((memCnt / currentSurah.ayahs.length) * 100);
               const maxA = currentSurah.ayahs.length;
@@ -5648,6 +5689,29 @@
               `;
             })() : ''}
 
+            ${state.mushafMode ? `
+              <!-- Pure Arabic Flowing Mushaf Reader Mode (Arabic Text Only, Line by Line) -->
+              <section id="mushaf-reader" aria-label="শুধু আরবি মুসহাফ পাঠ" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 space-y-3">
+                <div class="emerald-tint border border-soft-success rounded-xl py-2 px-3 text-center">
+                  <h2 class="arabic-text text-2xl sm:text-3xl font-bold text-[var(--success)]">${currentSurah.nameAr}</h2>
+                </div>
+                ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
+                  <p class="arabic-text text-center text-[var(--success)] py-1" style="font-size: ${Math.max(22, state.quranFontSize)}px">${FQ.bismillah}</p>
+                ` : ''}
+                <div class="arabic-text mushaf-page text-[var(--foreground)]" style="font-size: ${state.quranFontSize}px">
+                  ${allAyahs.map(a => {
+                    const key = `${a.surah.num}:${a.no}`;
+                    const isPlaying = state.playingGlobalNo === a.globalNo;
+                    return `<span id="ayah-card-${a.no}" class="ayah-anchor mushaf-ayah ${isPlaying ? 'mushaf-playing' : ''}"><span class="hl-text" data-hl-scope="${key}:ar">${renderAyahArabicHtml(a.ar, `${key}:ar`)}</span><span class="mushaf-ayah-mark" aria-label="আয়াত ${toBnNum(a.no)}">${toArNum(a.no)}</span></span>`;
+                  }).join(' ')}
+                </div>
+                <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
+                  ${prevSurah ? `<button data-open-surah="${prevSurah.num}" class="text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">← ${prevSurah.nameBn}</button>` : '<span></span>'}
+                  <button id="quran-back-bottom" class="text-xs px-3.5 py-2 rounded-xl emerald-pill border border-[var(--success)] cursor-pointer font-bold">☰ সকল সূরা</button>
+                  ${nextSurah ? `<button data-open-surah="${nextSurah.num}" class="text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">${nextSurah.nameBn} →</button>` : '<span></span>'}
+                </div>
+              </section>
+            ` : `
             <!-- Two-Pane Detail Layout: Left Ayah Number Rail + Right Surah Reader -->
             <div class="flex items-start gap-1.5 sm:gap-2.5 min-w-0">
               <!-- Left Sticky Ayah Number Column (1..N) -->
@@ -5719,6 +5783,7 @@
               </div>
               </section>
             </div>
+            `}
           </div>
         `;
       }
@@ -9676,12 +9741,26 @@
         render();
         if (sc) sc.scrollTop = prevTop;
       });
+      const toggleMushafMode = () => {
+        state.mushafMode = !state.mushafMode;
+        if (state.mushafMode) {
+          state.hifzMode = false;
+          state.hifzRangeActive = false;
+        }
+        persist();
+        render();
+        showToast(state.mushafMode ? 'শুধু আরবি (মুসহাফ) মোড চালু হয়েছে' : 'সাধারণ পাঠ মোডে ফিরে এসেছে');
+      };
+      const quickMushafBtn = document.getElementById('quick-mushaf-toggle');
+      if (quickMushafBtn) quickMushafBtn.addEventListener('click', toggleMushafMode);
+      const toggleMushafBtn = document.getElementById('toggle-mushaf');
+      if (toggleMushafBtn) toggleMushafBtn.addEventListener('click', toggleMushafMode);
       const toggleAr = document.getElementById('toggle-ar');
-      if (toggleAr) toggleAr.addEventListener('click', () => { state.showAr = !state.showAr; persist(); render(); });
+      if (toggleAr) toggleAr.addEventListener('click', () => { state.mushafMode = false; state.showAr = !state.showAr; persist(); render(); });
       const togglePron = document.getElementById('toggle-pron');
-      if (togglePron) togglePron.addEventListener('click', () => { state.showPron = !state.showPron; persist(); render(); });
+      if (togglePron) togglePron.addEventListener('click', () => { state.mushafMode = false; state.showPron = !state.showPron; persist(); render(); });
       const toggleTrans = document.getElementById('toggle-trans');
-      if (toggleTrans) toggleTrans.addEventListener('click', () => { state.showTrans = !state.showTrans; persist(); render(); });
+      if (toggleTrans) toggleTrans.addEventListener('click', () => { state.mushafMode = false; state.showTrans = !state.showTrans; persist(); render(); });
       const toggleDesc = document.getElementById('toggle-surah-desc');
       if (toggleDesc) toggleDesc.addEventListener('click', () => { state.showSurahDesc = !state.showSurahDesc; render(); });
       const toggleQbm = document.getElementById('toggle-qbm');
@@ -9694,6 +9773,7 @@
       if (toggleTajweed) toggleTajweed.addEventListener('click', () => { state.showTajweed = !state.showTajweed; persist(); render(); });
       const toggleCompare = document.getElementById('toggle-compare');
       if (toggleCompare) toggleCompare.addEventListener('click', async () => {
+        state.mushafMode = false;
         state.compareTrans = !state.compareTrans;
         persist();
         if (state.compareTrans && !QURAN_EXTRA) await ensureQuranExtraLoaded();
@@ -9782,6 +9862,7 @@
       const toggleHifz = document.getElementById('toggle-hifz');
       if (toggleHifz) toggleHifz.addEventListener('click', () => {
         state.hifzMode = !state.hifzMode;
+        if (state.hifzMode) { state.mushafMode = false; persist(); }
         if (!state.hifzMode) state.hifzRangeActive = false;
         render();
       });
