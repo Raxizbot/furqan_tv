@@ -67,8 +67,6 @@
       border-width: 4px;
       box-shadow: 0 0 28px color-mix(in srgb, var(--success) 75%, transparent);
     }
-    .nav-tab { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
-    .nav-tab.active { background: var(--success); color: var(--primary-foreground); border-color: var(--success); }
     .card-hover { transition: border-color 0.15s ease; }
     .card-hover:hover { border-color: color-mix(in srgb, var(--success) 45%, var(--border)); }
     .mark-btn { transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease; }
@@ -133,7 +131,6 @@
     .tj-ikhfa { color: #f59e0b; }
     .hifz-blur { filter: blur(9px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
     .hifz-blur:hover { filter: blur(6px); }
-    .hifz-blur.revealed { filter: none; user-select: text; }
     .mushaf-page {
       direction: rtl;
       text-align: justify;
@@ -381,9 +378,6 @@
       border-color: color-mix(in srgb, var(--success) 55%, var(--border));
       box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--success) 30%, transparent);
     }
-    .nav-tab.active {
-      box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--success) 55%, transparent);
-    }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid color-mix(in srgb, var(--success) 75%, transparent);
       outline-offset: 1px;
@@ -555,9 +549,6 @@
        ========================================================================= */
     const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     function toBnNum(val) {
-      let lang = 'bn';
-      try { if (state && state.lang) lang = state.lang; } catch {}
-      if (lang === 'en') return String(val);
       return String(val).replace(/\d/g, d => BN_DIGITS[+d]);
     }
     const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -574,14 +565,8 @@
         app_title: 'Furkan TV',
         tab_home: 'হোম',
         tab_quran: 'কুরআন',
-        tab_dua: "দু'আ",
-        tab_sunnah: 'সুন্নাহ',
         tab_hadith: 'হাদিস',
         tab_tasbih: 'তাসবিহ',
-        tab_amal: 'আমল',
-        tab_quit: 'অভ্যাস ত্যাগ',
-        tab_tools: 'টুলস',
-        tab_games: 'গেম',
         hanafi: 'হানাফি',
         shafi: 'শাফিঈ',
         current_waqt: 'বর্তমান ওয়াক্ত',
@@ -616,65 +601,9 @@
         sound: 'শব্দ',
         amal_subtitle: 'দৈনিক মুহাসাবা ও আমল সংরক্ষণ (অফলাইনে সেভ থাকে)',
         amal_progress: 'আজকের আমলের অগ্রগতি',
-        last_7_days: 'গত ৭ দিনের ধারাবাহিকতা',
         zakat_tab: 'যাকাত ক্যালকুলেটর',
         qibla_tab: 'কিবলা কম্পাস',
-        names_tab: 'আসমাউল হুসনা (৯৯ নাম)',
-        calendar_tab: 'হিজরি ক্যালেন্ডার',
         copied: 'ক্লিপবোর্ডে কপি হয়েছে'
-      },
-      en: {
-        app_title: 'Furkan TV',
-        tab_home: 'Home',
-        tab_quran: 'Quran',
-        tab_dua: 'Dua',
-        tab_sunnah: 'Sunnah',
-        tab_hadith: 'Hadith',
-        tab_tasbih: 'Tasbih',
-        tab_amal: 'Amal',
-        tab_quit: 'Quit',
-        tab_tools: 'Tools',
-        tab_games: 'Games',
-        hanafi: 'Hanafi',
-        shafi: 'Shafi\'i',
-        current_waqt: 'Current Waqt',
-        next_waqt: 'Next Waqt',
-        sehri_end: 'Sehri Ends',
-        iftar_time: 'Iftar Time',
-        sunrise: 'Sunrise',
-        ishraq: 'Ishraq',
-        fajr: 'Fajr',
-        dhuhr: 'Dhuhr',
-        asr: 'Asr',
-        maghrib: 'Maghrib',
-        isha: 'Isha',
-        prohibited_times: 'Prohibited Prayer Times',
-        prohibited_sunrise: 'After Sunrise',
-        prohibited_zawal: 'Solar Noon (Zawal)',
-        prohibited_sunset: 'Before Sunset',
-        daily_ayah: 'Ayah of the Day',
-        daily_hadith: 'Hadith of the Day',
-        prayer_schedule: 'Today\'s Prayer Schedule',
-        method_note: 'Islamic Foundation / Karachi Method (Fajr 18°, Isha 18°)',
-        search_quran: 'Search all 114 Surahs & 6,236 Ayahs...',
-        show_ar: 'Arabic',
-        show_pron: 'Pronunciation',
-        show_trans: 'Translation',
-        bookmark_removed: 'Bookmark removed',
-        tasbih_hint: 'Tap circle or press Space to count',
-        today_total: 'Today\'s Total Zikr',
-        round: 'Cycle',
-        target: 'Target',
-        reset: 'Reset',
-        sound: 'Sound',
-        amal_subtitle: 'Daily Muhasabah & habit tracker (saved locally)',
-        amal_progress: 'Today\'s Amal Progress',
-        last_7_days: 'Last 7 Days Consistency',
-        zakat_tab: 'Zakat Calculator',
-        qibla_tab: 'Qibla Compass',
-        names_tab: 'Asmaul Husna (99 Names)',
-        calendar_tab: 'Hijri Calendar',
-        copied: 'Copied to clipboard'
       }
     };
 
@@ -757,22 +686,15 @@
     };
 
     function t(key) {
-      return (UI_TEXT[state.lang] && UI_TEXT[state.lang][key]) || UI_TEXT.bn[key] || key;
+      return UI_TEXT.bn[key] || key;
     }
 
     const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-    const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-    const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const HIJRI_MONTHS_BN = [
       'মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি',
       'জুমাদাল উলা', 'জুমাদাস সানিয়া', 'রজব', "শা'বান",
       'রমযান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'
-    ];
-    const HIJRI_MONTHS_EN = [
-      'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
-      'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Sha\'ban',
-      'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah'
     ];
 
     /* =========================================================================
@@ -945,16 +867,10 @@
       if (totalMins >= 1440) totalMins = 0;
       let h = Math.floor(totalMins / 60);
       const m = totalMins % 60;
-      const isPM = h >= 12;
-      const period = state.lang === 'bn'
-        ? (h < 5 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত')
-        : (isPM ? 'PM' : 'AM');
+      const period = h < 5 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
       const h12 = h % 12 === 0 ? 12 : h % 12;
       const mm = String(m).padStart(2, '0');
-      if (state.lang === 'bn') {
-        return `${toBnNum(h12)}:${toBnNum(mm)} ${period}`;
-      }
-      return `${h12}:${mm} ${period}`;
+      return `${toBnNum(h12)}:${toBnNum(mm)} ${period}`;
     }
 
     function formatCountdown(diffHours) {
@@ -1105,14 +1021,10 @@
         const day = parseInt(parts.find(p => p.type === 'day')?.value || '1', 10);
         const month = parseInt(parts.find(p => p.type === 'month')?.value || '1', 10);
         const year = parseInt(parts.find(p => p.type === 'year')?.value || '1448', 10);
-        const mName = state.lang === 'bn'
-          ? (HIJRI_MONTHS_BN[month - 1] || HIJRI_MONTHS_BN[0])
-          : (HIJRI_MONTHS_EN[month - 1] || HIJRI_MONTHS_EN[0]);
-        return state.lang === 'bn'
-          ? `${toBnNum(day)} ${mName}, ${toBnNum(year)} হিজরি`
-          : `${day} ${mName}, ${year} AH`;
+        const mName = HIJRI_MONTHS_BN[month - 1] || HIJRI_MONTHS_BN[0];
+        return `${toBnNum(day)} ${mName}, ${toBnNum(year)} হিজরি`;
       } catch (e) {
-        return state.lang === 'bn' ? 'হিজরি বর্ষপঞ্জি' : 'Hijri Calendar';
+        return 'হিজরি বর্ষপঞ্জি';
       }
     }
 
@@ -2389,7 +2301,6 @@
     }
 
     const state = {
-      lang: 'bn',
       theme: saved.theme || 'dark',
       cityId: saved.cityId || 'dhaka',
       gpsCity: saved.gpsCity || null,
@@ -2488,12 +2399,10 @@
       markedChaptersByBook: saved.markedChaptersByBook || {},
       bukhariMarkedOnly: false,
       hadithVisibleCount: 40,
-      hadithTopic: 'all',
       hadithQuery: '',
       hadithFontSize: (!saved.fontDefaultV24Applied && (!saved.hadithFontSize || saved.hadithFontSize === 20)) ? 24 : (saved.hadithFontSize || 24),
       hadithShowAr: saved.hadithShowAr !== undefined ? saved.hadithShowAr : true,
       hadithShowTrans: saved.hadithShowTrans !== undefined ? saved.hadithShowTrans : true,
-      hadithShowDesc: true,
       hadithOptsOpen: false,
       markedHadithBooks: saved.markedHadithBooks || [],
       hadithMarkedOnly: false,
@@ -2524,7 +2433,6 @@
       tasbihDailyGoal: saved.tasbihDailyGoal || 300,
       customTasbihPresets: Array.isArray(saved.customTasbihPresets) ? saved.customTasbihPresets : [],
       tasbihSound: saved.tasbihSound !== undefined ? saved.tasbihSound : true,
-      tasbihRefOpen: false,
       // Amal state
       amalLog: saved.amalLog || {},
       amalSelectedDate: todayKey(),
@@ -2549,7 +2457,6 @@
       gameStats: saved.gameStats || { quizBest: 0, quizTotalCorrect: 0, memoryBestMoves: 0, surahBest: 0, wordBest: 0 },
       quitHabits: Array.isArray(saved.quitHabits) ? saved.quitHabits : [],
       quitCravingsWon: Number(saved.quitCravingsWon || 0),
-      activeQuitHabitId: saved.activeQuitHabitId || null,
       quitDate: todayKey(),
       quitMonth: todayKey().slice(0, 7),
       quitFormOpen: false,
@@ -2559,7 +2466,6 @@
     function persist() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          lang: state.lang,
           theme: state.theme,
           cityId: state.cityId,
           gpsCity: state.gpsCity,
@@ -2616,8 +2522,7 @@
           qazaTracker: state.qazaTracker,
           gameStats: state.gameStats,
           quitHabits: state.quitHabits,
-          quitCravingsWon: state.quitCravingsWon,
-          activeQuitHabitId: state.activeQuitHabitId
+          quitCravingsWon: state.quitCravingsWon
         }));
       } catch {}
     }
@@ -2651,7 +2556,7 @@
           persist();
           initHeader();
           render();
-          showToast(`লোকেশন আপডেট হয়েছে: ${state.lang === 'bn' ? nearLabelBn : nearLabelEn}`);
+          showToast(`লোকেশন আপডেট হয়েছে: ${nearLabelBn}`);
         },
         () => {
           showToast('GPS অনুমতি পাওয়া যায়নি—তালিকা থেকে আপনার জেলা নির্বাচন করুন');
@@ -2724,7 +2629,7 @@
       const wrap = document.getElementById('city-select');
       if (!wrap) return;
       const curCity = getCity();
-      const curLabel = state.lang === 'bn' ? curCity.bn : curCity.en;
+      const curLabel = curCity.bn;
       const q = citySearchQuery.trim().toLowerCase();
 
       let menuBody = '';
@@ -2736,13 +2641,13 @@
           menuBody = matches.length
             ? `<div class="grid grid-cols-2 gap-1 pt-1">${matches.map(c => {
                 const act = c.id === state.cityId;
-                return `<button data-pick-city="${c.id}" type="button" class="text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer truncate ${act ? 'emerald-pill border-[var(--success)] font-bold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.lang === 'bn' ? c.bn : c.en}</button>`;
+                return `<button data-pick-city="${c.id}" type="button" class="text-left text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer truncate ${act ? 'emerald-pill border-[var(--success)] font-bold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${c.bn}</button>`;
               }).join('')}</div>`
             : `<p class="text-xs text-[var(--muted-foreground)] text-center py-3">কোনো জেলা পাওয়া যায়নি</p>`;
         } else {
           const gpsRow = state.gpsCity
             ? `<button data-pick-city="gps" type="button" class="w-full flex items-center justify-between gap-2 text-xs px-2.5 py-2 rounded-xl border cursor-pointer ${state.cityId === 'gps' ? 'emerald-pill border-[var(--success)] font-bold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-                <span class="inline-flex items-center gap-1.5 truncate">${ico('locate','w-3.5 h-3.5 text-[var(--success)]')}<span class="truncate">${state.lang === 'bn' ? state.gpsCity.bn : state.gpsCity.en}</span></span>
+                <span class="inline-flex items-center gap-1.5 truncate">${ico('locate','w-3.5 h-3.5 text-[var(--success)]')}<span class="truncate">${state.gpsCity.bn}</span></span>
                 ${state.cityId === 'gps' ? '<span class="text-[var(--success)] font-bold">✓</span>' : ''}
               </button>`
             : '';
@@ -2756,7 +2661,7 @@
                 <button data-toggle-div="${div.id}" type="button" aria-expanded="${isOpen ? 'true' : 'false'}" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold cursor-pointer hover:text-[var(--success)]">
                   <span class="inline-flex items-center gap-1.5 truncate">
                     ${hasActive ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)] shrink-0"></span>' : ''}
-                    <span class="truncate">${state.lang === 'bn' ? div.bn : div.en}</span>
+                    <span class="truncate">${div.bn}</span>
                   </span>
                   <svg class="w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-90 text-[var(--success)]' : 'text-[var(--muted-foreground)]'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -2764,7 +2669,7 @@
                   <div class="px-2 pb-2 pt-1 grid grid-cols-2 gap-1 border-t border-[var(--border)]">
                     ${items.map(c => {
                       const act = c.id === state.cityId;
-                      return `<button data-pick-city="${c.id}" type="button" class="text-left text-xs px-2 py-1.5 rounded-lg border cursor-pointer truncate ${act ? 'emerald-pill border-[var(--success)] font-bold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">${state.lang === 'bn' ? c.bn : c.en}</button>`;
+                      return `<button data-pick-city="${c.id}" type="button" class="text-left text-xs px-2 py-1.5 rounded-lg border cursor-pointer truncate ${act ? 'emerald-pill border-[var(--success)] font-bold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">${c.bn}</button>`;
                     }).join('')}
                   </div>
                 ` : ''}
@@ -2784,7 +2689,7 @@
         ${cityMenuOpen ? `
           <div id="city-picker-menu" class="fixed left-1 right-1 sm:absolute sm:left-0 sm:right-auto sm:mt-1.5 sm:w-72 max-h-[70vh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl p-2 z-50 space-y-1.5">
             <div class="sticky top-0 bg-[var(--card)] pb-1.5 z-10">
-              <input id="city-picker-search" type="search" value="${escapeHtml(citySearchQuery)}" placeholder="${state.lang === 'bn' ? 'জেলা খুঁজুন বা নিচে বিভাগ টগল করুন...' : 'Search district or toggle division...'}" class="w-full text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--success)]" />
+              <input id="city-picker-search" type="search" value="${escapeHtml(citySearchQuery)}" placeholder="জেলা খুঁজুন বা নিচে বিভাগ টগল করুন..." class="w-full text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--success)]" />
             </div>
             <div class="space-y-1.5">${menuBody}</div>
           </div>
@@ -2840,7 +2745,7 @@
             renderCityPicker();
             render();
             const cObj = getCity();
-            showToast(`লোকেশন নির্বাচিত: ${state.lang === 'bn' ? cObj.bn : cObj.en}`);
+            showToast(`লোকেশন নির্বাচিত: ${cObj.bn}`);
           });
         });
       }
@@ -2859,11 +2764,9 @@
       const city = getCity();
       const times = computePrayerTimes(city, new Date(), state.mazhab);
       const d = times.cityDate;
-      const dayName = state.lang === 'bn' ? BN_DAYS[d.getDay()] : EN_DAYS[d.getDay()];
-      const monthName = state.lang === 'bn' ? BN_MONTHS[d.getMonth()] : EN_MONTHS[d.getMonth()];
-      document.getElementById('date-subtitle').textContent = state.lang === 'bn'
-        ? `${dayName}, ${toBnNum(d.getDate())} ${monthName} ${toBnNum(d.getFullYear())} • ${city.bn}`
-        : `${dayName}, ${d.getDate()} ${monthName} ${d.getFullYear()} • ${city.en}`;
+      const dayName = BN_DAYS[d.getDay()];
+      const monthName = BN_MONTHS[d.getMonth()];
+      document.getElementById('date-subtitle').textContent = `${dayName}, ${toBnNum(d.getDate())} ${monthName} ${toBnNum(d.getFullYear())} • ${city.bn}`;
       document.getElementById('hijri-badge').textContent = getHijriDateString(d);
     }
 
@@ -3079,7 +2982,7 @@
             <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-sm font-bold">${t('prayer_schedule')}</h2>
-                <span class="text-xs text-[var(--muted-foreground)]">${state.lang === 'bn' ? city.bn : city.en}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${city.bn}</span>
               </div>
               <div class="space-y-2">${scheduleRows}</div>
 
@@ -5799,7 +5702,7 @@
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
                     <div class="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
                       <select id="qari-select" title="কারী নির্বাচন করুন" aria-label="কারী নির্বাচন" class="flex-1 sm:flex-none min-w-[140px] max-w-[220px] px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer">
-                        ${QARIS.map(q => `<option value="${q.id}" ${q.id === state.qariId ? 'selected' : ''}>${state.lang === 'bn' ? q.bn : q.en}</option>`).join('')}
+                        ${QARIS.map(q => `<option value="${q.id}" ${q.id === state.qariId ? 'selected' : ''}>${q.bn}</option>`).join('')}
                       </select>
                       <select id="audio-speed-select" title="তিলাওয়াতের গতি" aria-label="তিলাওয়াতের গতি" class="px-2 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer tabular-nums">
                         ${[0.75, 1, 1.25].map(sp => `<option value="${sp}" ${Number(state.audioSpeed) === sp ? 'selected' : ''}>${toBnNum(sp)}x</option>`).join('')}
@@ -7875,7 +7778,7 @@
 
             <div class="md:col-span-6 space-y-3">
               <span class="text-xs px-2.5 py-1 rounded-full emerald-pill font-semibold inline-flex items-center gap-1.5">${ico('kaaba','w-3.5 h-3.5')}<span>পবিত্র কাবা শরীফের দিক</span></span>
-              <h2 class="text-lg font-bold">${state.lang === 'bn' ? city.bn : city.en} থেকে কিবলার দিক</h2>
+              <h2 class="text-lg font-bold">${city.bn} থেকে কিবলার দিক</h2>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                   <p class="text-xs text-[var(--muted-foreground)]">কিবলার কোণ (উত্তর থেকে)</p>
@@ -8626,11 +8529,6 @@
       const [y, m] = mk.split('-').map(Number);
       const dt = new Date(y, m - 1 + deltaMonths, 1);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function getActiveQuitHabit() {
-      if (!Array.isArray(state.quitHabits) || !state.quitHabits.length) return null;
-      return state.quitHabits.find(h => h.id === state.activeQuitHabitId) || state.quitHabits[0];
     }
 
     const QUIT_TRIGGERS = ['দুশ্চিন্তা', 'বন্ধুদের আড্ডা', 'চায়ের পর', 'কাজের চাপ', 'একা থাকলে', 'খাবারের পর'];
@@ -9394,12 +9292,6 @@
       if (document.documentElement && typeof document.documentElement.setAttribute === 'function') {
         document.documentElement.setAttribute('data-theme', valid);
       }
-      const btn = document.getElementById('theme-toggle');
-      if (btn) {
-        const iconName = valid === 'dark' ? 'moon' : (valid === 'light' ? 'sun' : 'book');
-        btn.innerHTML = `${ico(iconName, 'w-3.5 h-3.5')}<span class="hidden sm:inline">${THEME_LABELS[valid]}</span>`;
-        btn.title = `থিম পরিবর্তন করুন (বর্তমান: ${THEME_LABELS[valid]})`;
-      }
     }
 
     function closeMobileMoreModal() {
@@ -10021,7 +9913,7 @@
         state.qariId = e.target.value;
         persist();
         const qObj = getActiveQari();
-        showToast(`কারী নির্বাচিত: ${state.lang === 'bn' ? qObj.bn : qObj.en}`);
+        showToast(`কারী নির্বাচিত: ${qObj.bn}`);
         if (state.playingGlobalNo !== null && state.playingSurahNum && state.playingAyahNo) {
           const s = QURAN_DATA.find(x => x.num === state.playingSurahNum);
           const a = s && s.ayahs.find(x => x.no === state.playingAyahNo);
@@ -10575,20 +10467,6 @@ ${h.bn}
       if (soundBtn) soundBtn.addEventListener('click', () => { state.tasbihSound = !state.tasbihSound; persist(); render(); });
       const targetSel = document.getElementById('tasbih-target-sel');
       if (targetSel) targetSel.addEventListener('change', e => { state.tasbihTarget = Number(e.target.value); persist(); render(); });
-      const tRefToggle = document.getElementById('tasbih-ref-toggle');
-      if (tRefToggle) {
-        tRefToggle.addEventListener('click', () => {
-          state.tasbihRefOpen = !state.tasbihRefOpen;
-          const box = document.getElementById('tasbih-ref-box');
-          if (box) box.classList.toggle('hidden', !state.tasbihRefOpen);
-          tRefToggle.classList.toggle('emerald-pill', state.tasbihRefOpen);
-          tRefToggle.classList.toggle('border-[var(--success)]', state.tasbihRefOpen);
-          tRefToggle.classList.toggle('bg-[var(--content)]', !state.tasbihRefOpen);
-          tRefToggle.classList.toggle('border-[var(--border)]', !state.tasbihRefOpen);
-          const spans = tRefToggle.querySelectorAll('span');
-          if (spans.length >= 2) spans[1].textContent = state.tasbihRefOpen ? '▲' : '▼';
-        });
-      }
       main.querySelectorAll('[data-open-tasbih-hadith]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const [bkId, numStr] = btn.dataset.openTasbihHadith.split(':');
@@ -10631,7 +10509,6 @@ ${h.bn}
             state.tasbihPresetId = p.id;
             state.tasbihTarget = p.target;
             state.tasbihCount = 0;
-            state.tasbihRefOpen = false;
             persist();
             render();
           }
@@ -10991,7 +10868,6 @@ ${h.bn}
           const target = state.quitHabits.find(h => h.id === hid);
           if (!target) return;
           state.quitHabits = state.quitHabits.filter(h => h.id !== hid);
-          state.activeQuitHabitId = state.quitHabits[0] ? state.quitHabits[0].id : null;
           state.quitEditingId = null;
           state.quitFormOpen = state.quitHabits.length === 0;
           persist();
@@ -11041,7 +10917,6 @@ ${h.bn}
               logs: {}
             };
             state.quitHabits.push(newH);
-            state.activeQuitHabitId = newH.id;
             showToast(`"${name}" যুক্ত হয়েছে`);
           }
           state.quitEditingId = null;
@@ -11206,22 +11081,11 @@ ${h.bn}
       render();
     });
 
-    const gsBtn = document.getElementById('global-search-btn');
-    if (gsBtn) gsBtn.addEventListener('click', () => openGlobalSearchModal(''));
     const scrollTopBtn = document.getElementById('scroll-top-btn');
     if (scrollTopBtn) {
       scrollTopBtn.addEventListener('click', () => {
         const sc = document.getElementById('main-scroll');
         if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(state.theme) + 1) % THEME_CYCLE.length];
-        applyTheme(nextTheme);
-        persist();
-        showToast(`থিম পরিবর্তন হয়েছে: ${THEME_LABELS[nextTheme]}`);
       });
     }
     document.querySelectorAll('[data-mob-tab]').forEach(btn => {
