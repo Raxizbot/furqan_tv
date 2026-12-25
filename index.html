@@ -304,10 +304,8 @@
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <div id="city-select" class="relative" aria-label="বিভাগ ও জেলা নির্বাচন"></div>
         <button id="gps-locate-btn" type="button" title="অটো GPS লোকেশন শনাক্ত করুন" aria-label="অটো GPS লোকেশন" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span class="hidden sm:inline">GPS</span></button>
-        <button id="theme-toggle" type="button" title="থিম পরিবর্তন (ডার্ক / লাইট / মুসহাফ)" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="hidden sm:inline">ডার্ক</span></button>
-        <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium">হানাফি</button>
         <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
-        <button id="global-search-btn" type="button" title="পুরো অ্যাপে খুঁজুন (/ বা Ctrl+K)" aria-label="পুরো অ্যাপে খুঁজুন" class="inline-flex items-center gap-1.5 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="hidden sm:inline">খুঁজুন</span></button>
+        <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium">হানাফি</button>
       </div>
     </header>
 
@@ -329,8 +327,8 @@
         <button data-mob-tab="hadith" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span data-i18n="tab_hadith">হাদিস</span>
         </button>
-        <button data-mob-tab="amal" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="tab_amal">আমল</span>
+        <button data-mob-tab="tasbih" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
         </button>
         <button id="mobile-more-btn" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>আরও</span>
@@ -536,6 +534,7 @@
       shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
       sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
       arrowLeft: '<line x1="19" y1="12" x2="5" y2="12" stroke-width="2.7"/><polyline points="12 19 5 12 12 5" stroke-width="2.7"/>',
+      wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     };
     function ico(name, cls = 'w-3.5 h-3.5') {
       const p = SVG_ICON_PATHS[name] || '';
@@ -778,11 +777,11 @@
       const cls = compact
         ? 'w-36 h-36 sm:w-[148px] sm:h-[148px] max-w-full shrink-0 select-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]'
         : 'w-full h-full select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.42)]';
-      const nLbl = compact ? 'উ' : 'উ N';
-      const sLbl = compact ? 'দ' : 'দ S';
-      const eLbl = compact ? 'পূ' : 'পূ E';
-      const wLbl = compact ? 'প' : 'প W';
-      const lblSize = compact ? 14 : 12.5;
+      const nLbl = 'N';
+      const sLbl = 'S';
+      const eLbl = 'E';
+      const wLbl = 'W';
+      const lblSize = compact ? 14 : 13.5;
       const kaabaScale = compact ? 'translate(120 58) scale(0.95)' : 'translate(120 56) scale(1.08)';
       return `
         <svg viewBox="0 0 240 240" class="${cls}" aria-label="কিবলা কম্পাস">
@@ -836,14 +835,14 @@
             <circle cx="120" cy="120" r="32"/>
           </g>
 
-          <!-- Rotating Compass Dial (Ticks + Cardinals) -->
+          <!-- Rotating Compass Dial (Ticks + Upright English Cardinals) -->
           <g ${dialId ? `id="${dialId}"` : ''} transform="rotate(${dialRot} 120 120)" style="transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);">
             ${ticks.join('')}
             <polygon points="120,17 115,27 125,27" fill="#ef4444"/>
-            <text x="120" y="${compact ? 42 : 41}" text-anchor="middle" fill="#f87171" font-size="${lblSize}" font-weight="800" letter-spacing="0.3">${nLbl}</text>
-            <text x="120" y="${compact ? 208 : 206}" text-anchor="middle" fill="#cbd5e1" font-size="${lblSize}" font-weight="700">${sLbl}</text>
-            <text x="${compact ? 203 : 200}" y="124" text-anchor="middle" fill="#cbd5e1" font-size="${lblSize}" font-weight="700">${eLbl}</text>
-            <text x="${compact ? 37 : 40}" y="124" text-anchor="middle" fill="#cbd5e1" font-size="${lblSize}" font-weight="700">${wLbl}</text>
+            <text class="qibla-cardinal-lbl" data-cx="120" data-cy="39" x="120" y="39" text-anchor="middle" dominant-baseline="central" transform="rotate(${-dialRot} 120 39)" fill="#f87171" font-size="${lblSize}" font-weight="800" letter-spacing="0.4">${nLbl}</text>
+            <text class="qibla-cardinal-lbl" data-cx="120" data-cy="201" x="120" y="201" text-anchor="middle" dominant-baseline="central" transform="rotate(${-dialRot} 120 201)" fill="#cbd5e1" font-size="${lblSize}" font-weight="800" letter-spacing="0.4">${sLbl}</text>
+            <text class="qibla-cardinal-lbl" data-cx="201" data-cy="120" x="201" y="120" text-anchor="middle" dominant-baseline="central" transform="rotate(${-dialRot} 201 120)" fill="#cbd5e1" font-size="${lblSize}" font-weight="800" letter-spacing="0.4">${eLbl}</text>
+            <text class="qibla-cardinal-lbl" data-cx="39" data-cy="120" x="39" y="120" text-anchor="middle" dominant-baseline="central" transform="rotate(${-dialRot} 39 120)" fill="#cbd5e1" font-size="${lblSize}" font-weight="800" letter-spacing="0.4">${wLbl}</text>
           </g>
 
           <!-- Sculpted 3D Two-Tone Qibla Needle + Golden Kaaba Emblem -->
@@ -8357,9 +8356,9 @@
       const items = [
         { tab: 'dua', icon: 'dua', title: "দু'আ ও যিকির" },
         { tab: 'sunnah', icon: 'sparkle', title: 'সুন্নাহ (৪০)' },
-        { tab: 'tasbih', icon: 'repeat', title: 'তাসবিহ' },
+        { tab: 'amal', icon: 'checkCircle', title: 'আমল ট্র্যাকার' },
         { tab: 'quit', icon: 'shield', title: 'অভ্যাস ত্যাগ' },
-        { tab: 'tools', icon: 'compass', title: 'যাকাত, কিবলা ও ৯৯ নাম' },
+        { tab: 'tools', icon: 'wrench', title: 'টুলস' },
         { tab: 'games', icon: 'gamepad', title: 'ইসলামী গেম' }
       ];
       m.innerHTML = `
@@ -8675,7 +8674,7 @@
       initHeader();
       const topChromeEl = document.getElementById('top-chrome');
       if (topChromeEl) topChromeEl.classList.toggle('hidden', state.activeTab !== 'home');
-      const mobCore = new Set(['home', 'quran', 'hadith', 'amal']);
+      const mobCore = new Set(['home', 'quran', 'hadith', 'tasbih']);
       document.querySelectorAll('[data-mob-tab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mobTab === state.activeTab);
       });
@@ -10028,6 +10027,9 @@ ${h.bn}
         if (dialEl && needleEl) {
           const { bearing } = computeQibla(getCity());
           dialEl.setAttribute('transform', `rotate(${-state.compassHeading} 120 120)`);
+          dialEl.querySelectorAll('.qibla-cardinal-lbl').forEach(el => {
+            el.setAttribute('transform', `rotate(${state.compassHeading} ${el.dataset.cx} ${el.dataset.cy})`);
+          });
           needleEl.setAttribute('transform', `rotate(${bearing - state.compassHeading} 120 120)`);
         }
       }
