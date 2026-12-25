@@ -521,6 +521,78 @@
     #main-content .grid:not(.divide-x):not(.gap-1) {
       column-gap: 6px !important;
     }
+    /* 5-Waqt Fard Prayer Radio Matrix Table */
+    .fard-matrix {
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: var(--content);
+    }
+    .fard-matrix-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px 72px 48px;
+      gap: 0 !important;
+      column-gap: 0 !important;
+      align-items: stretch;
+    }
+    .fard-matrix-head {
+      background: color-mix(in srgb, var(--card) 72%, var(--content));
+      border-bottom: 1px solid var(--border);
+    }
+    .fard-matrix-row + .fard-matrix-row {
+      border-top: 1px solid var(--border);
+    }
+    .fard-matrix-cell {
+      border-left: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fard-row-done {
+      background: color-mix(in srgb, var(--success) 8%, transparent);
+    }
+    .fard-row-qaza {
+      background: color-mix(in srgb, var(--warning) 9%, transparent);
+    }
+    .fard-radio-outer {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2px solid color-mix(in srgb, var(--muted-foreground) 65%, transparent);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .fard-radio-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: transparent;
+      transform: scale(0);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+    }
+    .fard-radio-btn:hover .fard-radio-outer {
+      border-color: var(--success);
+    }
+    .fard-radio-btn.is-qaza:hover .fard-radio-outer {
+      border-color: var(--warning);
+    }
+    .fard-radio-btn.is-checked .fard-radio-outer {
+      border-color: var(--success);
+    }
+    .fard-radio-btn.is-checked .fard-radio-inner {
+      background: var(--success);
+      transform: scale(1);
+    }
+    .fard-radio-btn.is-qaza.is-checked .fard-radio-outer {
+      border-color: var(--warning);
+    }
+    .fard-radio-btn.is-qaza.is-checked .fard-radio-inner {
+      background: var(--warning);
+      transform: scale(1);
+    }
     /* --- GLOBAL MINIMUM 14px READABLE FONT SIZE ACROSS THE ENTIRE APP --- */
     .text-xs,
     .text-\[13px\],
@@ -7884,32 +7956,57 @@
             ` : ''}
           </section>
 
-          <!-- Checklist Groups (Detailed 5-Waqt Prayer Status + Regular + Jumuah + Custom Amals) -->
+          <!-- Checklist Groups (Unified 5-Waqt Radio Matrix + Regular + Jumuah + Custom Amals) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${groups.map(grp => `
+            ${groups.map(grp => {
+              if (grp === 'ফরজ নামাজ') {
+                return `
+                  <section id="amal-fard-matrix-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-3">
+                    <div class="fard-matrix">
+                      <div class="fard-matrix-row fard-matrix-head">
+                        <div class="px-2.5 py-2.5 text-sm font-bold flex items-center">ফরজ নামাজ</div>
+                        <div class="fard-matrix-cell py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">জামাতে</div>
+                        <div class="fard-matrix-cell py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">সময়মতো</div>
+                        <div class="fard-matrix-cell py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">কাযা</div>
+                      </div>
+                      ${dayItems.filter(i => i.group === grp).map(item => {
+                        const pst = getPrayerStatusVal(dayMap, item.id);
+                        const rowCls = pst === 'jamaat' || pst === 'ontime'
+                          ? 'fard-row-done'
+                          : (pst === 'qaza' ? 'fard-row-qaza' : '');
+                        const label = item.bn.replace(/\s*আদায়$/, '');
+                        return `
+                          <div class="fard-matrix-row ${rowCls}">
+                            <div class="px-2.5 py-3 text-sm font-semibold flex items-center truncate">${label}</div>
+                            <div class="fard-matrix-cell">
+                              <button data-prayer-id="${item.id}" data-prayer-st="jamaat" type="button" role="radio" aria-checked="${pst === 'jamaat' ? 'true' : 'false'}" aria-label="${label} — জামাতে" title="${label} — জামাতে" class="fard-radio-btn w-full h-full min-h-[44px] flex items-center justify-center cursor-pointer ${pst === 'jamaat' ? 'is-checked' : ''}">
+                                <span class="fard-radio-outer"><span class="fard-radio-inner"></span></span>
+                              </button>
+                            </div>
+                            <div class="fard-matrix-cell">
+                              <button data-prayer-id="${item.id}" data-prayer-st="ontime" type="button" role="radio" aria-checked="${pst === 'ontime' ? 'true' : 'false'}" aria-label="${label} — সময়মতো" title="${label} — সময়মতো" class="fard-radio-btn w-full h-full min-h-[44px] flex items-center justify-center cursor-pointer ${pst === 'ontime' ? 'is-checked' : ''}">
+                                <span class="fard-radio-outer"><span class="fard-radio-inner"></span></span>
+                              </button>
+                            </div>
+                            <div class="fard-matrix-cell">
+                              <button data-prayer-id="${item.id}" data-prayer-st="qaza" type="button" role="radio" aria-checked="${pst === 'qaza' ? 'true' : 'false'}" aria-label="${label} — কাযা" title="${label} — কাযা" class="fard-radio-btn is-qaza w-full h-full min-h-[44px] flex items-center justify-center cursor-pointer ${pst === 'qaza' ? 'is-checked' : ''}">
+                                <span class="fard-radio-outer"><span class="fard-radio-inner"></span></span>
+                              </button>
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </section>
+                `;
+              }
+              return `
               <section class="bg-[var(--card)] border ${grp === 'জুমুআর বিশেষ আমল' ? 'border-[var(--success)]' : 'border-[var(--border)]'} rounded-2xl p-3 sm:p-4 space-y-2">
                 <h3 class="text-sm font-bold flex items-center justify-between gap-2 px-0.5">
                   <span>${grp}</span>
-                  ${grp === 'ফরজ নামাজ' ? '<span class="text-[11px] font-normal text-[var(--muted-foreground)]">জামাতে / সময়মতো / কাযা</span>' : ''}
                 </h3>
                 <div class="space-y-1.5 sm:space-y-2">
                   ${dayItems.filter(i => i.group === grp).map(item => {
-                    if (FARD_PRAYER_IDS.has(item.id)) {
-                      const pst = getPrayerStatusVal(dayMap, item.id);
-                      const rowBorder = pst === 'jamaat' || pst === 'ontime'
-                        ? 'emerald-tint border-[var(--success)]'
-                        : (pst === 'qaza' ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)]');
-                      return `
-                        <div class="p-2.5 sm:p-3 rounded-xl border ${rowBorder} flex items-center justify-between gap-1.5 flex-wrap">
-                          <span class="text-xs sm:text-sm font-semibold">${item.bn}</span>
-                          <div class="flex items-center gap-1 text-[11px]">
-                            <button data-prayer-id="${item.id}" data-prayer-st="jamaat" type="button" class="px-2 py-1 rounded-lg border cursor-pointer font-semibold ${pst === 'jamaat' ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">জামাতে</button>
-                            <button data-prayer-id="${item.id}" data-prayer-st="ontime" type="button" class="px-2 py-1 rounded-lg border cursor-pointer font-semibold ${pst === 'ontime' ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">সময়মতো</button>
-                            <button data-prayer-id="${item.id}" data-prayer-st="qaza" type="button" class="px-2 py-1 rounded-lg border cursor-pointer font-semibold ${pst === 'qaza' ? 'bg-[var(--warning)] text-black border-[var(--warning)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--warning)]'}">কাযা</button>
-                          </div>
-                        </div>
-                      `;
-                    }
                     const checked = !!dayMap[item.id];
                     const isCustom = String(item.id).startsWith('cam_');
                     return `
@@ -7927,7 +8024,8 @@
                   }).join('')}
                 </div>
               </section>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
 
           <!-- Daily Muhasabah Reflection Note -->
