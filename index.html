@@ -261,11 +261,28 @@
       line-height: 1;
       text-align: center;
     }
+    .ayah-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap !important;
+      gap: 4px;
+      width: 100%;
+    }
     .ayah-actions-row > button {
-      padding-left: 6px;
-      padding-right: 6px;
+      flex: 1 1 0%;
+      min-width: 0;
+      height: 30px;
+      padding: 0 2px !important;
     }
     @media (min-width: 768px) {
+      .ayah-actions-row {
+        width: auto;
+      }
+      .ayah-actions-row > button {
+        flex: 0 0 auto;
+        min-width: 30px;
+        padding: 0 7px !important;
+      }
       .ayah-header-bar {
         flex-direction: row;
         align-items: center;
@@ -469,7 +486,7 @@
     .waqt-dot-active {
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 24%, transparent);
     }
-    /* Balanced airy card padding (replaces cramped 4px text-on-border squeeze) */
+    /* Uniform 6px horizontal spacing across the entire app */
     #main-content > .tab-panel {
       display: flex;
       flex-direction: column;
@@ -478,20 +495,31 @@
     #main-content > .tab-panel > * {
       margin-top: 0 !important;
     }
+    #main-content .infog-card,
     #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
     #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
-      padding: 12px 11px;
+      padding-left: 6px !important;
+      padding-right: 6px !important;
     }
-    @media (min-width: 640px) {
-      #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
-      #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
-      #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
-        padding: 14px 16px;
-      }
+    #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
+    #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    #main-content .infog-strip:not(.divide-x) {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+    }
+    #main-content .ayah-rail-sticky {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
     }
     #main-content .surah-sticky-bar {
-      padding: 8px 10px !important;
+      padding: 8px 6px !important;
+    }
+    #main-content .grid:not(.divide-x):not(.gap-1) {
+      column-gap: 6px !important;
     }
     /* --- GLOBAL MINIMUM 14px READABLE FONT SIZE ACROSS THE ENTIRE APP --- */
     .text-xs,
@@ -534,31 +562,30 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app-shell">
     <div id="top-chrome">
-      <div class="max-w-5xl mx-auto px-2 sm:px-4 pt-2 pb-1">
+      <div class="max-w-5xl mx-auto px-[6px] pt-2 pb-1">
 
-<header class="infog-card px-3 py-2.5 space-y-2 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3">
-      <div class="flex items-center justify-between gap-2 min-w-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+<header class="infog-card px-[6px] py-2.5 space-y-2 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3">
+      <div class="flex items-center justify-between gap-2 min-w-0 sm:flex-1">
+        <div class="flex items-center gap-2 min-w-0">
           <div class="w-9 h-9 rounded-xl emerald-pill flex items-center justify-center shrink-0">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 2L14.8 5.2L19 5L18.8 9.2L22 12L18.8 14.8L19 19L14.8 18.8L12 22L9.2 18.8L5 19L5.2 14.8L2 12L5.2 9.2L5 5L9.2 5.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               <path d="M13.8 8.6C12.1 8.8 10.8 10.2 10.8 12C10.8 13.8 12.1 15.2 13.8 15.4C12.9 16 11.7 16.1 10.6 15.6C9 14.9 8.2 13.1 8.8 11.3C9.3 9.7 10.9 8.5 12.6 8.5C13 8.5 13.4 8.5 13.8 8.6Z" fill="currentColor"/>
             </svg>
           </div>
-          <div class="min-w-0">
-            <h1 id="app-title" class="text-[15px] sm:text-base font-bold tracking-tight leading-tight truncate">Furkan TV</h1>
-            <p id="date-subtitle" class="text-[11px] text-[var(--muted-foreground)] truncate leading-snug"></p>
-          </div>
+          <h1 id="app-title" class="text-[16px] sm:text-lg font-bold tracking-tight leading-tight truncate">Furkan TV</h1>
         </div>
-        <span id="hijri-badge" class="sm:hidden shrink-0 text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-semibold"></span>
+        <div class="flex flex-col items-end shrink-0 gap-0.5 text-right min-w-0">
+          <span id="hijri-badge" class="text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-semibold whitespace-nowrap"></span>
+          <p id="date-subtitle" class="text-[11px] text-[var(--muted-foreground)] leading-snug whitespace-nowrap"></p>
+        </div>
       </div>
-      <div class="flex items-center justify-between sm:justify-end gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)] shrink-0">
         <div class="flex items-center gap-1.5 min-w-0">
           <div id="city-select" class="relative" aria-label="বিভাগ ও জেলা নির্বাচন"></div>
           <button id="gps-locate-btn" type="button" title="অটো GPS লোকেশন শনাক্ত করুন" aria-label="অটো GPS লোকেশন" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] rounded-xl px-2.5 py-1.5 hover:text-[var(--success)] cursor-pointer font-medium transition-colors"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span class="hidden sm:inline">GPS</span></button>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="hijri-badge-desktop" class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full emerald-pill font-semibold"></span>
           <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
         <button id="mazhab-toggle" type="button" class="text-xs bg-[var(--content)] text-[var(--foreground)] rounded-xl px-3 py-1.5 hover:text-[var(--success)] cursor-pointer font-semibold transition-colors">হানাফি</button>
         </div>
@@ -568,11 +595,11 @@
       </div>
     </div>
     <div id="main-scroll">
-      <div class="max-w-5xl mx-auto px-2 sm:px-4 pt-2 pb-10">
+      <div class="max-w-5xl mx-auto px-[6px] pt-2 pb-10">
         <main id="main-content" class="min-w-0"></main>
       </div>
     </div>
-    <nav id="mobile-bottom-nav" aria-label="প্রধান নিচের মেনু" class="flex items-center justify-center px-2 py-1.5 shadow-lg">
+    <nav id="mobile-bottom-nav" aria-label="প্রধান নিচের মেনু" class="flex items-center justify-center px-[6px] py-1.5 shadow-lg">
       <div class="w-full max-w-5xl flex items-center justify-around gap-1">
         <button data-mob-tab="home" type="button" class="mob-nav-btn active flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21v-7a6 6 0 0 1 12 0v7"/><path d="M12 3v3"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span data-i18n="tab_home">হোম</span>
@@ -592,14 +619,14 @@
       </div>
     </nav>
     <div id="hl-popover" role="dialog" aria-label="টেক্সট হাইলাইট অপশন"></div>
-    <div id="bm-cat-modal" role="dialog" aria-modal="true" aria-label="বুকমার্ক ক্যাটাগরি নির্বাচন" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
-    <div id="note-modal" role="dialog" aria-modal="true" aria-label="ব্যক্তিগত রিসার্চ নোট" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
-    <div id="custom-zikir-modal" role="dialog" aria-modal="true" aria-label="নতুন কাস্টম যিকির যোগ করুন" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
-    <div id="tag-modal" role="dialog" aria-modal="true" aria-label="আয়াত ট্যাগ ব্যবস্থাপনা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
-    <div id="share-card-modal" role="dialog" aria-modal="true" aria-label="ইমেজ কার্ড শেয়ার" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[4px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
-    <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center p-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
+    <div id="bm-cat-modal" role="dialog" aria-modal="true" aria-label="বুকমার্ক ক্যাটাগরি নির্বাচন" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
+    <div id="note-modal" role="dialog" aria-modal="true" aria-label="ব্যক্তিগত রিসার্চ নোট" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
+    <div id="custom-zikir-modal" role="dialog" aria-modal="true" aria-label="নতুন কাস্টম যিকির যোগ করুন" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
+    <div id="tag-modal" role="dialog" aria-modal="true" aria-label="আয়াত ট্যাগ ব্যবস্থাপনা" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
+    <div id="share-card-modal" role="dialog" aria-modal="true" aria-label="ইমেজ কার্ড শেয়ার" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
+    <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center px-[6px] py-3 sm:p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
+    <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center px-[6px] py-3 sm:py-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
+    <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center px-[6px] py-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-3 z-40 w-10 h-10 rounded-full inline-flex items-center justify-center bg-[var(--card)] border border-[var(--success)] text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
     <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
   </div>
@@ -2863,11 +2890,9 @@
       const d = times.cityDate;
       const dayName = BN_DAYS[d.getDay()];
       const monthName = BN_MONTHS[d.getMonth()];
-      document.getElementById('date-subtitle').textContent = `${dayName}, ${toBnNum(d.getDate())} ${monthName} ${toBnNum(d.getFullYear())} • ${city.bn}`;
+      document.getElementById('date-subtitle').textContent = `${dayName}, ${toBnNum(d.getDate())} ${monthName} ${toBnNum(d.getFullYear())}`;
       const hStr = getHijriDateString(d);
       document.getElementById('hijri-badge').textContent = hStr;
-      const hDesk = document.getElementById('hijri-badge-desktop');
-      if (hDesk) hDesk.textContent = hStr;
     }
 
     function getWaqtStatus(times) {
@@ -5787,7 +5812,6 @@
       const tafsirObj = state.tafsirCache[key];
       const isActiveAyah = !showSurahBadge && state.activeAyahNo === a.no;
       const repCount = getAyahRepeatCount(a.surah.num, a.no);
-      const playProgressLabel = `${state.isAudioPaused ? ico('volumeBan','w-3.5 h-3.5') : ico('volume','w-3.5 h-3.5')}${(isPlaying && state.playingRepeatTotal > 1) ? `<span class="text-[10px] font-bold">${toBnNum(state.playingRepeatCurrent)}/${toBnNum(state.playingRepeatTotal)}</span>` : ''}`;
       return `
         <article id="ayah-card-${a.no}" class="ayah-anchor p-4 rounded-2xl bg-[var(--content)] border ${(isPlaying || isActiveAyah) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
           <div class="ayah-header-bar">
@@ -5810,13 +5834,12 @@
                   <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" inputmode="numeric" class="rep-num-input bg-transparent font-bold tabular-nums focus:outline-none" />
                   <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="font-bold cursor-pointer">+</button>
                 </div>
-                <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" type="button" title="${isPlaying ? (state.isAudioPaused ? 'চালু করুন' : 'বিরতি দিন') : 'এই আয়াত শুনুন'}" aria-label="${isPlaying ? (state.isAudioPaused ? 'চালু' : 'বিরতি') : 'শুনুন'}" class="cursor-pointer font-semibold ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)]'}">
+                <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" type="button" title="${isPlaying ? (state.isAudioPaused ? 'অডিও বিরতি — চালু করুন' : 'অডিও চলছে — বিরতি দিন') : 'এই আয়াত শুনুন'}" aria-label="${isPlaying ? (state.isAudioPaused ? 'চালু' : 'বিরতি') : 'শুনুন'}" class="cursor-pointer font-semibold ${isPlaying ? (state.isAudioPaused ? 'warning-pill text-[var(--warning)]' : 'bg-[var(--success)] text-[var(--primary-foreground)]') : 'text-[var(--foreground)]'}">
                   ${isPlaying ? (state.isAudioPaused ? ico('play','w-3.5 h-3.5') : ico('pause','w-3.5 h-3.5')) : ico('play','w-3.5 h-3.5')}
                 </button>
               </div>
-              ${isPlaying ? `<span data-play-badge="${key}" title="${state.isAudioPaused ? 'অডিও বিরতি' : 'অডিও চলছে'}" aria-label="${state.isAudioPaused ? 'অডিও বিরতি' : 'অডিও চলছে'}" class="shrink-0 whitespace-nowrap h-[28px] min-w-[28px] px-1.5 rounded-lg border tabular-nums inline-flex items-center justify-center gap-0.5 ${state.isAudioPaused ? 'warning-pill border-soft-warning' : 'emerald-pill border-soft-success'}">${playProgressLabel}</span>` : ''}
             </div>
-            <div class="ayah-actions-row flex items-center gap-1 flex-wrap shrink-0">
+            <div class="ayah-actions-row flex items-center gap-1 flex-nowrap shrink-0">
               ${state.hifzMode ? `<button data-hifz-mem="${key}" type="button" class="text-xs px-2 py-1 rounded-lg border cursor-pointer font-semibold ${state.hifzMemorized[key] ? 'emerald-pill border-[var(--success)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="মুখস্থ হিসেবে চিহ্নিত করুন" aria-label="মুখস্থ">${state.hifzMemorized[key] ? '✓' : '○'}</button>` : ''}
               <button data-wbw-ayah="${key}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${state.openWbwKeys[key] ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="শব্দ-ভিত্তিক অর্থ দেখুন" aria-label="শব্দার্থ">
                 ${UI_ICONS.wbw}
@@ -5947,7 +5970,6 @@
               ${state.surahOptsOpen ? `
                 <div id="surah-opts-panel" class="mt-2.5 pt-2.5 border-t border-[var(--border)] space-y-2 text-xs">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <button id="toggle-mushaf" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${state.mushafMode ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="শুধুমাত্র ধারাবাহিক আরবি তিলাওয়াত (মুসহাফ মোড)">${ico('book','w-3.5 h-3.5')} শুধু আরবি</button>
                     <button id="toggle-ar" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showAr ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_ar')}</button>
                     <button id="toggle-pron" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showPron ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_pron')}</button>
                     <button id="toggle-trans" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer ${!state.mushafMode && state.showTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">${t('show_trans')}</button>
@@ -5955,19 +5977,17 @@
                     <button id="toggle-compare" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${!state.mushafMode && state.compareTrans ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}" title="একাধিক অনুবাদকের তুলনামূলক পাঠ">${ico('library','w-3.5 h-3.5')} তুলনা</button>
                     <button id="toggle-hifz" type="button" class="px-2.5 py-1.5 rounded-xl border cursor-pointer inline-flex items-center gap-1 ${!state.mushafMode && state.hifzMode ? 'warning-pill border-[var(--warning)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}" title="হিফয (মুখস্থ) মোড চালু/বন্ধ">${ico('brain','w-3.5 h-3.5')} হিফয</button>
                   </div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
-                    <div class="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-                      <select id="qari-select" title="কারী নির্বাচন করুন" aria-label="কারী নির্বাচন" class="flex-1 sm:flex-none min-w-[140px] max-w-[220px] px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer">
-                        ${QARIS.map(q => `<option value="${q.id}" ${q.id === state.qariId ? 'selected' : ''}>${q.bn}</option>`).join('')}
-                      </select>
-                      <select id="audio-speed-select" title="তিলাওয়াতের গতি" aria-label="তিলাওয়াতের গতি" class="px-2 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer tabular-nums">
-                        ${[0.75, 1, 1.25].map(sp => `<option value="${sp}" ${Number(state.audioSpeed) === sp ? 'selected' : ''}>${toBnNum(sp)}x</option>`).join('')}
-                      </select>
-                    </div>
-                    <div class="flex items-center gap-1 bg-[var(--content)] border border-[var(--border)] rounded-xl px-2 py-1 shrink-0">
-                      <button id="font-dec" type="button" class="px-1.5 py-0.5 cursor-pointer font-bold">A-</button>
-                      <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${toBnNum(state.quranFontSize)}</span>
-                      <button id="font-inc" type="button" class="px-1.5 py-0.5 cursor-pointer font-bold">A+</button>
+                  <div id="surah-opts-audio-row" class="flex items-center gap-1 flex-nowrap w-full pt-2 border-t border-[var(--border)]">
+                    <select id="qari-select" title="কারী নির্বাচন করুন" aria-label="কারী নির্বাচন" class="flex-1 min-w-0 h-9 px-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer truncate">
+                      ${QARIS.map(q => `<option value="${q.id}" ${q.id === state.qariId ? 'selected' : ''}>${q.bn}</option>`).join('')}
+                    </select>
+                    <select id="audio-speed-select" title="তিলাওয়াতের গতি" aria-label="তিলাওয়াতের গতি" class="shrink-0 h-9 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-[var(--success)] cursor-pointer tabular-nums">
+                      ${[0.75, 1, 1.25].map(sp => `<option value="${sp}" ${Number(state.audioSpeed) === sp ? 'selected' : ''}>${toBnNum(sp)}x</option>`).join('')}
+                    </select>
+                    <div class="shrink-0 h-9 flex items-center gap-0.5 bg-[var(--content)] border border-[var(--border)] rounded-xl px-1.5">
+                      <button id="font-dec" type="button" class="px-1 cursor-pointer font-bold">A-</button>
+                      <span class="text-sm text-[var(--muted-foreground)] tabular-nums">${toBnNum(state.quranFontSize)}</span>
+                      <button id="font-inc" type="button" class="px-1 cursor-pointer font-bold">A+</button>
                     </div>
                   </div>
                 </div>
@@ -6057,11 +6077,11 @@
                 <h2 class="text-lg sm:text-xl font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
                 <p class="text-sm font-semibold text-[var(--success)]">অর্থ: ${currentSurah.meaningBn}</p>
                 <p class="text-sm text-[var(--muted-foreground)] pb-3 sm:pb-1">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</p>
-                <!-- Flush Bottom-Right Rectangular Play/Pause + Smaller Square Stop Directly Above -->
+                <!-- Flush Bottom-Right Half-Width Play/Pause + Matching Flush Stop Directly Above -->
                 <div class="absolute bottom-0 right-0 flex flex-col items-end">
-                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-6 h-6 mb-1 mr-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center shadow-sm">${ico('stop','w-3 h-3')}</button>` : ''}
-                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-14 h-7 rounded-tl-xl border-t border-l cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
-                    ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-4 h-4') : ico('play','w-4 h-4')}
+                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-7 h-7 rounded-tl-xl border-t border-l border-[var(--success)] bg-[var(--card)] text-[var(--success)] hover:text-[var(--error)] cursor-pointer inline-flex items-center justify-center transition-colors">${ico('stop','w-3 h-3')}</button>` : ''}
+                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-7 h-7 ${state.playingSurahNum === currentSurah.num ? '' : 'rounded-tl-xl'} border-t border-l cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
+                    ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-3.5 h-3.5') : ico('play','w-3.5 h-3.5')}
                   </button>
                 </div>
               </div>
@@ -9098,35 +9118,20 @@
                 </div>
               </div>
 
-              <!-- Unified Strict Single-Row Infographic Control Bar -->
+              <!-- Unified Single-Row Counter + Price + Day Total Bar (Auto-Saves) -->
               <div class="infog-strip px-2 py-2 space-y-2">
-                <div class="flex items-center justify-between gap-1 flex-nowrap w-full">
+                <div class="flex items-center justify-between gap-1.5 flex-nowrap w-full">
                   <div class="flex items-center gap-1 shrink-0">
                     <button data-quit-dec="${h.id}" type="button" aria-label="১টি কমান" class="w-8 h-8 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] text-base font-bold cursor-pointer inline-flex items-center justify-center">−</button>
-                    <input id="quit-cnt-${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-10 h-8 text-center text-base font-extrabold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <input id="quit-cnt-${h.id}" data-quit-cnt-in="${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-11 h-8 text-center text-base font-extrabold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
                     <button data-quit-inc="${h.id}" type="button" aria-label="১টি বাড়ান" class="w-8 h-8 shrink-0 rounded-lg emerald-pill text-base font-bold cursor-pointer inline-flex items-center justify-center">+</button>
                   </div>
-                  <div class="flex items-center gap-1 flex-1 min-w-0 justify-end">
+                  <div class="flex items-center gap-1.5 flex-1 min-w-0 justify-end">
                     <label for="quit-price-${h.id}" class="text-[var(--muted-foreground)] font-semibold shrink-0">৳</label>
-                    <input id="quit-price-${h.id}" type="number" min="0" step="1" value="${dayPrice}" aria-label="প্রতিটির দাম" class="rep-num-input flex-1 min-w-[40px] max-w-[64px] h-8 text-center text-sm font-bold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
-                    <button data-quit-save-entry="${h.id}" type="button" class="px-2 h-8 shrink-0 rounded-lg emerald-pill font-bold cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">${ico('save','w-3.5 h-3.5')}<span>সেভ</span></button>
-                    <button data-quit-zero="${h.id}" type="button" title="আজ ০টি (মুক্ত দিন)" class="w-8 h-8 shrink-0 rounded-lg bg-[var(--card)] text-[var(--success)] font-bold cursor-pointer inline-flex items-center justify-center">০</button>
+                    <input id="quit-price-${h.id}" data-quit-price-in="${h.id}" type="number" min="0" step="1" value="${dayPrice}" aria-label="প্রতিটির দাম" class="rep-num-input w-14 h-8 text-center text-sm font-bold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <span id="quit-day-cost-${h.id}" title="আজকের মোট খরচ" class="px-2.5 h-8 shrink-0 inline-flex items-center rounded-lg bg-[var(--card)] font-extrabold tabular-nums whitespace-nowrap ${dayCost > 0 ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${fmtTk(dayCost)}</span>
                   </div>
                 </div>
-                ${h.dailyLimit > 0 ? `
-                  <div class="flex items-center gap-2">
-                    <div class="flex-1 h-1.5 rounded-full bg-[var(--card)] overflow-hidden">
-                      <div class="h-full rounded-full ${overLimit ? 'bg-[var(--error)]' : 'bg-[var(--success)]'}" style="width:${limitPct}%;"></div>
-                    </div>
-                    <span class="text-sm tabular-nums ${overLimit ? 'text-[var(--error)] font-bold' : 'text-[var(--muted-foreground)]'}">${toBnNum(dayCount)}/${toBnNum(h.dailyLimit)} ${escapeHtml(unit)}</span>
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- Compact 2-Column Cost Snapshot Footer -->
-              <div class="flex items-center justify-between gap-2 text-sm px-0.5">
-                <span class="text-[var(--muted-foreground)] tabular-nums">দিন: <strong class="text-[var(--foreground)]">${fmtTk(dayCost)}</strong></span>
-                <span class="text-[var(--muted-foreground)] tabular-nums">মাস: <strong class="text-[var(--warning)]">${toBnNum(mCount)} ${escapeHtml(unit)} • ${fmtTk(mCost)}</strong></span>
               </div>
 
               ${encourageHtml}
@@ -9281,7 +9286,7 @@
         <div class="tab-panel">
           <section class="infog-card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস</span></h2>
+              <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস ত্যাগ</span></h2>
               <div class="flex items-center gap-1.5">
                 <button id="quit-sos-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl warning-pill font-bold cursor-pointer">${ico('heart','w-3.5 h-3.5')}<span>ইচ্ছা দমন</span></button>
                 <button id="quit-add-habit-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer">${ico('plus','w-3.5 h-3.5')}<span>যোগ</span></button>
@@ -9343,27 +9348,27 @@
         { tab: 'amal', icon: 'checkCircle', title: 'আমল ট্র্যাকার' },
         { tab: 'names', icon: 'star8', title: 'আল-আসমাউল হুসনা' },
         { tab: 'calendar', icon: 'calendar', title: 'হিজরি ক্যালেন্ডার' },
-        { tab: 'quit', icon: 'shield', title: 'অভ্যাস' },
+        { tab: 'quit', icon: 'shield', title: 'অভ্যাস ত্যাগ' },
         { tab: 'tools', icon: 'wrench', title: 'টুলস' },
         { tab: 'games', icon: 'gamepad', title: 'ইসলামী গেম' }
       ];
       m.innerHTML = `
-        <div class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-2.5 shadow-2xl space-y-2">
-          <div class="flex items-center justify-between gap-2 px-[4px]">
+        <div class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[6px] py-2.5 shadow-2xl space-y-2">
+          <div class="flex items-center justify-between gap-2 px-[6px]">
             <h3 class="text-sm font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>সকল সেকশন</span></h3>
             <button id="mob-more-close" type="button" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs cursor-pointer">✕</button>
           </div>
-          <div class="grid grid-cols-2 gap-x-[4px] gap-y-2">
+          <div class="grid grid-cols-2 gap-x-[6px] gap-y-2">
             ${items.map(it => `
-              <button data-mob-jump="${it.tab}" type="button" class="px-[4px] py-2.5 rounded-xl border text-left text-xs font-bold flex items-center gap-1.5 cursor-pointer ${state.activeTab === it.tab ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+              <button data-mob-jump="${it.tab}" type="button" class="px-[6px] py-2.5 rounded-xl border text-left text-xs font-bold flex items-center gap-1.5 cursor-pointer ${state.activeTab === it.tab ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
                 ${ico(it.icon,'w-4 h-4 text-[var(--success)] shrink-0')}
                 <span class="truncate">${it.title}</span>
               </button>
             `).join('')}
           </div>
-          <div class="grid grid-cols-2 gap-x-[4px] gap-y-2 pt-2 border-t border-[var(--border)]">
-            <button id="mob-more-search" type="button" class="py-2 px-[4px] rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5 shrink-0')}<span class="truncate">পুরো অ্যাপে খুঁজুন</span></button>
-            <button id="mob-more-theme" type="button" class="py-2 px-[4px] rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)] shrink-0')}<span class="truncate">থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
+          <div class="grid grid-cols-2 gap-x-[6px] gap-y-2 pt-2 border-t border-[var(--border)]">
+            <button id="mob-more-search" type="button" class="py-2 px-[6px] rounded-xl emerald-tint border border-soft-success text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5 shrink-0')}<span class="truncate">পুরো অ্যাপে খুঁজুন</span></button>
+            <button id="mob-more-theme" type="button" class="py-2 px-[6px] rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)] shrink-0')}<span class="truncate">থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
           </div>
         </div>
       `;
@@ -9932,8 +9937,6 @@
       };
       const quickMushafBtn = document.getElementById('quick-mushaf-toggle');
       if (quickMushafBtn) quickMushafBtn.addEventListener('click', toggleMushafMode);
-      const toggleMushafBtn = document.getElementById('toggle-mushaf');
-      if (toggleMushafBtn) toggleMushafBtn.addEventListener('click', toggleMushafMode);
       const toggleAr = document.getElementById('toggle-ar');
       if (toggleAr) toggleAr.addEventListener('click', () => { state.mushafMode = false; state.showAr = !state.showAr; persist(); render(); });
       const togglePron = document.getElementById('toggle-pron');
@@ -10136,10 +10139,6 @@
           box.classList.toggle('emerald-tint', activeBox);
           box.classList.toggle('border-[var(--border)]', !activeBox);
           box.classList.toggle('bg-[var(--card)]', !activeBox);
-        }
-        const badge = main.querySelector(`[data-play-badge="${key}"]`);
-        if (badge) {
-          badge.innerHTML = `${state.isAudioPaused ? ico('volumeBan','w-3.5 h-3.5') : ico('volume','w-3.5 h-3.5')}${n > 1 ? `<span class="text-[10px] font-bold">${toBnNum(state.playingRepeatCurrent)}/${toBnNum(n)}</span>` : ''}`;
         }
       }
       main.querySelectorAll('[data-rep-input]').forEach(inp => {
@@ -11018,24 +11017,12 @@ ${h.bn}
           render();
         });
       });
-      main.querySelectorAll('[data-quit-save-entry]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const h = state.quitHabits.find(x => x.id === btn.dataset.quitSaveEntry);
+      main.querySelectorAll('[data-quit-cnt-in], [data-quit-price-in]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const hid = inp.dataset.quitCntIn || inp.dataset.quitPriceIn;
+          const h = state.quitHabits.find(x => x.id === hid);
           if (!h) return;
-          const dk = state.quitDate || todayKey();
-          const cnt = readHabitCount(h.id);
-          saveQuitHabitEntry(h, dk, cnt, readHabitPrice(h));
-          showToast(`${h.name}: ${formatBnDateKey(dk)} সংরক্ষিত (${toBnNum(cnt)} ${h.unit || 'টি'})`);
-          render();
-        });
-      });
-      main.querySelectorAll('[data-quit-zero]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const h = state.quitHabits.find(x => x.id === btn.dataset.quitZero);
-          if (!h) return;
-          const dk = state.quitDate || todayKey();
-          saveQuitHabitEntry(h, dk, 0, readHabitPrice(h));
-          showToast(`মাশাআল্লাহ! ${h.name} — ${formatBnDateKey(dk)} মুক্ত দিন (০)`);
+          saveQuitHabitEntry(h, state.quitDate || todayKey(), readHabitCount(h.id), readHabitPrice(h));
           render();
         });
       });
