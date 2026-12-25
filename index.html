@@ -246,28 +246,43 @@
     .bg-soft-card { background: color-mix(in srgb, var(--card) 88%, transparent); }
     .bg-soft-content { background: color-mix(in srgb, var(--content) 40%, transparent); }
     .bg-soft-border { background: color-mix(in srgb, var(--border) 60%, transparent); }
-    /* Reduce double/triple nested horizontal side padding across all views */
-    #main-content section.rounded-2xl {
-      padding-left: 0.875rem;
-      padding-right: 0.875rem;
+    /* Uniform 4px horizontal + compact vertical padding across ALL outer & nested blocks */
+    #main-content :is(section, article, button, div).rounded-2xl[class*="p-"],
+    #main-content :is(section, article, button, div).rounded-2xl[class*="px-"],
+    #main-content :is(section, article, button, div).rounded-2xl[class*="py-"] {
+      padding: 6px 4px !important;
     }
-    #main-content article.rounded-2xl {
-      padding: 0.875rem;
+    #main-content .surah-sticky-bar {
+      padding: 5px 4px !important;
+    }
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="p-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="px-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-2xl[class*="py-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="p-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="px-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-xl[class*="py-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="p-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="px-"],
+    #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="py-"] {
+      padding: 5px 4px !important;
+    }
+    /* Tighter vertical stack spacing between sections and nested rows */
+    #main-content .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.5rem !important;
+    }
+    #main-content .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.375rem !important;
+    }
+    #main-content .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.35rem !important;
+    }
+    /* Preserve tiny inline badge/counter boxes (like 7-day bar frames) */
+    #main-content .h-9.rounded-md {
+      padding: 2px !important;
     }
     @media (max-width: 639px) {
-      #main-content section.rounded-2xl {
-        padding: 0.625rem 0.5rem !important;
-      }
-      #main-content article.rounded-2xl {
-        padding: 0.625rem 0.55rem !important;
-      }
-      #main-content .tab-panel > div.rounded-2xl.p-4 {
-        padding: 0.625rem 0.5rem !important;
-      }
-      #main-content section.rounded-2xl .rounded-2xl.p-4,
-      #main-content section.rounded-2xl .rounded-2xl.p-3\.5,
-      #main-content section.rounded-2xl .rounded-xl.p-3 {
-        padding: 0.5rem 0.55rem !important;
+      #main-content :is(section, article, button, div).rounded-2xl {
+        border-radius: 0.75rem;
       }
     }
   </style>
@@ -275,10 +290,10 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app-shell">
     <div id="top-chrome">
-      <div class="max-w-5xl mx-auto px-1.5 sm:px-3 pt-1.5 pb-1.5 space-y-2">
+      <div class="max-w-5xl mx-auto px-[4px] py-[4px] space-y-1.5">
 
-<header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+<header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-[4px] py-[5px] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-xl emerald-pill flex items-center justify-center shrink-0 border border-[var(--border)]">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 2L14.8 5.2L19 5L18.8 9.2L22 12L18.8 14.8L19 19L14.8 18.8L12 22L9.2 18.8L5 19L5.2 14.8L2 12L5.2 9.2L5 5L9.2 5.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -293,7 +308,7 @@
           <p id="date-subtitle" class="text-xs text-[var(--muted-foreground)] truncate"></p>
         </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <div id="city-select" class="relative" aria-label="বিভাগ ও জেলা নির্বাচন"></div>
         <button id="gps-locate-btn" type="button" title="অটো GPS লোকেশন শনাক্ত করুন" aria-label="অটো GPS লোকেশন" class="inline-flex items-center gap-1 text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 hover:border-[var(--success)] cursor-pointer font-medium"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg><span class="hidden sm:inline">GPS</span></button>
         <button id="pwa-install-btn" type="button" title="অ্যাপ হিসেবে ইনস্টল করুন" class="hidden inline-flex items-center gap-1 text-xs emerald-pill border border-[var(--success)] rounded-xl px-2.5 py-2 cursor-pointer font-bold"><svg class="inline-block w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>ইনস্টল</span></button>
@@ -306,7 +321,7 @@
       </div>
     </div>
     <div id="main-scroll">
-      <div class="max-w-5xl mx-auto px-1.5 sm:px-3 py-2 sm:py-3 pb-10">
+      <div class="max-w-5xl mx-auto px-[4px] py-[4px] pb-8">
         <main id="main-content" class="min-w-0"></main>
       </div>
     </div>
@@ -2906,9 +2921,9 @@
 
             <!-- Habit Quit Yearly & Lifetime Spending Summary (Clickable -> Opens Habit Quit Tab) -->
             <button id="home-quit-stats" data-jump="quit" type="button" title="অভ্যাস ত্যাগ সেকশনে যেতে ক্লিক করুন" class="card-hover w-full text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] rounded-2xl p-3.5 space-y-2.5 cursor-pointer">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('shield','w-4 h-4 text-[var(--success)]')}<span>অভ্যাস ত্যাগ — বাৎসরিক ও সারাজীবনের খরচ</span></h2>
-                <span class="text-xs font-semibold text-[var(--success)]">অভ্যাস ত্যাগ →</span>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs sm:text-sm font-bold flex items-center gap-1.5 min-w-0 truncate">${ico('shield','w-4 h-4 text-[var(--success)]')}<span class="truncate">অভ্যাস ত্যাগ — বাৎসরিক ও সারাজীবনের খরচ</span></h2>
+                <span class="text-xs font-semibold text-[var(--success)] shrink-0 whitespace-nowrap"><span class="hidden sm:inline">অভ্যাস ত্যাগ </span>→</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
@@ -10245,8 +10260,17 @@ ${h.bn}
 
     // Register offline Service Worker & Install App button
     if ('serviceWorker' in navigator) {
+      let swRefreshing = false;
+      const hadSwController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadSwController || swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
     let deferredInstallPrompt = null;
