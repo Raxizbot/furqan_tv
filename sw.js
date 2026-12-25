@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furkan-tv-pwa-v23';
+const CACHE_NAME = 'furkan-tv-pwa-v24';
 const ASSETS = [
   "./",
   "./index.html",

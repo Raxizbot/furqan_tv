@@ -176,6 +176,82 @@
     html[data-theme="mushaf"] .icon-count-warn,
     html[data-theme="light"] .icon-count-primary,
     html[data-theme="mushaf"] .icon-count-primary { color: #ffffff; }
+    /* Ayah Card Header: Fixed [Ayah][Para][Reset | - 1 + | Play] top row that scales horizontally */
+    .ayah-header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+    .ayah-meta-audio {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+    .ayah-rep-box {
+      display: flex;
+      align-items: stretch;
+      flex: 1 1 0%;
+      min-width: 0;
+      height: 28px;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .ayah-rep-box > button[data-rep-reset],
+    .ayah-rep-box > button[data-play-ayah] {
+      flex: 1 1 0%;
+      min-width: 24px;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ayah-rep-counter {
+      flex: 1.75 1 0%;
+      min-width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1px;
+    }
+    .ayah-rep-counter > button {
+      flex: 1 1 0%;
+      min-width: 15px;
+      padding: 0 1px;
+      line-height: 1;
+      text-align: center;
+    }
+    .ayah-rep-counter > input {
+      flex: 0.9 1 1.2rem;
+      width: 1.2rem;
+      min-width: 1rem;
+      max-width: 2rem;
+      line-height: 1;
+      text-align: center;
+    }
+    .ayah-actions-row > button {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+    @media (min-width: 768px) {
+      .ayah-header-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .ayah-meta-audio {
+        flex: 1 1 auto;
+        gap: 6px;
+      }
+      .ayah-rep-box {
+        max-width: 340px;
+      }
+    }
     .game-opt-btn { transition: transform .12s ease, border-color .15s ease, background-color .15s ease; }
     .game-opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
     .mem-card { min-height: 92px; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
@@ -343,9 +419,12 @@
       row-gap: 8px !important;
       column-gap: 4px !important;
     }
-    /* Preserve tiny inline badge/counter boxes (like 7-day bar frames) */
+    /* Preserve tiny inline badge/counter boxes (like 7-day bar frames & ayah audio bar) */
     #main-content .h-9.rounded-md {
       padding: 2px !important;
+    }
+    #main-content :is(section, article, button, div).rounded-2xl .ayah-rep-box {
+      padding: 0 !important;
     }
     @media (max-width: 639px) {
       #main-content :is(section, article, button, div).rounded-2xl {
@@ -5510,17 +5589,14 @@
         : (state.isAudioPaused ? '⏸ বিরতি' : `${ico('volume','w-3.5 h-3.5')} চলছে`);
       return `
         <article id="ayah-card-${a.no}" class="ayah-anchor p-4 rounded-2xl bg-[var(--content)] border ${(isPlaying || isActiveAyah) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full emerald-pill tabular-nums">
+          <div class="ayah-header-bar">
+            <div class="ayah-meta-audio">
+              <span class="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-full emerald-pill tabular-nums whitespace-nowrap ${showSurahBadge ? 'max-w-[46%] truncate shrink' : 'shrink-0'}">
                 ${showSurahBadge ? `${a.surah.nameBn} • ` : ''}আয়াত ${toBnNum(a.no)}
               </span>
-              <span class="text-xs text-[var(--muted-foreground)]">পারা ${toBnNum(a.juz)}</span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${isPlaying ? `<span data-play-badge="${key}" class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums">${playProgressLabel}</span>` : ''}
-              <div data-rep-box="${key}" class="flex items-center rounded-lg border overflow-hidden ${(isPlaying || repCount > 1) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)] bg-[var(--card)]'} text-xs">
-                <button data-rep-reset="${key}" type="button" title="রিপিট ১-এ রিসেট করুন" aria-label="রিসেট" class="flex items-center justify-center px-1.5 py-1 cursor-pointer text-[var(--success)] font-semibold" style="border-right:1px solid var(--border);">
+              <span class="text-[11px] sm:text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0">পারা ${toBnNum(a.juz)}</span>
+              <div data-rep-box="${key}" class="ayah-rep-box rounded-lg border ${(isPlaying || repCount > 1) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)] bg-[var(--card)]'} text-xs">
+                <button data-rep-reset="${key}" type="button" title="রিপিট ১-এ রিসেট করুন" aria-label="রিসেট" class="cursor-pointer text-[var(--success)] font-semibold" style="border-right:1px solid var(--border);">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M17 2l4 4-4 4"/>
                     <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
@@ -5528,15 +5604,18 @@
                     <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
                   </svg>
                 </button>
-                <div class="flex items-center px-0.5 py-0.5" style="border-right:1px solid var(--border);" title="কতবার রিপিট করে শুনবেন (১–৯৯)">
-                  <button data-rep-step="${key}:-1" type="button" aria-label="রিপিট কমান" class="px-1 py-0.5 font-bold cursor-pointer">−</button>
-                  <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" inputmode="numeric" class="rep-num-input text-center bg-transparent font-bold tabular-nums focus:outline-none" style="width:1.35rem;text-align:center;" />
-                  <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="px-1 py-0.5 font-bold cursor-pointer">+</button>
+                <div class="ayah-rep-counter" style="border-right:1px solid var(--border);" title="কতবার রিপিট করে শুনবেন (১–৯৯)">
+                  <button data-rep-step="${key}:-1" type="button" aria-label="রিপিট কমান" class="font-bold cursor-pointer">−</button>
+                  <input data-rep-input="${key}" type="number" min="1" max="99" value="${repCount}" aria-label="রিপিট সংখ্যা" inputmode="numeric" class="rep-num-input bg-transparent font-bold tabular-nums focus:outline-none" />
+                  <button data-rep-step="${key}:1" type="button" aria-label="রিপিট বাড়ান" class="font-bold cursor-pointer">+</button>
                 </div>
-                <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" type="button" title="${isPlaying ? (state.isAudioPaused ? 'চালু করুন' : 'বিরতি দিন') : 'এই আয়াত শুনুন'}" aria-label="${isPlaying ? (state.isAudioPaused ? 'চালু' : 'বিরতি') : 'শুনুন'}" class="px-2 py-1 cursor-pointer font-semibold flex items-center justify-center ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)]'}">
+                <button data-play-ayah="${a.surah.num}:${a.no}:${a.globalNo}" type="button" title="${isPlaying ? (state.isAudioPaused ? 'চালু করুন' : 'বিরতি দিন') : 'এই আয়াত শুনুন'}" aria-label="${isPlaying ? (state.isAudioPaused ? 'চালু' : 'বিরতি') : 'শুনুন'}" class="cursor-pointer font-semibold ${isPlaying ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)]'}">
                   ${isPlaying ? (state.isAudioPaused ? '▶' : '⏸') : '▶'}
                 </button>
               </div>
+            </div>
+            <div class="ayah-actions-row flex items-center gap-1 flex-wrap shrink-0">
+              ${isPlaying ? `<span data-play-badge="${key}" class="text-xs px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums">${playProgressLabel}</span>` : ''}
               ${state.hifzMode ? `<button data-hifz-mem="${key}" type="button" class="text-xs px-2 py-1 rounded-lg border cursor-pointer font-semibold ${state.hifzMemorized[key] ? 'emerald-pill border-[var(--success)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="মুখস্থ হিসেবে চিহ্নিত করুন" aria-label="মুখস্থ">${state.hifzMemorized[key] ? '✓' : '○'}</button>` : ''}
               <button data-wbw-ayah="${key}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${state.openWbwKeys[key] ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="শব্দ-ভিত্তিক অর্থ দেখুন" aria-label="শব্দার্থ">
                 ${UI_ICONS.wbw}
