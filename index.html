@@ -449,11 +449,13 @@
     .infog-quote-amber {
       border-left: 3px solid var(--warning) !important;
     }
-    .infog-hadith-clamp {
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    #quit-date-input::-webkit-calendar-picker-indicator {
+      display: none !important;
+      -webkit-appearance: none !important;
+    }
+    #quit-date-input {
+      -webkit-appearance: none;
+      appearance: none;
     }
     .waqt-track-line {
       position: absolute;
@@ -2944,7 +2946,9 @@
       const dayOfYear = Math.floor((times.cityDate - new Date(times.cityDate.getFullYear(), 0, 0)) / 86400000);
       const dailySurah = QURAN_DATA.length ? QURAN_DATA[dayOfYear % QURAN_DATA.length] : { num: 1, nameBn: 'সূরা আল-ফাতিহা', ayahs: [{ no: 1, ar: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', bn: 'শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।' }] };
       const dailyHadith = HADITH_DATA[dayOfYear % HADITH_DATA.length];
-      const dailyAyah = dailySurah.ayahs[0];
+      const dailyAyah = dailySurah.ayahs.find(a => (a.bn || '').trim().length >= 45 && (a.ar || '').trim().length >= 18)
+        || dailySurah.ayahs.find(a => (a.bn || '').trim().length >= 25)
+        || dailySurah.ayahs[0];
 
       // Compute current waqt elapsed percentage for visual progress gauge
       let waqtDur = next.start - current.start;
@@ -3028,7 +3032,6 @@
 
       const companion = getHomeCompanionSuggestion(times.cityDate);
       const homeLastSurah = QURAN_DATA.length ? QURAN_DATA.find(s => s.num === state.lastReadSurah) : null;
-      const hadithIsLong = (dailyHadith.bn || '').length > 210;
 
       return `
         <div class="tab-panel">
@@ -3129,7 +3132,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
             <!-- Left Column: Qaza, Quit Stats, Tasbih & Amal Infographics -->
             <div class="lg:col-span-7 space-y-3">
-              <div class="home-sec-label"><span>কাযা ও অভ্যাস ত্যাগ ট্র্যাকার</span></div>
+              <div class="home-sec-label"><span>কাযা ও অভ্যাস ট্র্যাকার</span></div>
 
               <!-- 3. Balanced Qaza Tracker (3x2 Namaz Grid + Full-Width Roza Bar -> Zero Empty Gaps!) -->
               <section id="qaza-tracker-panel" class="infog-card p-3.5 space-y-2.5">
@@ -3167,9 +3170,9 @@
               </section>
 
               <!-- 4. Habit Quit Yearly & Lifetime Infographic Split (Clickable -> Quit Tab) -->
-              <button id="home-quit-stats" data-jump="quit" type="button" title="অভ্যাস ত্যাগ সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card w-full text-left p-3.5 space-y-2.5 cursor-pointer">
+              <button id="home-quit-stats" data-jump="quit" type="button" title="অভ্যাস সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card w-full text-left p-3.5 space-y-2.5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2">
-                  <h2 class="text-sm font-bold flex items-center gap-1.5 min-w-0 truncate">${ico('shield','w-4 h-4 text-[var(--success)]')}<span class="truncate">অভ্যাস ত্যাগ ও খরচ</span></h2>
+                  <h2 class="text-sm font-bold flex items-center gap-1.5 min-w-0 truncate">${ico('shield','w-4 h-4 text-[var(--success)]')}<span class="truncate">অভ্যাস ও খরচ</span></h2>
                   <span class="text-xs font-semibold text-[var(--success)] shrink-0">বিস্তারিত →</span>
                 </div>
                 <div class="infog-strip grid grid-cols-2 divide-x divide-[var(--border)] py-2.5">
@@ -3331,27 +3334,24 @@
                 `;
               })()}
 
-              <!-- 7. Daily Ayah (Clean Editorial Quote Card) -->
+              <!-- 7. Daily Ayah (Complete Arabic + Bangla Translation) -->
               <section class="infog-card infog-quote-emerald p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3 h-3')}<span>${t('daily_ayah')}</span></span>
-                  <span class="text-[11px] font-medium text-[var(--muted-foreground)]">${dailySurah.nameBn}</span>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-sm font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
+                  <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailySurah.nameBn} • আয়াত ${toBnNum(dailyAyah.no || 1)}</span>
                 </div>
                 <p class="arabic-text text-[24px] text-right pt-0.5">${dailyAyah.ar}</p>
-                <p class="text-xs leading-relaxed text-[var(--foreground)] opacity-90">${dailyAyah.bn}</p>
+                <p class="text-sm leading-relaxed text-[var(--foreground)]">${dailyAyah.bn}</p>
               </section>
 
-              <!-- 8. Daily Hadith (Clean Editorial Card with Expand/Collapse for Long Texts) -->
+              <!-- 8. Daily Hadith (Complete Uncut Text) -->
               <section class="infog-card infog-quote-amber p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3 h-3')}<span>${t('daily_hadith')}</span></span>
-                  <span class="text-[11px] font-medium text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-sm font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3.5 h-3.5')}<span>${t('daily_hadith')}</span></span>
+                  <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
                 </div>
-                <p id="home-hadith-body" class="text-xs leading-relaxed ${hadithIsLong ? 'infog-hadith-clamp' : ''}">${dailyHadith.bn}</p>
-                <div class="flex items-center justify-between gap-2 pt-0.5">
-                  <p class="text-[11px] text-[var(--muted-foreground)]">— ${dailyHadith.narrator}</p>
-                  ${hadithIsLong ? `<button id="home-hadith-toggle" type="button" class="text-[11px] font-bold text-[var(--warning)] cursor-pointer hover:underline shrink-0">সম্পূর্ণ পড়ুন ↓</button>` : ''}
-                </div>
+                <p id="home-hadith-body" class="text-sm leading-relaxed text-[var(--foreground)]">${dailyHadith.bn}</p>
+                <p class="text-sm text-[var(--muted-foreground)] pt-0.5">— ${dailyHadith.narrator}</p>
               </section>
             </div>
           </div>
@@ -5598,26 +5598,29 @@
           <div class="space-y-2 pt-2 border-t border-[var(--border)]">
             <div class="grid grid-cols-2 gap-2">
               <button id="sc-download-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl emerald-pill border border-[var(--success)] text-sm font-bold cursor-pointer">${ico('download','w-4 h-4')}<span>ডাউনলোড</span></button>
-              <button id="sc-native-share" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-sm font-bold cursor-pointer">${ico('share','w-4 h-4 text-[var(--success)]')}<span>শেয়ার করুন</span></button>
+              <button id="sc-native-share" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-sm font-bold cursor-pointer">${ico('share','w-4 h-4 text-[var(--success)]')}<span>শেয়ার করুন</span></button>
             </div>
-            <!-- Direct Social Share Row: WhatsApp, Facebook, Instagram (Message/Story), Copy Image -->
-            <div class="grid grid-cols-4 gap-1.5 text-center">
-              <button data-sc-social="whatsapp" type="button" title="WhatsApp মেসেজ বা স্ট্যাটাসে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex flex-col items-center justify-center gap-1 cursor-pointer">
-                <span class="text-[var(--success)]">${ico('whatsapp','w-4 h-4')}</span>
-                <span class="text-sm font-semibold truncate max-w-full">হোয়াটসঅ্যাপ</span>
-              </button>
-              <button data-sc-social="facebook" type="button" title="Facebook পোস্ট বা স্টোরিতে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] flex flex-col items-center justify-center gap-1 cursor-pointer">
-                <span class="text-[var(--primary)]">${ico('facebook','w-4 h-4')}</span>
-                <span class="text-sm font-semibold truncate max-w-full">ফেসবুক</span>
-              </button>
-              <button data-sc-social="instagram" type="button" title="Instagram মেসেজ বা স্টোরিতে শেয়ার করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--warning)] flex flex-col items-center justify-center gap-1 cursor-pointer">
-                <span class="text-[var(--warning)]">${ico('instagram','w-4 h-4')}</span>
-                <span class="text-sm font-semibold truncate max-w-full">ইনস্টাগ্রাম</span>
-              </button>
-              <button data-sc-social="copyimg" type="button" title="ছবি ক্লিপবোর্ডে কপি করুন" class="py-2 px-1 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex flex-col items-center justify-center gap-1 cursor-pointer">
-                <span class="text-[var(--foreground)]">${ico('copy','w-4 h-4')}</span>
-                <span class="text-sm font-semibold truncate max-w-full">ছবি কপি</span>
-              </button>
+            <!-- Collapsible Social Share Popup Tray (Opens ONLY when clicking শেয়ার করুন) -->
+            <div id="sc-social-tray" class="hidden pt-1 space-y-1.5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
+                <button data-sc-social="whatsapp" type="button" title="WhatsApp মেসেজ বা স্ট্যাটাসে শেয়ার করুন" class="py-2 px-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="text-[var(--success)] shrink-0">${ico('whatsapp','w-4 h-4')}</span>
+                  <span class="text-sm font-semibold truncate">হোয়াটসঅ্যাপ</span>
+                </button>
+                <button data-sc-social="facebook" type="button" title="Facebook পোস্ট বা স্টোরিতে শেয়ার করুন" class="py-2 px-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="text-[var(--primary)] shrink-0">${ico('facebook','w-4 h-4')}</span>
+                  <span class="text-sm font-semibold truncate">ফেসবুক</span>
+                </button>
+                <button data-sc-social="instagram" type="button" title="Instagram মেসেজ বা স্টোরিতে শেয়ার করুন" class="py-2 px-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--warning)] flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="text-[var(--warning)] shrink-0">${ico('instagram','w-4 h-4')}</span>
+                  <span class="text-sm font-semibold truncate">ইনস্টাগ্রাম</span>
+                </button>
+                <button data-sc-social="copyimg" type="button" title="ছবি ক্লিপবোর্ডে কপি করুন" class="py-2 px-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="text-[var(--foreground)] shrink-0">${ico('copy','w-4 h-4')}</span>
+                  <span class="text-sm font-semibold truncate">ছবি কপি</span>
+                </button>
+              </div>
+              <button data-sc-social="system" type="button" class="w-full py-1.5 px-3 rounded-xl emerald-tint border border-soft-success text-sm font-semibold text-[var(--success)] inline-flex items-center justify-center gap-1.5 cursor-pointer">${ico('share','w-4 h-4')}<span>সরাসরি অ্যাপে শেয়ার করুন (স্টোরি / মেসেজ)</span></button>
             </div>
           </div>
         </div>
@@ -5729,15 +5732,13 @@
 
       const shBtn = document.getElementById('sc-native-share');
       if (shBtn) {
-        shBtn.addEventListener('click', async () => {
-          const res = await shareImageViaOsSheet('শেয়ার');
-          if (res === 'shared' || res === 'cancelled') return;
-          const copied = await copyCardImageToClipboard();
-          if (copied) {
-            showToast('ছবি কপি হয়েছে! এখন হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রামে পেস্ট করুন');
-          } else {
-            showToast('সরাসরি শেয়ারের জন্য নিচের হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রাম বাটনে ট্যাপ করুন');
-          }
+        shBtn.addEventListener('click', () => {
+          const tray = document.getElementById('sc-social-tray');
+          if (!tray) return;
+          const nowOpen = !tray.classList.toggle('hidden');
+          shBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          shBtn.classList.toggle('border-[var(--success)]', nowOpen);
+          shBtn.classList.toggle('emerald-tint', nowOpen);
         });
       }
 
@@ -5747,6 +5748,13 @@
           if (kind === 'copyimg') {
             const ok = await copyCardImageToClipboard();
             showToast(ok ? 'ইমেজ কার্ড কপি হয়েছে—যেকোনো অ্যাপে সরাসরি পেস্ট করুন' : 'এই ব্রাউজারে সরাসরি ছবি কপি সমর্থিত নয়');
+            return;
+          }
+          if (kind === 'system') {
+            const sysRes = await shareImageViaOsSheet('system');
+            if (sysRes === 'shared' || sysRes === 'cancelled') return;
+            const ok = await copyCardImageToClipboard();
+            showToast(ok ? 'ছবি কপি হয়েছে—যেকোনো অ্যাপে সরাসরি পেস্ট করুন' : 'উপরের হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রাম বাটন বেছে নিন');
             return;
           }
           // On mobile/PWA, native Web Share with cached File preserves user gesture & lets user send directly to WhatsApp, Facebook Feed/Story, or Instagram DM/Story!
@@ -6045,36 +6053,37 @@
 
               <!-- Right Surah Content (Banner, Explanation & Ayahs) -->
               <section class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-4 space-y-3 sm:space-y-4">
-              <div class="emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1.5">
+              <div class="relative overflow-hidden emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1">
                 <h2 class="text-lg sm:text-xl font-bold leading-snug">${toBnNum(currentSurah.num)}. ${currentSurah.nameBn} (<span class="arabic-text text-xl sm:text-2xl font-bold">${currentSurah.nameAr}</span>)</h2>
                 <p class="text-sm font-semibold text-[var(--success)]">অর্থ: ${currentSurah.meaningBn}</p>
-                <div class="flex items-center justify-center gap-2 flex-wrap">
-                  <span class="text-sm text-[var(--muted-foreground)]">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-7 h-7 rounded-full border cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
-                      ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-3.5 h-3.5') : ico('play','w-3.5 h-3.5')}
-                    </button>
-                    ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center">${ico('stop','w-3 h-3')}</button>` : ''}
-                  </span>
+                <p class="text-sm text-[var(--muted-foreground)] pb-3 sm:pb-1">${currentSurah.typeBn} • ${toBnNum(currentSurah.ayahs.length)} আয়াত • পারা ${toBnNum(currentSurah.juz)}</p>
+                <!-- Flush Bottom-Right Rectangular Play/Pause + Smaller Square Stop Directly Above -->
+                <div class="absolute bottom-0 right-0 flex flex-col items-end">
+                  ${state.playingSurahNum === currentSurah.num ? `<button id="surah-stop-btn" type="button" title="তিলাওয়াত বন্ধ করুন" aria-label="বন্ধ করুন" class="w-6 h-6 mb-1 mr-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center shadow-sm">${ico('stop','w-3 h-3')}</button>` : ''}
+                  <button id="surah-play-btn" data-play-surah="${currentSurah.num}" type="button" title="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি দিন' : 'সম্পূর্ণ সূরা তিলাওয়াত শুনুন'}" aria-label="${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'বিরতি' : 'প্লে'}" class="w-14 h-7 rounded-tl-xl border-t border-l cursor-pointer inline-flex items-center justify-center transition-colors ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--card)] text-[var(--success)] border-[var(--success)]'}">
+                    ${(state.playingSurahNum === currentSurah.num && !state.isAudioPaused) ? ico('pause','w-4 h-4') : ico('play','w-4 h-4')}
+                  </button>
                 </div>
-                ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
-                  <div class="pt-2 space-y-0.5">
-                    <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
-                    ${state.showPron ? `<p class="text-xs text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিছমিল্লাহির রাহমানির রাহিম।'}</p>` : ''}
-                  </div>
-                ` : ''}
               </div>
 
               <!-- Collapsible Surah Explanation / Tafsir Overview -->
               <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-[var(--success)] inline-flex items-center gap-1.5">${ico('book','w-3.5 h-3.5')}<span>সূরার পরিচিতি ও মূল ব্যাখ্যা</span></span>
-                  <button id="toggle-surah-desc" type="button" class="text-xs text-[var(--muted-foreground)] hover:border-[var(--success)] px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  <span class="text-sm font-bold text-[var(--success)] inline-flex items-center gap-1.5">${ico('book','w-4 h-4')}<span>সূরার পরিচিতি ও মূল ব্যাখ্যা</span></span>
+                  <button id="toggle-surah-desc" type="button" class="text-sm text-[var(--muted-foreground)] hover:border-[var(--success)] px-2.5 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
                     ${state.showSurahDesc ? 'লুকান' : 'দেখুন'}
                   </button>
                 </div>
-                ${state.showSurahDesc ? `<p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${currentSurah.desc}</p>` : ''}
+                ${state.showSurahDesc ? `<p class="text-sm leading-relaxed text-[var(--foreground)]">${currentSurah.desc}</p>` : ''}
               </div>
+
+              ${currentSurah.num !== 1 && currentSurah.num !== 9 ? `
+                <!-- Dedicated Bismillah Block Below Surah Description -->
+                <div id="surah-bismillah-block" class="rounded-2xl emerald-tint border border-[var(--border)] p-3 text-center space-y-1">
+                  <p class="arabic-text text-2xl text-[var(--success)]">${FQ.bismillah}</p>
+                  ${state.showPron ? `<p class="text-sm text-[var(--muted-foreground)]">${FQ.bismillahPron || 'বিছমিল্লাহির রাহমানির রাহিম।'}</p>` : ''}
+                </div>
+              ` : ''}
 
               <!-- Ayahs List -->
               <div class="space-y-3">
@@ -8764,8 +8773,8 @@
 
     /* --- TAB 9: HABIT QUIT & DAILY SPENDING TRACKER (100% OFFLINE) --- */
     const QUIT_PRESETS = [
-      { name: 'সিগারেট ত্যাগ', unit: 'শলাকা', unitPrice: 15, dailyLimit: 5 },
-      { name: 'পান-জর্দা ত্যাগ', unit: 'টি', unitPrice: 10, dailyLimit: 3 },
+      { name: 'সিগারেট', unit: 'শলাকা', unitPrice: 15, dailyLimit: 5 },
+      { name: 'পান-জর্দা', unit: 'টি', unitPrice: 10, dailyLimit: 3 },
       { name: 'অতিরিক্ত চা/কফি', unit: 'কাপ', unitPrice: 20, dailyLimit: 2 },
       { name: 'ফাস্ট ফুড নিয়ন্ত্রণ', unit: 'বার', unitPrice: 150, dailyLimit: 1 }
     ];
@@ -8939,7 +8948,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label for="quit-name-in" class="block text-sm font-semibold text-[var(--muted-foreground)] mb-1">অভ্যাস / পণ্যের নাম *</label>
-              <input id="quit-name-in" type="text" maxlength="40" value="${escapeHtml(editingHabit ? editingHabit.name : '')}" placeholder="যেমন: সিগারেট ত্যাগ" class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+              <input id="quit-name-in" type="text" maxlength="40" value="${escapeHtml(editingHabit ? editingHabit.name : '')}" placeholder="যেমন: সিগারেট" class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
             </div>
             <div>
               <label for="quit-price-in" class="block text-sm font-semibold text-[var(--muted-foreground)] mb-1">প্রতিটির দাম (টাকা) *</label>
@@ -9089,19 +9098,19 @@
                 </div>
               </div>
 
-              <!-- Unified Single-Row Infographic Control Bar -->
-              <div class="infog-strip p-2.5 space-y-2">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div class="flex items-center gap-1.5">
-                    <button data-quit-dec="${h.id}" type="button" aria-label="১টি কমান" class="w-9 h-9 rounded-xl bg-[var(--card)] hover:text-[var(--success)] text-lg font-bold cursor-pointer">−</button>
-                    <input id="quit-cnt-${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-14 text-center text-lg font-extrabold bg-[var(--card)] rounded-xl py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
-                    <button data-quit-inc="${h.id}" type="button" aria-label="১টি বাড়ান" class="w-9 h-9 rounded-xl emerald-pill text-lg font-bold cursor-pointer">+</button>
+              <!-- Unified Strict Single-Row Infographic Control Bar -->
+              <div class="infog-strip px-2 py-2 space-y-2">
+                <div class="flex items-center justify-between gap-1 flex-nowrap w-full">
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button data-quit-dec="${h.id}" type="button" aria-label="১টি কমান" class="w-8 h-8 shrink-0 rounded-lg bg-[var(--card)] hover:text-[var(--success)] text-base font-bold cursor-pointer inline-flex items-center justify-center">−</button>
+                    <input id="quit-cnt-${h.id}" type="number" min="0" step="1" value="${dayCount}" aria-label="${escapeHtml(h.name)} সংখ্যা" class="rep-num-input w-10 h-8 text-center text-base font-extrabold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <button data-quit-inc="${h.id}" type="button" aria-label="১টি বাড়ান" class="w-8 h-8 shrink-0 rounded-lg emerald-pill text-base font-bold cursor-pointer inline-flex items-center justify-center">+</button>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <label for="quit-price-${h.id}" class="text-[var(--muted-foreground)] font-semibold">৳</label>
-                    <input id="quit-price-${h.id}" type="number" min="0" step="1" value="${dayPrice}" aria-label="প্রতিটির দাম" class="rep-num-input w-16 text-center text-sm font-bold bg-[var(--card)] rounded-xl py-1.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
-                    <button data-quit-save-entry="${h.id}" type="button" class="px-3 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer inline-flex items-center gap-1">${ico('save','w-3.5 h-3.5')}<span>সেভ</span></button>
-                    <button data-quit-zero="${h.id}" type="button" title="আজ ০টি (মুক্ত দিন)" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] text-[var(--success)] font-bold cursor-pointer">০</button>
+                  <div class="flex items-center gap-1 flex-1 min-w-0 justify-end">
+                    <label for="quit-price-${h.id}" class="text-[var(--muted-foreground)] font-semibold shrink-0">৳</label>
+                    <input id="quit-price-${h.id}" type="number" min="0" step="1" value="${dayPrice}" aria-label="প্রতিটির দাম" class="rep-num-input flex-1 min-w-[40px] max-w-[64px] h-8 text-center text-sm font-bold bg-[var(--card)] rounded-lg tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                    <button data-quit-save-entry="${h.id}" type="button" class="px-2 h-8 shrink-0 rounded-lg emerald-pill font-bold cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">${ico('save','w-3.5 h-3.5')}<span>সেভ</span></button>
+                    <button data-quit-zero="${h.id}" type="button" title="আজ ০টি (মুক্ত দিন)" class="w-8 h-8 shrink-0 rounded-lg bg-[var(--card)] text-[var(--success)] font-bold cursor-pointer inline-flex items-center justify-center">০</button>
                   </div>
                 </div>
                 ${h.dailyLimit > 0 ? `
@@ -9272,7 +9281,7 @@
         <div class="tab-panel">
           <section class="infog-card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস ত্যাগ</span></h2>
+              <h2 class="text-base font-bold flex items-center gap-2">${ico('shield','w-5 h-5 text-[var(--success)]')}<span>অভ্যাস</span></h2>
               <div class="flex items-center gap-1.5">
                 <button id="quit-sos-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl warning-pill font-bold cursor-pointer">${ico('heart','w-3.5 h-3.5')}<span>ইচ্ছা দমন</span></button>
                 <button id="quit-add-habit-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer">${ico('plus','w-3.5 h-3.5')}<span>যোগ</span></button>
@@ -9280,15 +9289,15 @@
             </div>
 
             ${hasHabits ? `
-              <div class="flex items-center justify-between gap-1.5 flex-wrap pt-2 border-t border-[var(--border)]">
-                <div class="flex items-center gap-1 flex-wrap">
-                  <button id="quit-toggle-cal" type="button" aria-label="ক্যালেন্ডার" title="ক্যালেন্ডার" class="w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer ${state.quitCalOpen ? 'emerald-pill' : 'bg-[var(--content)] hover:text-[var(--success)]'}">${ico('calendar','w-4 h-4')}</button>
-                  <button id="quit-prev-day" type="button" title="আগের দিন" class="w-8 h-9 rounded-xl bg-[var(--content)] font-bold cursor-pointer">‹</button>
-                  <input id="quit-date-input" type="date" value="${dk}" class="bg-[var(--content)] rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
-                  <button id="quit-next-day" type="button" title="পরের দিন" class="w-8 h-9 rounded-xl bg-[var(--content)] font-bold cursor-pointer">›</button>
-                  ${dk !== tKey ? `<button id="quit-today-btn" type="button" class="px-2.5 py-1.5 rounded-xl emerald-pill font-bold cursor-pointer">আজ</button>` : ''}
+              <div id="quit-date-row" class="flex items-center justify-between gap-1 flex-nowrap pt-2 border-t border-[var(--border)]">
+                <div class="flex items-center gap-1 min-w-0 flex-1 flex-nowrap">
+                  <button id="quit-toggle-cal" type="button" aria-label="ক্যালেন্ডার" title="ক্যালেন্ডার" class="w-8 h-8 shrink-0 rounded-lg inline-flex items-center justify-center cursor-pointer ${state.quitCalOpen ? 'emerald-pill' : 'bg-[var(--content)] hover:text-[var(--success)]'}">${ico('calendar','w-4 h-4')}</button>
+                  <button id="quit-prev-day" type="button" title="আগের দিন" class="w-7 h-8 shrink-0 rounded-lg bg-[var(--content)] font-bold cursor-pointer inline-flex items-center justify-center">‹</button>
+                  <input id="quit-date-input" type="date" value="${dk}" class="bg-[var(--content)] rounded-lg px-1.5 h-8 min-w-0 flex-1 max-w-[126px] text-center tabular-nums focus:outline-none focus:ring-1 focus:ring-[var(--success)]" />
+                  <button id="quit-next-day" type="button" title="পরের দিন" class="w-7 h-8 shrink-0 rounded-lg bg-[var(--content)] font-bold cursor-pointer inline-flex items-center justify-center">›</button>
+                  ${dk !== tKey ? `<button id="quit-today-btn" type="button" class="px-2 h-8 shrink-0 rounded-lg emerald-pill font-bold cursor-pointer whitespace-nowrap">আজ</button>` : ''}
                 </div>
-                <span class="px-2.5 py-1 rounded-xl bg-[var(--content)] tabular-nums font-bold text-[var(--warning)]">${fmtTk(totalSelectedDayCost)}</span>
+                <span class="px-2 h-8 shrink-0 inline-flex items-center rounded-lg bg-[var(--content)] tabular-nums font-bold text-[var(--warning)] whitespace-nowrap">${fmtTk(totalSelectedDayCost)}</span>
               </div>
               ${hasTodayAnyLog && hasPrevAnyLog && totalSelectedDayCost < totalPrevDayCost ? `
                 <div class="px-3 py-2 rounded-xl emerald-tint font-bold text-[var(--success)] flex items-center gap-2">
@@ -9334,7 +9343,7 @@
         { tab: 'amal', icon: 'checkCircle', title: 'আমল ট্র্যাকার' },
         { tab: 'names', icon: 'star8', title: 'আল-আসমাউল হুসনা' },
         { tab: 'calendar', icon: 'calendar', title: 'হিজরি ক্যালেন্ডার' },
-        { tab: 'quit', icon: 'shield', title: 'অভ্যাস ত্যাগ' },
+        { tab: 'quit', icon: 'shield', title: 'অভ্যাস' },
         { tab: 'tools', icon: 'wrench', title: 'টুলস' },
         { tab: 'games', icon: 'gamepad', title: 'ইসলামী গেম' }
       ];
@@ -9645,7 +9654,13 @@
       render();
     }
 
+    let lastRenderedTab = null;
+
     function render() {
+      const sameTab = lastRenderedTab === state.activeTab;
+      const scEl = document.getElementById('main-scroll');
+      const keepMainScroll = (sameTab && scEl) ? scEl.scrollTop : null;
+
       initHeader();
       const topChromeEl = document.getElementById('top-chrome');
       if (topChromeEl) topChromeEl.classList.toggle('hidden', state.activeTab !== 'home');
@@ -9676,7 +9691,14 @@
       else if (state.activeTab === 'games') main.innerHTML = renderGames();
       else if (state.activeTab === 'quit') main.innerHTML = renderQuitTracker();
 
+      if (sameTab) {
+        const panel = main.firstElementChild;
+        if (panel && panel.style) panel.style.animation = 'none';
+      }
+      lastRenderedTab = state.activeTab;
+
       attachViewListeners();
+      if (keepMainScroll !== null && scEl) scEl.scrollTop = keepMainScroll;
       if (keepTasbihScroll !== null) {
         const restoredTasbihList = document.getElementById('tasbih-preset-list');
         if (restoredTasbihList) restoredTasbihList.scrollTop = keepTasbihScroll;
@@ -9813,15 +9835,6 @@
       const main = document.getElementById('main-content');
 
       // Home Companion & Resume Quran listeners
-      const hhToggle = document.getElementById('home-hadith-toggle');
-      if (hhToggle) {
-        hhToggle.addEventListener('click', () => {
-          const body = document.getElementById('home-hadith-body');
-          if (!body) return;
-          const expanded = !body.classList.toggle('infog-hadith-clamp');
-          hhToggle.textContent = expanded ? 'সংক্ষিপ্ত করুন ↑' : 'সম্পূর্ণ পড়ুন ↓';
-        });
-      }
       main.querySelectorAll('[data-home-resume-quran]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [sNum, aNo] = btn.dataset.homeResumeQuran.split(':').map(Number);
