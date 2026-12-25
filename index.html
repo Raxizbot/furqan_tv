@@ -2702,17 +2702,18 @@
         if (!AC) return;
         if (!audioCtx) audioCtx = new AC();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = isCycleEnd ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(isCycleEnd ? 660 : 520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(isCycleEnd ? 880 : 280, audioCtx.currentTime + 0.06);
-        gain.gain.setValueAtTime(isCycleEnd ? 0.14 : 0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (isCycleEnd ? 0.18 : 0.07));
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isCycleEnd ? 700 : 620, now);
+        osc.frequency.exponentialRampToValueAtTime(isCycleEnd ? 980 : 260, now + (isCycleEnd ? 0.12 : 0.075));
+        gain.gain.setValueAtTime(isCycleEnd ? 0.55 : 0.42, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isCycleEnd ? 0.22 : 0.09));
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + (isCycleEnd ? 0.19 : 0.08));
+        osc.start(now);
+        osc.stop(now + (isCycleEnd ? 0.23 : 0.095));
       } catch {}
     }
 
@@ -3361,24 +3362,32 @@
                 `;
               })()}
 
-              <!-- 7. Daily Ayah (Complete Arabic + Bangla Translation) -->
-              <section class="infog-card infog-quote-emerald p-3.5 space-y-2.5">
+              <!-- 7. Daily Ayah (Complete Arabic + Bangla Translation + Direct Link) -->
+              <section id="home-daily-ayah-card" class="infog-card infog-quote-emerald p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <span class="text-sm font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
                   <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailySurah.nameBn} • আয়াত ${toBnNum(dailyAyah.no || 1)}</span>
                 </div>
                 <p class="arabic-text text-[24px] text-right pt-0.5">${dailyAyah.ar}</p>
-                <p class="text-sm leading-relaxed text-[var(--foreground)]">${dailyAyah.bn}</p>
+                <p class="text-sm leading-relaxed text-[var(--foreground)] pt-1">${dailyAyah.bn}</p>
+                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                  <span class="text-sm text-[var(--muted-foreground)] truncate">${dailySurah.nameBn} • আয়াত ${toBnNum(dailyAyah.no || 1)}</span>
+                  <button data-home-resume-quran="${dailySurah.num}:${dailyAyah.no || 1}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg emerald-pill text-sm font-bold cursor-pointer shrink-0 hover:opacity-90 transition-opacity"><span>মূল আয়াতে যান</span>${ico('arrowRight','w-3.5 h-3.5')}</button>
+                </div>
               </section>
 
-              <!-- 8. Daily Hadith (Complete Uncut Text) -->
-              <section class="infog-card infog-quote-amber p-3.5 space-y-2">
+              <!-- 8. Daily Hadith (Arabic + Spacing + Complete Bangla + Direct Link) -->
+              <section id="home-daily-hadith-card" class="infog-card infog-quote-amber p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <span class="text-sm font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3.5 h-3.5')}<span>${t('daily_hadith')}</span></span>
                   <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
                 </div>
-                <p id="home-hadith-body" class="text-sm leading-relaxed text-[var(--foreground)]">${dailyHadith.bn}</p>
-                <p class="text-sm text-[var(--muted-foreground)] pt-0.5">— ${dailyHadith.narrator}</p>
+                ${dailyHadith.ar ? `<p id="home-hadith-ar" class="arabic-text text-[22px] sm:text-[24px] text-right pt-0.5 pb-2 border-b border-[var(--border)]">${String(dailyHadith.ar).replace(/<br\s*\/?>/gi, ' ')}</p>` : ''}
+                <p id="home-hadith-body" class="text-sm leading-relaxed text-[var(--foreground)] pt-1">${dailyHadith.bn}</p>
+                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-sm text-[var(--muted-foreground)]">— ${dailyHadith.narrator}</span>
+                  <button data-home-open-hadith="${dailyHadith.book}:${dailyHadith.chapter || 0}:${dailyHadith.id}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg warning-pill text-[var(--warning)] text-sm font-bold cursor-pointer shrink-0 hover:opacity-90 transition-opacity"><span>মূল হাদিসে যান</span>${ico('arrowRight','w-3.5 h-3.5')}</button>
+                </div>
               </section>
             </div>
           </div>
@@ -7520,22 +7529,32 @@
               </div>
             </div>
 
-            <!-- Interactive SVG Counter Button -->
-            <button id="tasbih-tap" type="button" class="tasbih-btn relative w-52 h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
-              <span id="tasbih-ripple-host" class="pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
-              <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
-                <circle cx="100" cy="100" r="${radius}" fill="var(--content)" stroke="var(--border)" stroke-width="10" />
-                <circle id="tasbih-ring-progress" data-circ="${circumference.toFixed(1)}" cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
-                  stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
-                  style="transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1)" />
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span id="tasbih-count-num" class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
-                <span class="text-xs text-[var(--muted-foreground)] mt-1">
-                  ${state.tasbihTarget > 0 ? `${t('target')}: ${toBnNum(state.tasbihTarget)}` : 'অসীম'}
-                </span>
+            <!-- Interactive SVG Counter Button + Parallel Left Speaker & Right Reset -->
+            <div class="w-52 flex flex-col items-center">
+              <button id="tasbih-tap" type="button" class="tasbih-btn relative w-52 h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+                <span id="tasbih-ripple-host" class="pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
+                <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="${radius}" fill="var(--content)" stroke="var(--border)" stroke-width="10" />
+                  <circle id="tasbih-ring-progress" data-circ="${circumference.toFixed(1)}" cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                    style="transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1)" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span id="tasbih-count-num" class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
+                  <span class="text-xs text-[var(--muted-foreground)] mt-1">
+                    ${state.tasbihTarget > 0 ? `${t('target')}: ${toBnNum(state.tasbihTarget)}` : 'অসীম'}
+                  </span>
+                </div>
+              </button>
+              <div id="tasbih-ring-controls" class="w-full flex items-center justify-between -mt-2">
+                <button id="tasbih-sound-btn" type="button" title="${state.tasbihSound ? 'শব্দ বন্ধ করুন' : 'শব্দ চালু করুন'}" aria-label="${state.tasbihSound ? 'শব্দ বন্ধ' : 'শব্দ চালু'}" class="w-10 h-10 rounded-xl border inline-flex items-center justify-center cursor-pointer transition-colors ${state.tasbihSound ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--success)]'}">
+                  ${state.tasbihSound ? ico('volume','w-5 h-5') : ico('volumeOff','w-5 h-5')}
+                </button>
+                <button id="tasbih-reset-btn" type="button" title="কাউন্টার রিসেট করুন" aria-label="রিসেট" class="w-10 h-10 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center cursor-pointer transition-colors">
+                  ${ico('rotateCcw','w-5 h-5')}
+                </button>
               </div>
-            </button>
+            </div>
 
             <p class="text-xs text-[var(--muted-foreground)]">${t('tasbih_hint')}</p>
 
@@ -7556,15 +7575,6 @@
                   <option value="0" ${state.tasbihTarget === 0 ? 'selected' : ''}>অসীম</option>
                 </select>
               </div>
-            </div>
-
-            <div class="flex items-center gap-2 flex-wrap justify-center">
-              <button id="tasbih-sound-btn" class="inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl border cursor-pointer ${state.tasbihSound ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">
-                ${state.tasbihSound ? ico('volume','w-3.5 h-3.5') : ico('volumeOff','w-3.5 h-3.5')}<span>${t('sound')}</span>
-              </button>
-              <button id="tasbih-reset-btn" class="inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer font-semibold">
-                ${ico('rotateCcw','w-3.5 h-3.5')}<span>${t('reset')}</span>
-              </button>
             </div>
 
             <!-- Daily Zikir Goal, Streak & 7-Day Stats -->
@@ -9207,20 +9217,22 @@
                 <span class="font-bold inline-flex items-center gap-1.5">${ico('trophy','w-4 h-4 text-[var(--success)]')}<span>মাইলস্টোন</span></span>
                 <span class="text-[var(--muted-foreground)] tabular-nums">মুক্ত দিন: <strong class="text-[var(--foreground)]">${toBnNum(progressDays)}</strong></span>
               </div>
-              <div class="relative grid grid-cols-5 gap-1 pt-1">
-                <div class="waqt-track-line" aria-hidden="true"></div>
-                ${QUIT_MILESTONES.map(m => {
-                  const unlocked = progressDays >= m.days;
-                  return `
-                    <div class="relative z-10 flex flex-col items-center text-center py-1 rounded-xl ${unlocked ? 'emerald-tint' : ''}">
-                      <div class="h-4 flex items-center justify-center mb-1">
-                        <span class="rounded-full ${unlocked ? 'w-3 h-3 bg-[var(--success)] waqt-dot-active' : 'w-2 h-2 bg-[var(--muted-foreground)] opacity-40'}"></span>
+              <div class="pt-1">
+                <div id="quit-milestone-track" class="relative grid grid-cols-5 gap-1">
+                  <div class="waqt-track-line" aria-hidden="true"></div>
+                  ${QUIT_MILESTONES.map(m => {
+                    const unlocked = progressDays >= m.days;
+                    return `
+                      <div class="relative z-10 flex flex-col items-center text-center py-1.5 rounded-xl ${unlocked ? 'emerald-tint' : ''}">
+                        <div class="h-4 flex items-center justify-center mb-1">
+                          <span class="milestone-dot rounded-full ${unlocked ? 'w-3 h-3 bg-[var(--success)] waqt-dot-active' : 'w-2.5 h-2.5 bg-[var(--muted-foreground)] opacity-50'}"></span>
+                        </div>
+                        <span class="font-bold tabular-nums ${unlocked ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${toBnNum(m.days)}</span>
+                        <span class="text-[var(--muted-foreground)]">দিন</span>
                       </div>
-                      <span class="font-bold tabular-nums ${unlocked ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${toBnNum(m.days)}</span>
-                      <span class="text-[var(--muted-foreground)]">দিন</span>
-                    </div>
-                  `;
-                }).join('')}
+                    `;
+                  }).join('')}
+                </div>
               </div>
             </div>
 
@@ -9841,13 +9853,41 @@
     function attachViewListeners() {
       const main = document.getElementById('main-content');
 
-      // Home Companion & Resume Quran listeners
+      // Home Companion, Resume Quran & Daily Hadith Deep-Link listeners
       main.querySelectorAll('[data-home-resume-quran]').forEach(btn => {
         btn.addEventListener('click', () => {
           const [sNum, aNo] = btn.dataset.homeResumeQuran.split(':').map(Number);
           state.activeTab = 'quran';
           openSurahDetail(sNum || 1);
-          if (aNo > 1) setTimeout(() => jumpToAyah(aNo), 80);
+          if (aNo >= 1) setTimeout(() => jumpToAyah(aNo), 80);
+        });
+      });
+      main.querySelectorAll('[data-home-open-hadith]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const parts = btn.dataset.homeOpenHadith.split(':');
+          const bkId = parts[0] || 'nawawi';
+          const chNum = Number(parts[1]) || 0;
+          const hId = parts.slice(2).join(':');
+          state.activeTab = 'hadith';
+          state.selectedHadithBook = bkId;
+          state.hadithBookmarksOnly = false;
+          state.hadithNotesOnly = false;
+          state.hadithGradeFilter = 'all';
+          state.hadithCtxOnly = false;
+          state.hadithOptsOpen = false;
+          if (isChapterBook(bkId)) {
+            await ensureChapterBookLoaded(bkId);
+            const targetCh = chNum || ((getBookByIdMap(bkId) && getBookByIdMap(bkId)[hId] && getBookByIdMap(bkId)[hId].chapter) || 1);
+            openBukhariChapter(targetCh, hId);
+          } else {
+            state.hadithView = 'detail';
+            const list = HADITH_DATA_BASE.filter(h => h.book === bkId);
+            const idx = list.findIndex(h => h.id === hId);
+            state.hadithVisibleCount = idx >= 0 ? Math.max(45, idx + 5) : 45;
+            state.activeHadithId = hId || (list.length ? list[0].id : null);
+            render();
+            if (hId) setTimeout(() => jumpToHadith(hId), 80);
+          }
         });
       });
       main.querySelectorAll('[data-home-companion]').forEach(btn => {
