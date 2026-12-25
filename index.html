@@ -7568,148 +7568,150 @@
         : baseTargets.concat([state.tasbihTarget]).sort((a, b) => a - b);
 
       return `
-        <div class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Counter Main Panel -->
-          <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col items-center text-center space-y-4">
-            <div class="space-y-2 max-w-lg w-full flex flex-col items-center">
-              ${preset.ar ? `<p class="arabic-text text-xl sm:text-2xl font-bold text-[var(--success)]" style="line-height: 1.55;">${preset.ar}</p>` : ''}
-              <h2 class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(preset.bn)}</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(preset.meaning)}</p>
-              ${preset.virtue ? `<p class="text-xs leading-relaxed text-[var(--foreground)] px-1"><strong class="text-[var(--success)] font-semibold">ফযীলত:</strong> “${escapeHtml(preset.virtue)}”</p>` : ''}
-              <div id="tasbih-ref-box" class="w-full px-3 py-2 rounded-xl emerald-tint border border-[var(--success)] text-xs flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-bold text-[var(--success)] text-left inline-flex items-center gap-1">${ico('library','w-3.5 h-3.5')}<span>উৎস: ${escapeHtml(preset.refLabel || 'ব্যক্তিগত সংযোজন')}</span></span>
-                ${preset.refBook && preset.refNo ? `<button data-open-tasbih-hadith="${preset.refBook}:${preset.refNo}" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-bold cursor-pointer hover:opacity-90 shrink-0">মূল হাদিস পড়ুন →</button>` : ''}
-              </div>
-            </div>
-
-            <!-- Interactive SVG Counter Button + Parallel Left Speaker & Right Reset -->
-            <div class="w-52 flex flex-col items-center">
-              <button id="tasbih-tap" type="button" class="tasbih-btn relative w-52 h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
-                <span id="tasbih-ripple-host" class="pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
-                <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
-                  <circle cx="100" cy="100" r="${radius}" fill="var(--content)" stroke="var(--border)" stroke-width="10" />
-                  <circle id="tasbih-ring-progress" data-circ="${circumference.toFixed(1)}" cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
-                    stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
-                    style="transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1)" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span id="tasbih-count-num" class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
-                  <span class="text-xs text-[var(--muted-foreground)] mt-1">
-                    ${state.tasbihTarget > 0 ? `${t('target')}: ${toBnNum(state.tasbihTarget)}` : 'অসীম'}
-                  </span>
+        <div class="tab-panel">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start w-full">
+            <!-- Counter Main Panel -->
+            <section id="tasbih-counter-panel" class="w-full min-w-0 lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col items-center text-center space-y-4">
+              <div class="space-y-2 w-full flex flex-col items-center">
+                ${preset.ar ? `<p class="arabic-text text-xl sm:text-2xl font-bold text-[var(--success)]" style="line-height: 1.55;">${preset.ar}</p>` : ''}
+                <h2 class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(preset.bn)}</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(preset.meaning)}</p>
+                ${preset.virtue ? `<p class="text-xs leading-relaxed text-[var(--foreground)] px-1"><strong class="text-[var(--success)] font-semibold">ফযীলত:</strong> “${escapeHtml(preset.virtue)}”</p>` : ''}
+                <div id="tasbih-ref-box" class="w-full px-3 py-2 rounded-xl emerald-tint border border-[var(--success)] text-xs flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-bold text-[var(--success)] text-left inline-flex items-center gap-1">${ico('library','w-3.5 h-3.5')}<span>উৎস: ${escapeHtml(preset.refLabel || 'ব্যক্তিগত সংযোজন')}</span></span>
+                  ${preset.refBook && preset.refNo ? `<button data-open-tasbih-hadith="${preset.refBook}:${preset.refNo}" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-bold cursor-pointer hover:opacity-90 shrink-0">মূল হাদিস পড়ুন →</button>` : ''}
                 </div>
-              </button>
-              <div id="tasbih-ring-controls" class="w-full flex items-center justify-between -mt-2">
-                <button id="tasbih-sound-btn" type="button" title="${state.tasbihSound ? 'শব্দ বন্ধ করুন' : 'শব্দ চালু করুন'}" aria-label="${state.tasbihSound ? 'শব্দ বন্ধ' : 'শব্দ চালু'}" class="w-10 h-10 rounded-xl border inline-flex items-center justify-center cursor-pointer transition-colors ${state.tasbihSound ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--success)]'}">
-                  ${state.tasbihSound ? ico('volume','w-5 h-5') : ico('volumeOff','w-5 h-5')}
+              </div>
+
+              <!-- Interactive SVG Counter Button + Parallel Left Speaker & Right Reset -->
+              <div class="w-52 flex flex-col items-center">
+                <button id="tasbih-tap" type="button" class="tasbih-btn relative w-52 h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+                  <span id="tasbih-ripple-host" class="pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
+                  <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="${radius}" fill="var(--content)" stroke="var(--border)" stroke-width="10" />
+                    <circle id="tasbih-ring-progress" data-circ="${circumference.toFixed(1)}" cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
+                      stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                      style="transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1)" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span id="tasbih-count-num" class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)] mt-1">
+                      ${state.tasbihTarget > 0 ? `${t('target')}: ${toBnNum(state.tasbihTarget)}` : 'অসীম'}
+                    </span>
+                  </div>
                 </button>
-                <button id="tasbih-reset-btn" type="button" title="কাউন্টার রিসেট করুন" aria-label="রিসেট" class="w-10 h-10 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center cursor-pointer transition-colors">
-                  ${ico('rotateCcw','w-5 h-5')}
-                </button>
+                <div id="tasbih-ring-controls" class="w-full flex items-center justify-between -mt-2">
+                  <button id="tasbih-sound-btn" type="button" title="${state.tasbihSound ? 'শব্দ বন্ধ করুন' : 'শব্দ চালু করুন'}" aria-label="${state.tasbihSound ? 'শব্দ বন্ধ' : 'শব্দ চালু'}" class="w-10 h-10 rounded-xl border inline-flex items-center justify-center cursor-pointer transition-colors ${state.tasbihSound ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--success)]'}">
+                    ${state.tasbihSound ? ico('volume','w-5 h-5') : ico('volumeOff','w-5 h-5')}
+                  </button>
+                  <button id="tasbih-reset-btn" type="button" title="কাউন্টার রিসেট করুন" aria-label="রিসেট" class="w-10 h-10 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] hover:text-[var(--error)] inline-flex items-center justify-center cursor-pointer transition-colors">
+                    ${ico('rotateCcw','w-5 h-5')}
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <p class="text-xs text-[var(--muted-foreground)]">${t('tasbih_hint')}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">${t('tasbih_hint')}</p>
 
-            <!-- Unified Segmented Stats Bar -->
-            <div class="w-full infog-strip grid grid-cols-3 divide-x divide-[var(--border)] py-2.5">
-              <div class="px-2">
-                <span class="text-[11px] text-[var(--muted-foreground)] block">${t('round')}</span>
-                <strong id="tasbih-rounds-val" class="text-sm font-bold tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
-              </div>
-              <div class="px-2">
-                <span class="text-[11px] text-[var(--muted-foreground)] block">${t('today_total')}</span>
-                <strong id="tasbih-today-val" class="text-sm font-bold text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
-              </div>
-              <div class="px-2 flex flex-col items-center justify-center">
-                <label class="text-[11px] text-[var(--muted-foreground)]" for="tasbih-target-sel">${t('target')}</label>
-                <select id="tasbih-target-sel" class="text-xs font-bold bg-transparent focus:outline-none cursor-pointer">
-                  ${targetOpts.map(v => `<option value="${v}" ${state.tasbihTarget === v ? 'selected' : ''}>${toBnNum(v)}</option>`).join('')}
-                  <option value="0" ${state.tasbihTarget === 0 ? 'selected' : ''}>অসীম</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Daily Zikir Goal, Streak & 7-Day Stats -->
-            <div class="w-full pt-3 border-t border-[var(--border)] text-left space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-xs font-bold inline-flex items-center gap-1.5">${ico('chart','w-3.5 h-3.5 text-[var(--success)]')}<span>দৈনিক যিকির লক্ষ্য ও ৭ দিনের পরিসংখ্যান</span></span>
-                <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
-                  <span>দৈনিক লক্ষ্য:</span>
-                  <select id="tasbih-daily-goal-sel" class="text-xs font-bold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-0.5 cursor-pointer">
-                    ${[100, 300, 500, 1000].map(g => `<option value="${g}" ${dailyGoal === g ? 'selected' : ''}>${toBnNum(g)} বার</option>`).join('')}
+              <!-- Unified Segmented Stats Bar -->
+              <div class="w-full infog-strip grid grid-cols-3 divide-x divide-[var(--border)] py-2.5">
+                <div class="px-2">
+                  <span class="text-[11px] text-[var(--muted-foreground)] block">${t('round')}</span>
+                  <strong id="tasbih-rounds-val" class="text-sm font-bold tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
+                </div>
+                <div class="px-2">
+                  <span class="text-[11px] text-[var(--muted-foreground)] block">${t('today_total')}</span>
+                  <strong id="tasbih-today-val" class="text-sm font-bold text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
+                </div>
+                <div class="px-2 flex flex-col items-center justify-center">
+                  <label class="text-[11px] text-[var(--muted-foreground)]" for="tasbih-target-sel">${t('target')}</label>
+                  <select id="tasbih-target-sel" class="text-xs font-bold bg-transparent focus:outline-none cursor-pointer">
+                    ${targetOpts.map(v => `<option value="${v}" ${state.tasbihTarget === v ? 'selected' : ''}>${toBnNum(v)}</option>`).join('')}
+                    <option value="0" ${state.tasbihTarget === 0 ? 'selected' : ''}>অসীম</option>
                   </select>
-                </label>
-              </div>
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs tabular-nums">
-                  <span>আজকের অগ্রগতি: <strong id="tasbih-goal-today" class="text-[var(--success)]">${toBnNum(stats.todayVal)}</strong> / ${toBnNum(dailyGoal)} বার</span>
-                  <span id="tasbih-goal-pct" class="font-bold text-[var(--success)]">${toBnNum(goalPct)}%</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
-                  <div id="tasbih-goal-bar" class="h-full rounded-full bg-[var(--success)]" style="width:${goalPct}%;transition:width 0.25s ease;"></div>
                 </div>
               </div>
-              <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2">
-                <div class="px-1 flex items-center justify-center gap-1 leading-none">
-                  ${ico('flame','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
-                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">স্ট্রিক</span> <strong id="tasbih-streak-val" class="font-bold tabular-nums">${toBnNum(stats.streak)} দিন</strong></span>
+
+              <!-- Daily Zikir Goal, Streak & 7-Day Stats -->
+              <div class="w-full pt-3 border-t border-[var(--border)] text-left space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold inline-flex items-center gap-1.5">${ico('chart','w-3.5 h-3.5 text-[var(--success)]')}<span>দৈনিক যিকির লক্ষ্য ও ৭ দিনের পরিসংখ্যান</span></span>
+                  <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+                    <span>দৈনিক লক্ষ্য:</span>
+                    <select id="tasbih-daily-goal-sel" class="text-xs font-bold bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-0.5 cursor-pointer">
+                      ${[100, 300, 500, 1000].map(g => `<option value="${g}" ${dailyGoal === g ? 'selected' : ''}>${toBnNum(g)} বার</option>`).join('')}
+                    </select>
+                  </label>
                 </div>
-                <div class="px-1 flex items-center justify-center gap-1 leading-none">
-                  ${ico('calendar','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
-                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">৭ দিনে</span> <strong id="tasbih-week-val" class="font-bold text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong></span>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs tabular-nums">
+                    <span>আজকের অগ্রগতি: <strong id="tasbih-goal-today" class="text-[var(--success)]">${toBnNum(stats.todayVal)}</strong> / ${toBnNum(dailyGoal)} বার</span>
+                    <span id="tasbih-goal-pct" class="font-bold text-[var(--success)]">${toBnNum(goalPct)}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                    <div id="tasbih-goal-bar" class="h-full rounded-full bg-[var(--success)]" style="width:${goalPct}%;transition:width 0.25s ease;"></div>
+                  </div>
                 </div>
-                <div class="px-1 flex items-center justify-center gap-1 leading-none">
-                  ${ico('trophy','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
-                  <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">সর্বমোট</span> <strong id="tasbih-lifetime-val" class="font-bold tabular-nums">${toBnNum(stats.lifetime)}</strong></span>
+                <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2">
+                  <div class="px-1 flex items-center justify-center gap-1 leading-none">
+                    ${ico('flame','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
+                    <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">স্ট্রিক</span> <strong id="tasbih-streak-val" class="font-bold tabular-nums">${toBnNum(stats.streak)} দিন</strong></span>
+                  </div>
+                  <div class="px-1 flex items-center justify-center gap-1 leading-none">
+                    ${ico('calendar','w-3.5 h-3.5 text-[var(--success)] shrink-0')}
+                    <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">৭ দিনে</span> <strong id="tasbih-week-val" class="font-bold text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong></span>
+                  </div>
+                  <div class="px-1 flex items-center justify-center gap-1 leading-none">
+                    ${ico('trophy','w-3.5 h-3.5 text-[var(--warning)] shrink-0')}
+                    <span class="text-[11px] sm:text-xs leading-none whitespace-nowrap"><span class="text-[var(--muted-foreground)]">সর্বমোট</span> <strong id="tasbih-lifetime-val" class="font-bold tabular-nums">${toBnNum(stats.lifetime)}</strong></span>
+                  </div>
                 </div>
-              </div>
-              <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 76px;">
-                ${stats.last7.map(d => {
-                  const hPct = d.val > 0 ? Math.max(16, Math.round((d.val / stats.maxVal) * 100)) : 8;
-                  return `
-                    <div class="flex flex-col items-center justify-end h-full gap-1" title="${d.label}: ${toBnNum(d.val)} বার">
-                      <span class="text-[10px] tabular-nums text-[var(--muted-foreground)]">${d.val > 0 ? toBnNum(d.val) : ''}</span>
-                      <div class="w-full flex items-end justify-center flex-1 border-b border-[var(--border)] pb-0.5">
-                        <div class="w-3 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${hPct}%;min-height:4px;"></div>
+                <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 76px;">
+                  ${stats.last7.map(d => {
+                    const hPct = d.val > 0 ? Math.max(16, Math.round((d.val / stats.maxVal) * 100)) : 8;
+                    return `
+                      <div class="flex flex-col items-center justify-end h-full gap-1" title="${d.label}: ${toBnNum(d.val)} বার">
+                        <span class="text-[10px] tabular-nums text-[var(--muted-foreground)]">${d.val > 0 ? toBnNum(d.val) : ''}</span>
+                        <div class="w-full flex items-end justify-center flex-1 border-b border-[var(--border)] pb-0.5">
+                          <div class="w-3 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${hPct}%;min-height:4px;"></div>
+                        </div>
+                        <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
                       </div>
-                      <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </section>
+
+            <!-- Presets List (Ordered by Popularity + Custom Zikir) -->
+            <section id="tasbih-presets-panel" class="w-full min-w-0 lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h2 class="text-sm font-bold">যিকির নির্বাচন করুন (${toBnNum(allPresets.length)}টি)</h2>
+                  <span class="text-xs text-[var(--muted-foreground)]">জনপ্রিয়তা ক্রমানুসারে • কাস্টম (${toBnNum(state.customTasbihPresets.length)})</span>
+                </div>
+                <button id="open-custom-zikir-btn" type="button" class="text-xs px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] font-bold cursor-pointer">+ নতুন যিকির</button>
+              </div>
+              <div id="tasbih-preset-list" class="space-y-2 max-h-[640px] overflow-y-auto pr-1">
+                ${allPresets.map((p, idx) => {
+                  const active = p.id === preset.id;
+                  return `
+                    <div data-tasbih-preset="${p.id}" role="button" tabindex="0" class="w-full text-left p-3 rounded-xl border flex items-start justify-between gap-2 cursor-pointer ${active ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                      <span class="w-6 h-6 rounded-lg ${active ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'emerald-pill border border-[var(--border)]'} text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">${toBnNum(idx + 1)}</span>
+                      <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <p class="text-xs font-bold leading-snug">${escapeHtml(p.bn)}</p>
+                          ${p.isCustom ? '<span class="text-[10px] px-1.5 py-0.5 rounded-md warning-pill border border-[var(--warning)] font-semibold">কাস্টম</span>' : ''}
+                        </div>
+                        ${p.ar ? `<p class="arabic-text text-sm text-[var(--success)]" style="line-height: 1.55;">${p.ar}</p>` : ''}
+                        <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(p.meaning)} • <span class="font-semibold">${toBnNum(p.target)} বার</span></p>
+                      </div>
+                      ${p.isCustom ? `<button data-del-custom-tasbih="${p.id}" type="button" title="কাস্টম যিকির মুছুন" aria-label="মুছুন" class="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)] text-xs flex items-center justify-center shrink-0 cursor-pointer">✕</button>` : ''}
                     </div>
                   `;
                 }).join('')}
               </div>
-            </div>
-          </section>
-
-          <!-- Presets List (Ordered by Popularity + Custom Zikir) -->
-          <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-sm font-bold">যিকির নির্বাচন করুন (${toBnNum(allPresets.length)}টি)</h2>
-                <span class="text-xs text-[var(--muted-foreground)]">জনপ্রিয়তা ক্রমানুসারে • কাস্টম (${toBnNum(state.customTasbihPresets.length)})</span>
-              </div>
-              <button id="open-custom-zikir-btn" type="button" class="text-xs px-3 py-1.5 rounded-xl emerald-pill border border-[var(--success)] font-bold cursor-pointer">+ নতুন যিকির</button>
-            </div>
-            <div id="tasbih-preset-list" class="space-y-2 max-h-[640px] overflow-y-auto pr-1">
-              ${allPresets.map((p, idx) => {
-                const active = p.id === preset.id;
-                return `
-                  <div data-tasbih-preset="${p.id}" role="button" tabindex="0" class="w-full text-left p-3 rounded-xl border flex items-start justify-between gap-2 cursor-pointer ${active ? 'emerald-tint border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
-                    <span class="w-6 h-6 rounded-lg ${active ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'emerald-pill border border-[var(--border)]'} text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">${toBnNum(idx + 1)}</span>
-                    <div class="min-w-0 flex-1 space-y-0.5">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <p class="text-xs font-bold leading-snug">${escapeHtml(p.bn)}</p>
-                        ${p.isCustom ? '<span class="text-[10px] px-1.5 py-0.5 rounded-md warning-pill border border-[var(--warning)] font-semibold">কাস্টম</span>' : ''}
-                      </div>
-                      ${p.ar ? `<p class="arabic-text text-sm text-[var(--success)]" style="line-height: 1.55;">${p.ar}</p>` : ''}
-                      <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(p.meaning)} • <span class="font-semibold">${toBnNum(p.target)} বার</span></p>
-                    </div>
-                    ${p.isCustom ? `<button data-del-custom-tasbih="${p.id}" type="button" title="কাস্টম যিকির মুছুন" aria-label="মুছুন" class="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)] text-xs flex items-center justify-center shrink-0 cursor-pointer">✕</button>` : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
       `;
     }
