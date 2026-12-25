@@ -6694,15 +6694,14 @@
       `;
     }
 
-    /* --- TAB 7: TOOLS (ZAKAT, QIBLA, 99 NAMES) --- */
+    /* --- TAB 7: TOOLS (ZAKAT, QIBLA, HIJRI CALENDAR) --- */
     function renderTools() {
       const subTabs = [
         { id: 'zakat', icon: ico('coins','w-4 h-4'), label: t('zakat_tab') },
         { id: 'qibla', icon: ico('compass','w-4 h-4'), label: t('qibla_tab') },
-        { id: 'calendar', icon: ico('calendar','w-4 h-4'), label: t('calendar_tab') },
-        { id: 'names', icon: ico('sparkle','w-4 h-4'), label: t('names_tab') },
-        { id: 'quit', icon: ico('shield','w-4 h-4'), label: t('tab_quit') }
+        { id: 'calendar', icon: ico('calendar','w-4 h-4'), label: t('calendar_tab') }
       ];
+      if (!subTabs.some(st => st.id === state.toolsSubTab)) state.toolsSubTab = 'zakat';
 
       let inner = '';
       if (state.toolsSubTab === 'zakat') {
@@ -6811,12 +6810,12 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div class="md:col-span-6 flex flex-col items-center space-y-3">
               <div class="relative w-64 h-64 sm:w-72 sm:h-72">
-                ${renderQiblaCompassSvg({ dialRot, needleRot: kaabaPointerRot, idPrefix: 'tq', compact: false })}
+                ${renderQiblaCompassSvg({ dialRot, needleRot: kaabaPointerRot, idPrefix: 'tq', compact: false, dialId: 'tools-qibla-dial', needleId: 'tools-qibla-needle' })}
               </div>
               <div class="w-full max-w-xs space-y-1">
                 <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
                   <span>ডিভাইস ঘোরান (উত্তর দিক মেলান)</span>
-                  <span class="tabular-nums font-semibold">${toBnNum(state.compassHeading)}°</span>
+                  <span id="tools-qibla-heading" class="tabular-nums font-semibold">${toBnNum(state.compassHeading)}°</span>
                 </div>
                 <input id="compass-slider" type="range" min="0" max="359" value="${state.compassHeading}" class="w-full accent-[var(--success)] cursor-pointer" />
               </div>
@@ -6836,7 +6835,7 @@
                 </div>
               </div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                বাংলাদেশ থেকে কিবলার দিক প্রায় পশ্চিম-উত্তর-পশ্চিম (পশ্চিম থেকে সামান্য প্রায় ৭°–৮° উত্তরে)। উপরের স্লাইডার ঘুরিয়ে আপনার মুখোমুখি উত্তর দিকের সাথে 'উ (N)' মিলিয়ে নিলে সবুজ তীরটি সরাসরি কিবলার দিক নির্দেশ করবে।
+                বাংলাদেশ থেকে কিবলার দিক প্রায় পশ্চিম-উত্তর-পশ্চিম (পশ্চিম থেকে সামান্য প্রায় ৭°–৮° উত্তরে)। উপরের স্লাইডার ঘুরিয়ে আপনার মুখোমুখি উত্তর দিকের সাথে 'N' মিলিয়ে নিলে সবুজ তীরটি সরাসরি কিবলার দিক নির্দেশ করবে।
               </p>
               <button id="enable-sensor-btn" class="text-xs px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer font-semibold">
                 ${ico('phone','w-3.5 h-3.5')} মোবাইলের কম্পাস সেন্সর চালু করুন
@@ -6937,33 +6936,6 @@
             <p class="text-[11px] text-[var(--muted-foreground)] text-right">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
           </section>
         `;
-      } else if (state.toolsSubTab === 'quit') {
-        inner = renderQuitTracker();
-      } else {
-        const q = state.namesQuery.trim().toLowerCase();
-        const filteredNames = ASMAUL_HUSNA.map((item, idx) => ({ num: idx + 1, ar: item[0], bn: item[1], meaning: item[2] }))
-          .filter(n => !q || n.bn.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.ar.includes(q));
-
-        inner = `
-          <div class="space-y-3">
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-              <input id="names-search" type="search" value="${escapeHtml(state.namesQuery)}" placeholder="আল্লাহর নাম বা অর্থ খুঁজুন..." class="flex-1 min-w-[200px] text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
-              <span class="text-xs text-[var(--muted-foreground)] px-2">মোট: ${toBnNum(filteredNames.length)} / ${toBnNum(99)}</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-              ${filteredNames.map(n => `
-                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex items-center justify-between gap-2 card-hover">
-                  <div class="min-w-0">
-                    <span class="text-xs text-[var(--muted-foreground)] tabular-nums">#${toBnNum(n.num)}</span>
-                    <p class="text-sm font-bold truncate">${n.bn}</p>
-                    <p class="text-xs text-[var(--muted-foreground)]">${n.meaning}</p>
-                  </div>
-                  <p class="arabic-text text-xl font-bold text-[var(--success)] shrink-0">${n.ar}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
       }
 
       return `
@@ -6976,6 +6948,36 @@
             `).join('')}
           </div>
           ${inner}
+        </div>
+      `;
+    }
+
+    function renderNames() {
+      const q = state.namesQuery.trim().toLowerCase();
+      const filteredNames = ASMAUL_HUSNA.map((item, idx) => ({ num: idx + 1, ar: item[0], bn: item[1], meaning: item[2] }))
+        .filter(n => !q || n.bn.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.ar.includes(q));
+
+      return `
+        <div class="tab-panel space-y-3">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>আল-আসমাউল হুসনা (আল্লাহর ৯৯ নাম)</span></h2>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${toBnNum(filteredNames.length)} / ${toBnNum(99)}</span>
+            </div>
+            <input id="names-search" type="search" value="${escapeHtml(state.namesQuery)}" placeholder="আল্লাহর নাম বা অর্থ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+          </section>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+            ${filteredNames.map(n => `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex items-center justify-between gap-2 card-hover">
+                <div class="min-w-0">
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">#${toBnNum(n.num)}</span>
+                  <p class="text-sm font-bold truncate">${n.bn}</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">${n.meaning}</p>
+                </div>
+                <p class="arabic-text text-xl font-bold text-[var(--success)] shrink-0">${n.ar}</p>
+              </div>
+            `).join('')}
+          </div>
         </div>
       `;
     }
@@ -8357,6 +8359,7 @@
         { tab: 'dua', icon: 'dua', title: "দু'আ ও যিকির" },
         { tab: 'sunnah', icon: 'sparkle', title: 'সুন্নাহ (৪০)' },
         { tab: 'amal', icon: 'checkCircle', title: 'আমল ট্র্যাকার' },
+        { tab: 'names', icon: 'sparkle', title: 'আল-আসমাউল হুসনা' },
         { tab: 'quit', icon: 'shield', title: 'অভ্যাস ত্যাগ' },
         { tab: 'tools', icon: 'wrench', title: 'টুলস' },
         { tab: 'games', icon: 'gamepad', title: 'ইসলামী গেম' }
@@ -8393,8 +8396,7 @@
       if (cb) cb.addEventListener('click', closeMobileMoreModal);
       m.querySelectorAll('[data-mob-jump]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (btn.dataset.mobJump === 'quit') { state.activeTab = 'tools'; state.toolsSubTab = 'quit'; }
-          else state.activeTab = btn.dataset.mobJump;
+          state.activeTab = btn.dataset.mobJump;
           closeMobileMoreModal();
           render();
           const sc = document.getElementById('main-scroll');
@@ -8525,8 +8527,7 @@
         const p = TASBIH_PRESETS.find(x => x.id === payload);
         if (p) state.tasbihTarget = p.target;
       } else if (kind === 'name') {
-        state.activeTab = 'tools';
-        state.toolsSubTab = 'names';
+        state.activeTab = 'names';
         state.namesQuery = payload;
       }
       render();
@@ -8683,7 +8684,7 @@
 
       const main = document.getElementById('main-content');
       const activeEl = document.activeElement;
-      const keepFocusId = (activeEl && (activeEl.id === 'hadith-search' || activeEl.id === 'quran-search' || activeEl.id === 'bukhari-chap-search' || activeEl.id === 'dua-search')) ? activeEl.id : null;
+      const keepFocusId = (activeEl && (activeEl.id === 'hadith-search' || activeEl.id === 'quran-search' || activeEl.id === 'bukhari-chap-search' || activeEl.id === 'dua-search' || activeEl.id === 'names-search')) ? activeEl.id : null;
       const keepSelStart = keepFocusId ? activeEl.selectionStart : null;
       const prevTasbihList = document.getElementById('tasbih-preset-list');
       const keepTasbihScroll = prevTasbihList ? prevTasbihList.scrollTop : null;
@@ -8695,9 +8696,10 @@
       else if (state.activeTab === 'hadith') main.innerHTML = renderHadith();
       else if (state.activeTab === 'tasbih') main.innerHTML = renderTasbih();
       else if (state.activeTab === 'amal') main.innerHTML = renderAmal();
+      else if (state.activeTab === 'names') main.innerHTML = renderNames();
       else if (state.activeTab === 'tools') main.innerHTML = renderTools();
       else if (state.activeTab === 'games') main.innerHTML = renderGames();
-      else if (state.activeTab === 'quit') { state.activeTab = 'tools'; state.toolsSubTab = 'quit'; main.innerHTML = renderTools(); }
+      else if (state.activeTab === 'quit') main.innerHTML = `<div class="tab-panel space-y-3">${renderQuitTracker()}</div>`;
 
       attachViewListeners();
       if (keepTasbihScroll !== null) {
@@ -8798,13 +8800,8 @@
       // Home quick jump
       main.querySelectorAll('[data-jump]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (btn.dataset.jump === 'quit') {
-            state.activeTab = 'tools';
-            state.toolsSubTab = 'quit';
-          } else {
-            state.activeTab = btn.dataset.jump;
-            if (btn.dataset.jump === 'tools') state.toolsSubTab = 'qibla';
-          }
+          state.activeTab = btn.dataset.jump;
+          if (btn.dataset.jump === 'tools') state.toolsSubTab = 'qibla';
           render();
           const sc = document.getElementById('main-scroll');
           if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9625,23 +9622,27 @@ ${h.bn}
       if (compassSlider) {
         compassSlider.addEventListener('input', e => {
           state.compassHeading = Number(e.target.value);
-          render();
-          const sl = document.getElementById('compass-slider');
-          if (sl) sl.focus();
+          updateQiblaDomLive('tools-qibla-dial', 'tools-qibla-needle', state.compassHeading, false);
         });
       }
       const bindSensorBtn = (btn) => {
         if (!btn) return;
         btn.addEventListener('click', () => {
+          const attachCompassListener = () => {
+            if (!compassSensorBound) {
+              compassSensorBound = true;
+              window.addEventListener('deviceorientation', handleCompassOrientation, true);
+            }
+          };
           if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
             DeviceOrientationEvent.requestPermission().then(res => {
               if (res === 'granted') {
-                window.addEventListener('deviceorientation', handleCompassOrientation, true);
+                attachCompassListener();
                 showToast('কম্পাস সেন্সর চালু হয়েছে');
               }
             }).catch(() => showToast('এই ডিভাইসে সেন্সর অনুমোদিত নয়'));
           } else if ('ondeviceorientation' in window) {
-            window.addEventListener('deviceorientation', handleCompassOrientation, true);
+            attachCompassListener();
             showToast('মোবাইল সেন্সর সক্রিয় (সমর্থিত হলে স্বয়ংক্রিয় ঘুরবে)');
           } else {
             showToast('ডেস্কটপে বড় কম্পাসের স্লাইডার ব্যবহার করুন');
@@ -10005,33 +10006,50 @@ ${h.bn}
     }
 
     // Always-on compass sensor for mobile / WebView environments
+    let compassSensorBound = false;
     if (typeof window !== 'undefined') {
       if ('ondeviceorientationabsolute' in window) {
+        compassSensorBound = true;
         window.addEventListener('deviceorientationabsolute', handleCompassOrientation, true);
       } else if ('ondeviceorientation' in window) {
+        compassSensorBound = true;
         window.addEventListener('deviceorientation', handleCompassOrientation, true);
       }
     }
 
-    function handleCompassOrientation(ev) {
-      const heading = ev.webkitCompassHeading !== undefined
-        ? ev.webkitCompassHeading
-        : (ev.alpha !== null ? (360 - ev.alpha) % 360 : null);
-      if (heading === null) return;
-      state.compassHeading = Math.round(heading);
-      if (state.activeTab === 'tools' && state.toolsSubTab === 'qibla') {
-        render();
-      } else if (state.activeTab === 'home') {
-        const dialEl = document.getElementById('home-qibla-dial');
-        const needleEl = document.getElementById('home-qibla-needle');
-        if (dialEl && needleEl) {
-          const { bearing } = computeQibla(getCity());
-          dialEl.setAttribute('transform', `rotate(${-state.compassHeading} 120 120)`);
-          dialEl.querySelectorAll('.qibla-cardinal-lbl').forEach(el => {
-            el.setAttribute('transform', `rotate(${state.compassHeading} ${el.dataset.cx} ${el.dataset.cy})`);
-          });
-          needleEl.setAttribute('transform', `rotate(${bearing - state.compassHeading} 120 120)`);
+    function updateQiblaDomLive(dialId, needleId, headingDeg, syncSlider = true) {
+      const dialEl = document.getElementById(dialId);
+      const needleEl = document.getElementById(needleId);
+      if (dialEl && needleEl) {
+        const { bearing } = computeQibla(getCity());
+        dialEl.setAttribute('transform', `rotate(${-headingDeg} 120 120)`);
+        dialEl.querySelectorAll('.qibla-cardinal-lbl').forEach(el => {
+          el.setAttribute('transform', `rotate(${headingDeg} ${el.dataset.cx} ${el.dataset.cy})`);
+        });
+        needleEl.setAttribute('transform', `rotate(${bearing - headingDeg} 120 120)`);
+      }
+      if (dialId === 'tools-qibla-dial') {
+        const hLbl = document.getElementById('tools-qibla-heading');
+        if (hLbl) hLbl.textContent = `${toBnNum(headingDeg)}°`;
+        if (syncSlider) {
+          const sl = document.getElementById('compass-slider');
+          if (sl && document.activeElement !== sl) sl.value = String(headingDeg);
         }
+      }
+    }
+
+    function handleCompassOrientation(ev) {
+      const heading = typeof ev.webkitCompassHeading === 'number' && Number.isFinite(ev.webkitCompassHeading)
+        ? ev.webkitCompassHeading
+        : (typeof ev.alpha === 'number' && Number.isFinite(ev.alpha) ? (360 - ev.alpha) % 360 : null);
+      if (heading === null) return;
+      const rounded = ((Math.round(heading) % 360) + 360) % 360;
+      if (rounded === state.compassHeading) return;
+      state.compassHeading = rounded;
+      if (state.activeTab === 'tools' && state.toolsSubTab === 'qibla') {
+        updateQiblaDomLive('tools-qibla-dial', 'tools-qibla-needle', rounded, true);
+      } else if (state.activeTab === 'home') {
+        updateQiblaDomLive('home-qibla-dial', 'home-qibla-needle', rounded, false);
       }
     }
 
