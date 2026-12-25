@@ -74,8 +74,8 @@
     .top-0 { top: 0; }
     .z-40 { z-index: 40; }
     .pb-2 { padding-bottom: 0.5rem; }
-    html, body { height: 100vh; height: 100dvh; overflow: hidden !important; margin: 0; padding: 0; }
-    #app-shell { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    html, body { height: 100vh; height: 100dvh; overflow: hidden !important; overflow: clip !important; margin: 0; padding: 0; }
+    #app-shell { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; overflow: clip; }
     #top-chrome { flex-shrink: 0; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
     #main-scroll { flex: 1 1 0%; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .surah-sticky-bar { position: sticky; top: 0; z-index: 30; }
@@ -8083,13 +8083,12 @@
                       const isCustom = String(item.id).startsWith('cam_');
                       return `
                         <div class="amal-sheet-row ${checked ? 'fard-row-done' : ''}">
-                          <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none">
-                            <input type="checkbox" data-amal-id="${item.id}" ${checked ? 'checked' : ''} class="sr-only" />
+                          <button type="button" role="checkbox" aria-checked="${checked ? 'true' : 'false'}" data-amal-id="${item.id}" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer select-none focus:outline-none">
                             <span class="amal-chk-circle ${checked ? 'is-done' : ''}" aria-hidden="true">
                               ${checked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
                             </span>
                             <span class="text-sm font-medium leading-snug ${checked ? 'text-[var(--foreground)] opacity-85' : 'text-[var(--foreground)]'}">${escapeHtml(item.bn)}</span>
-                          </label>
+                          </button>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-xs px-2 py-0.5 rounded-lg font-bold tabular-nums ${checked ? 'emerald-pill' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">+${toBnNum(item.pts)}</span>
                             ${isCustom ? `<button data-del-custom-amal="${item.id}" type="button" title="কাস্টম আমল মুছুন" aria-label="কাস্টম আমল মুছুন" class="w-7 h-7 rounded-lg bg-[var(--card)] hover:text-[var(--error)] text-[var(--muted-foreground)] inline-flex items-center justify-center cursor-pointer">${ico('trash','w-3.5 h-3.5')}</button>` : ''}
@@ -10808,11 +10807,12 @@ ${h.bn}
           render();
         });
       });
-      main.querySelectorAll('[data-amal-id]').forEach(chk => {
-        chk.addEventListener('change', e => {
+      main.querySelectorAll('[data-amal-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
           const dk = activeAmalDate();
+          const aid = btn.dataset.amalId;
           if (!state.amalLog[dk]) state.amalLog[dk] = {};
-          state.amalLog[dk][e.target.dataset.amalId] = e.target.checked;
+          state.amalLog[dk][aid] = !state.amalLog[dk][aid];
           persist();
           render();
         });
