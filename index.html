@@ -35,8 +35,38 @@
         var(--card) 100%
       );
     }
-    .tasbih-btn { transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1); user-select: none; -webkit-tap-highlight-color: transparent; }
+    .tasbih-btn { transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1); user-select: none; -webkit-tap-highlight-color: transparent; }
     .tasbih-btn:active { transform: scale(0.95); }
+    @keyframes tasbihTapPulse {
+      0% { transform: scale(1); }
+      32% { transform: scale(0.94); }
+      72% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    @keyframes tasbihRippleOut {
+      0% { transform: scale(0.9); opacity: 0.72; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes tasbihNumBump {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    .tasbih-tap-anim { animation: tasbihTapPulse 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tasbih-num-anim { animation: tasbihNumBump 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tasbih-ripple-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 2.5px solid var(--success);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--success) 45%, transparent);
+      pointer-events: none;
+      animation: tasbihRippleOut 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tasbih-ripple-ring.cycle-end {
+      border-width: 4px;
+      box-shadow: 0 0 28px color-mix(in srgb, var(--success) 75%, transparent);
+    }
     .nav-tab { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
     .nav-tab.active { background: var(--success); color: var(--primary-foreground); border-color: var(--success); }
     .card-hover { transition: border-color 0.15s ease; }
@@ -488,7 +518,7 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span data-i18n="tab_hadith">হাদিস</span>
         </button>
         <button data-mob-tab="tasbih" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
         </button>
         <button id="mobile-more-btn" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>আরও</span>
@@ -682,6 +712,8 @@
       repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
       volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
       volumeOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
+      volumeBan: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line x1="22" y1="2" x2="2" y2="22" stroke-width="2.3"/>',
+      rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
       phone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
       plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
       chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -5594,9 +5626,7 @@
       const tafsirObj = state.tafsirCache[key];
       const isActiveAyah = !showSurahBadge && state.activeAyahNo === a.no;
       const repCount = getAyahRepeatCount(a.surah.num, a.no);
-      const playProgressLabel = (isPlaying && state.playingRepeatTotal > 1)
-        ? `${state.isAudioPaused ? `${ico('pause','w-3 h-3')} বিরতি` : `${ico('volume','w-3 h-3')} চলছে`} ${toBnNum(state.playingRepeatCurrent)}/${toBnNum(state.playingRepeatTotal)}`
-        : (state.isAudioPaused ? `${ico('pause','w-3 h-3')} বিরতি` : `${ico('volume','w-3 h-3')} চলছে`);
+      const playProgressLabel = `${state.isAudioPaused ? ico('volumeBan','w-3.5 h-3.5') : ico('volume','w-3.5 h-3.5')}${(isPlaying && state.playingRepeatTotal > 1) ? `<span class="text-[10px] font-bold">${toBnNum(state.playingRepeatCurrent)}/${toBnNum(state.playingRepeatTotal)}</span>` : ''}`;
       return `
         <article id="ayah-card-${a.no}" class="ayah-anchor p-4 rounded-2xl bg-[var(--content)] border ${(isPlaying || isActiveAyah) ? 'border-[var(--success)] emerald-tint' : 'border-[var(--border)]'} space-y-2.5">
           <div class="ayah-header-bar">
@@ -5623,7 +5653,7 @@
                   ${isPlaying ? (state.isAudioPaused ? ico('play','w-3.5 h-3.5') : ico('pause','w-3.5 h-3.5')) : ico('play','w-3.5 h-3.5')}
                 </button>
               </div>
-              ${isPlaying ? `<span data-play-badge="${key}" class="shrink-0 whitespace-nowrap text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full emerald-pill font-semibold tabular-nums inline-flex items-center gap-0.5">${playProgressLabel}</span>` : ''}
+              ${isPlaying ? `<span data-play-badge="${key}" title="${state.isAudioPaused ? 'অডিও বিরতি' : 'অডিও চলছে'}" aria-label="${state.isAudioPaused ? 'অডিও বিরতি' : 'অডিও চলছে'}" class="shrink-0 whitespace-nowrap h-[28px] min-w-[28px] px-1.5 rounded-lg border tabular-nums inline-flex items-center justify-center gap-0.5 ${state.isAudioPaused ? 'warning-pill border-soft-warning' : 'emerald-pill border-soft-success'}">${playProgressLabel}</span>` : ''}
             </div>
             <div class="ayah-actions-row flex items-center gap-1 flex-wrap shrink-0">
               ${state.hifzMode ? `<button data-hifz-mem="${key}" type="button" class="text-xs px-2 py-1 rounded-lg border cursor-pointer font-semibold ${state.hifzMemorized[key] ? 'emerald-pill border-[var(--success)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="মুখস্থ হিসেবে চিহ্নিত করুন" aria-label="মুখস্থ">${state.hifzMemorized[key] ? '✓' : '○'}</button>` : ''}
@@ -7310,14 +7340,15 @@
 
             <!-- Interactive SVG Counter Button -->
             <button id="tasbih-tap" type="button" class="tasbih-btn relative w-52 h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
+              <span id="tasbih-ripple-host" class="pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
               <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="${radius}" fill="var(--content)" stroke="var(--border)" stroke-width="10" />
-                <circle cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
+                <circle id="tasbih-ring-progress" data-circ="${circumference.toFixed(1)}" cx="100" cy="100" r="${radius}" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round"
                   stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
-                  style="transition: stroke-dashoffset 0.15s ease" />
+                  style="transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1)" />
               </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="tasbih-count-num" class="text-5xl font-bold tabular-nums">${toBnNum(state.tasbihCount)}</span>
                 <span class="text-xs text-[var(--muted-foreground)] mt-1">
                   ${state.tasbihTarget > 0 ? `${t('target')}: ${toBnNum(state.tasbihTarget)}` : 'অসীম'}
                 </span>
@@ -7330,11 +7361,11 @@
             <div class="w-full grid grid-cols-3 gap-2 pt-1">
               <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                 <span class="text-xs text-[var(--muted-foreground)] block">${t('round')}</span>
-                <strong class="text-sm tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
+                <strong id="tasbih-rounds-val" class="text-sm tabular-nums">${toBnNum(state.tasbihRounds)}</strong>
               </div>
               <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                 <span class="text-xs text-[var(--muted-foreground)] block">${t('today_total')}</span>
-                <strong class="text-sm text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
+                <strong id="tasbih-today-val" class="text-sm text-[var(--success)] tabular-nums">${toBnNum(state.tasbihTodayTotal)}</strong>
               </div>
               <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col items-center justify-center">
                 <label class="text-xs text-[var(--muted-foreground)]" for="tasbih-target-sel">${t('target')}</label>
@@ -7346,11 +7377,11 @@
             </div>
 
             <div class="flex items-center gap-2 flex-wrap justify-center">
-              <button id="tasbih-sound-btn" class="text-xs px-3.5 py-2 rounded-xl border cursor-pointer ${state.tasbihSound ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">
-                ${state.tasbihSound ? ico('volume','w-3.5 h-3.5') : ico('volumeOff','w-3.5 h-3.5')} ${t('sound')}
+              <button id="tasbih-sound-btn" class="inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl border cursor-pointer ${state.tasbihSound ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">
+                ${state.tasbihSound ? ico('volume','w-3.5 h-3.5') : ico('volumeOff','w-3.5 h-3.5')}<span>${t('sound')}</span>
               </button>
-              <button id="tasbih-reset-btn" class="text-xs px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer font-semibold">
-                ↺ ${t('reset')}
+              <button id="tasbih-reset-btn" class="inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer font-semibold">
+                ${ico('rotateCcw','w-3.5 h-3.5')}<span>${t('reset')}</span>
               </button>
             </div>
 
@@ -7367,28 +7398,28 @@
               </div>
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs tabular-nums">
-                  <span>আজকের অগ্রগতি: <strong class="text-[var(--success)]">${toBnNum(stats.todayVal)}</strong> / ${toBnNum(dailyGoal)} বার</span>
-                  <span class="font-bold text-[var(--success)]">${toBnNum(goalPct)}%</span>
+                  <span>আজকের অগ্রগতি: <strong id="tasbih-goal-today" class="text-[var(--success)]">${toBnNum(stats.todayVal)}</strong> / ${toBnNum(dailyGoal)} বার</span>
+                  <span id="tasbih-goal-pct" class="font-bold text-[var(--success)]">${toBnNum(goalPct)}%</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
-                  <div class="h-full rounded-full bg-[var(--success)]" style="width:${goalPct}%;transition:width 0.25s ease;"></div>
+                  <div id="tasbih-goal-bar" class="h-full rounded-full bg-[var(--success)]" style="width:${goalPct}%;transition:width 0.25s ease;"></div>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-2 text-center">
                 <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                   <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('flame','w-3.5 h-3.5 text-[var(--warning)]')}<span>স্ট্রিক</span></span>
-                  <strong class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.streak)} দিন</strong>
+                  <strong id="tasbih-streak-val" class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.streak)} দিন</strong>
                 </div>
                 <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                   <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('calendar','w-3.5 h-3.5 text-[var(--success)]')}<span>৭ দিনে</span></span>
-                  <strong class="text-xs sm:text-sm text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong>
+                  <strong id="tasbih-week-val" class="text-xs sm:text-sm text-[var(--success)] tabular-nums">${toBnNum(stats.weekTotal)}</strong>
                 </div>
                 <div class="p-2 rounded-xl bg-[var(--content)] border border-[var(--border)]">
                   <span class="inline-flex items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]">${ico('trophy','w-3.5 h-3.5 text-[var(--warning)]')}<span>সর্বমোট</span></span>
-                  <strong class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.lifetime)}</strong>
+                  <strong id="tasbih-lifetime-val" class="text-xs sm:text-sm tabular-nums">${toBnNum(stats.lifetime)}</strong>
                 </div>
               </div>
-              <div class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 74px;">
+              <div id="tasbih-7day-chart" class="grid grid-cols-7 gap-1.5 items-end pt-1" style="height: 74px;">
                 ${stats.last7.map(d => {
                   const hPct = d.val > 0 ? Math.max(14, Math.round((d.val / stats.maxVal) * 100)) : 6;
                   return `
@@ -9738,6 +9769,71 @@
       syncChromeHeight();
     }
 
+    function updateTasbihDomLive(cycleEnd) {
+      const tapBtn = document.getElementById('tasbih-tap');
+      if (!tapBtn) { render(); return; }
+      const radius = 86;
+      const circumference = 2 * Math.PI * radius;
+      const pct = state.tasbihTarget > 0 ? Math.min(1, state.tasbihCount / state.tasbihTarget) : ((state.tasbihCount % 33) / 33);
+      const offset = circumference * (1 - pct);
+
+      const ringEl = document.getElementById('tasbih-ring-progress');
+      if (ringEl) ringEl.setAttribute('stroke-dashoffset', offset.toFixed(1));
+      const cntEl = document.getElementById('tasbih-count-num');
+      if (cntEl) {
+        cntEl.textContent = toBnNum(state.tasbihCount);
+        cntEl.classList.remove('tasbih-num-anim');
+        void cntEl.offsetWidth;
+        cntEl.classList.add('tasbih-num-anim');
+      }
+
+      // Smooth button-only tactile pulse & expanding emerald ripple ring
+      tapBtn.classList.remove('tasbih-tap-anim');
+      void tapBtn.offsetWidth;
+      tapBtn.classList.add('tasbih-tap-anim');
+      const rippleHost = document.getElementById('tasbih-ripple-host');
+      if (rippleHost) {
+        const ring = document.createElement('span');
+        ring.className = 'tasbih-ripple-ring' + (cycleEnd ? ' cycle-end' : '');
+        rippleHost.appendChild(ring);
+        setTimeout(() => ring.remove(), 460);
+      }
+
+      const roundsEl = document.getElementById('tasbih-rounds-val');
+      if (roundsEl) roundsEl.textContent = toBnNum(state.tasbihRounds);
+      const todayEl = document.getElementById('tasbih-today-val');
+      if (todayEl) todayEl.textContent = toBnNum(state.tasbihTodayTotal);
+
+      const stats = getTasbihStats();
+      const dailyGoal = state.tasbihDailyGoal || 300;
+      const goalPct = Math.min(100, Math.round((stats.todayVal / dailyGoal) * 100));
+      const gToday = document.getElementById('tasbih-goal-today');
+      if (gToday) gToday.textContent = toBnNum(stats.todayVal);
+      const gPct = document.getElementById('tasbih-goal-pct');
+      if (gPct) gPct.textContent = `${toBnNum(goalPct)}%`;
+      const gBar = document.getElementById('tasbih-goal-bar');
+      if (gBar) gBar.style.width = `${goalPct}%`;
+      const stEl = document.getElementById('tasbih-streak-val');
+      if (stEl) stEl.textContent = `${toBnNum(stats.streak)} দিন`;
+      const wkEl = document.getElementById('tasbih-week-val');
+      if (wkEl) wkEl.textContent = toBnNum(stats.weekTotal);
+      const ltEl = document.getElementById('tasbih-lifetime-val');
+      if (ltEl) ltEl.textContent = toBnNum(stats.lifetime);
+      const chartEl = document.getElementById('tasbih-7day-chart');
+      if (chartEl) {
+        chartEl.innerHTML = stats.last7.map(d => {
+          const hPct = d.val > 0 ? Math.max(14, Math.round((d.val / stats.maxVal) * 100)) : 6;
+          return `
+            <div class="flex flex-col items-center justify-end h-full gap-1" title="${d.label}: ${toBnNum(d.val)} বার">
+              <span class="text-[10px] tabular-nums text-[var(--muted-foreground)]">${d.val > 0 ? toBnNum(d.val) : ''}</span>
+              <div class="w-full max-w-[26px] rounded-t-md ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'emerald-pill border border-[var(--success)]') : 'bg-[var(--content)] border border-[var(--border)]'}" style="height:${hPct}%;min-height:4px;"></div>
+              <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
     function incrementTasbih() {
       state.tasbihCount += 1;
       state.tasbihTodayTotal += 1;
@@ -9758,7 +9854,7 @@
         try { navigator.vibrate(cycleEnd ? [30, 40, 30] : 12); } catch {}
       }
       persist();
-      render();
+      updateTasbihDomLive(cycleEnd);
     }
 
     function updateZakatSummaryLive() {
@@ -10095,9 +10191,7 @@
         }
         const badge = main.querySelector(`[data-play-badge="${key}"]`);
         if (badge) {
-          badge.innerHTML = n > 1
-            ? `${state.isAudioPaused ? `${ico('pause','w-3 h-3')} বিরতি` : `${ico('volume','w-3 h-3')} চলছে`} ${toBnNum(state.playingRepeatCurrent)}/${toBnNum(n)}`
-            : (state.isAudioPaused ? `${ico('pause','w-3 h-3')} বিরতি` : `${ico('volume','w-3 h-3')} চলছে`);
+          badge.innerHTML = `${state.isAudioPaused ? ico('volumeBan','w-3.5 h-3.5') : ico('volume','w-3.5 h-3.5')}${n > 1 ? `<span class="text-[10px] font-bold">${toBnNum(state.playingRepeatCurrent)}/${toBnNum(n)}</span>` : ''}`;
         }
       }
       main.querySelectorAll('[data-rep-input]').forEach(inp => {
