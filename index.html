@@ -3159,29 +3159,16 @@
       }
       const hFmtTk = n => `৳ ${toBnNum(Math.round(Number(n) || 0).toLocaleString('en-IN'))}`;
 
-      // Home Tasbih Statistics summary with matching circular SVG ring
+      // Home Tasbih & Amal Progress ring percentages
       const hTasbihStats = getTasbihStats();
       const hTasbihGoal = state.tasbihDailyGoal || 300;
       const hTasbihPct = Math.min(100, Math.round((hTasbihStats.todayVal / Math.max(hTasbihGoal, 1)) * 100));
-      const hRingC = 2 * Math.PI * 24;
+      const hRingC = 2 * Math.PI * 32;
       const hTasbihRingOff = hRingC * (1 - hTasbihPct / 100);
 
-      // Home Amal Tracker Progress summary
       const hAmalSum = getAmalDaySummary(todayKey());
-      const hAmalTotalPts = hAmalSum.totalPts;
-      const hAmalEarnedPts = hAmalSum.earnedPts;
       const hAmalPct = hAmalSum.pct;
-      const hAmalDoneCnt = hAmalSum.doneCnt;
-      const hAmalTotalCnt = hAmalSum.totalCnt;
       const hAmalRingOff = hRingC * (1 - hAmalPct / 100);
-      const hAmalLast7 = [];
-      const hAmalDayNamesBn = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
-      for (let bi = 6; bi >= 0; bi--) {
-        const bk = dateKeyOffset(bi);
-        const bd = parseDateKeyLocal(bk);
-        const bSum = getAmalDaySummary(bk);
-        hAmalLast7.push({ label: bi === 0 ? 'আজ' : hAmalDayNamesBn[bd.getDay()], pct: bSum.pct, isToday: bi === 0 });
-      }
 
       const companion = getHomeCompanionSuggestion(times.cityDate);
       const homeLastSurah = QURAN_DATA.length ? QURAN_DATA.find(s => s.num === state.lastReadSurah) : null;
@@ -3344,87 +3331,40 @@
 
               <div class="home-sec-label"><span>দৈনিক তাসবিহ ও আমল অগ্রগতি</span></div>
 
-              <!-- 5. Matching Spiritual Infographic Cards: Tasbih + Amal -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <!-- Tasbih Infographic Card -->
-                <button id="home-tasbih-stats" data-jump="tasbih" type="button" title="তাসবিহ সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card text-left p-3.5 space-y-3 cursor-pointer flex flex-col justify-between">
-                  <div class="space-y-3 w-full">
-                    <div class="flex items-center justify-between gap-2">
-                      <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('chart','w-4 h-4 text-[var(--success)]')}<span>তাসবিহ পরিসংখ্যান</span></h2>
-                      <span class="text-xs font-semibold text-[var(--success)]">তাসবিহ →</span>
+              <!-- 5. Unified Single Block with Two Clickable Circular Progress Sub-Blocks: Tasbih + Amal -->
+              <section id="home-daily-progress-card" class="infog-card p-2.5">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <!-- Tasbih Sub-Block -->
+                  <button id="home-tasbih-stats" data-jump="tasbih" type="button" title="তাসবিহ সেকশনে যেতে ক্লিক করুন" class="card-hover rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-colors">
+                    <span class="text-sm font-bold inline-flex items-center gap-1.5 text-[var(--foreground)]">
+                      <svg class="w-4 h-4 text-[var(--success)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none"/><circle cx="12" cy="3.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="17.8" cy="6.2" r="1.65" fill="currentColor" stroke="none"/><circle cx="20.2" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="17.8" cy="17.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="20.2" r="1.65" fill="currentColor" stroke="none"/><circle cx="6.2" cy="17.8" r="1.65" fill="currentColor" stroke="none"/><circle cx="3.8" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="6.2" cy="6.2" r="1.65" fill="currentColor" stroke="none"/></svg>
+                      <span>তাসবিহ</span>
+                    </span>
+                    <div class="relative w-20 h-20 shrink-0">
+                      <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90" aria-hidden="true">
+                        <circle cx="40" cy="40" r="32" fill="none" stroke="var(--card)" stroke-width="6.5"/>
+                        <circle cx="40" cy="40" r="32" fill="none" stroke="var(--success)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hTasbihRingOff.toFixed(1)}"/>
+                      </svg>
+                      <span class="absolute inset-0 flex items-center justify-center text-base font-extrabold tabular-nums text-[var(--success)]">${toBnNum(hTasbihPct)}%</span>
                     </div>
-                    <div class="flex items-center gap-3">
-                      <div class="relative w-14 h-14 shrink-0">
-                        <svg viewBox="0 0 60 60" class="w-full h-full -rotate-90" aria-hidden="true">
-                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--content)" stroke-width="5.5"/>
-                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hTasbihRingOff.toFixed(1)}"/>
-                        </svg>
-                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold tabular-nums text-[var(--success)]">${toBnNum(hTasbihPct)}%</span>
-                      </div>
-                      <div class="flex-1 min-w-0 space-y-1">
-                        <p class="text-sm font-bold tabular-nums">${toBnNum(hTasbihStats.todayVal)} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${toBnNum(hTasbihGoal)} বার</span></p>
-                        <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-1">
-                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">স্ট্রিক</span><strong class="text-[11px] font-bold tabular-nums">${toBnNum(hTasbihStats.streak)} দি.</strong></div>
-                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">৭ দিনে</span><strong class="text-[11px] font-bold text-[var(--success)] tabular-nums">${toBnNum(hTasbihStats.weekTotal)}</strong></div>
-                          <div><span class="block text-[9px] text-[var(--muted-foreground)]">সর্বমোট</span><strong class="text-[11px] font-bold tabular-nums">${toBnNum(hTasbihStats.lifetime)}</strong></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Clean Borderless 7-Day Infographic Bars -->
-                  <div class="grid grid-cols-7 gap-1.5 pt-2.5 border-t border-[var(--border)] items-end w-full">
-                    ${hTasbihStats.last7.map(d => {
-                      const barH = d.val > 0 ? Math.max(18, Math.round((d.val / hTasbihStats.maxVal) * 100)) : 8;
-                      return `
-                        <div class="flex flex-col items-center gap-1">
-                          <div class="w-full h-9 flex items-end justify-center border-b border-[var(--border)] pb-0.5">
-                            <div class="w-2.5 rounded-t-full transition-all ${d.val > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${barH}%;"></div>
-                          </div>
-                          <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                </button>
+                  </button>
 
-                <!-- Amal Infographic Card -->
-                <button id="home-amal-progress" data-jump="amal" type="button" title="আমল ট্র্যাকার সেকশনে যেতে ক্লিক করুন" class="card-hover infog-card text-left p-3.5 space-y-3 cursor-pointer flex flex-col justify-between">
-                  <div class="space-y-3 w-full">
-                    <div class="flex items-center justify-between gap-2">
-                      <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('checkCircle','w-4 h-4 text-[var(--success)]')}<span>${t('amal_progress')}</span></h2>
-                      <span class="text-xs font-semibold text-[var(--success)]">আমল →</span>
+                  <!-- Amal Sub-Block -->
+                  <button id="home-amal-progress" data-jump="amal" type="button" title="আমল ট্র্যাকার সেকশনে যেতে ক্লিক করুন" class="card-hover rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-colors">
+                    <span class="text-sm font-bold inline-flex items-center gap-1.5 text-[var(--foreground)]">
+                      ${ico('checkCircle','w-4 h-4 text-[var(--success)]')}
+                      <span>আমল</span>
+                    </span>
+                    <div class="relative w-20 h-20 shrink-0">
+                      <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90" aria-hidden="true">
+                        <circle cx="40" cy="40" r="32" fill="none" stroke="var(--card)" stroke-width="6.5"/>
+                        <circle cx="40" cy="40" r="32" fill="none" stroke="var(--success)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hAmalRingOff.toFixed(1)}"/>
+                      </svg>
+                      <span class="absolute inset-0 flex items-center justify-center text-base font-extrabold tabular-nums text-[var(--success)]">${toBnNum(hAmalPct)}%</span>
                     </div>
-                    <div class="flex items-center gap-3">
-                      <div class="relative w-14 h-14 shrink-0">
-                        <svg viewBox="0 0 60 60" class="w-full h-full -rotate-90" aria-hidden="true">
-                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--content)" stroke-width="5.5"/>
-                          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${hRingC.toFixed(1)}" stroke-dashoffset="${hAmalRingOff.toFixed(1)}"/>
-                        </svg>
-                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold tabular-nums text-[var(--success)]">${toBnNum(hAmalPct)}%</span>
-                      </div>
-                      <div class="flex-1 min-w-0 space-y-0.5">
-                        <p class="text-sm font-bold tabular-nums">${toBnNum(hAmalDoneCnt)} / ${toBnNum(hAmalTotalCnt)}টি আমল</p>
-                        <p class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${toBnNum(hAmalEarnedPts)} / ${toBnNum(hAmalTotalPts)} পয়েন্ট অর্জিত</p>
-                        <p class="text-[11px] font-medium ${hAmalPct >= 75 ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${hAmalPct >= 80 ? 'মাশাআল্লাহ, চমৎকার অগ্রগতি!' : (hAmalPct > 0 ? 'আজকের আমল চলমান' : 'আজকের আমল শুরু করুন')}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Matching Clean Borderless 7-Day Infographic Bars -->
-                  <div class="grid grid-cols-7 gap-1.5 pt-2.5 border-t border-[var(--border)] items-end w-full">
-                    ${hAmalLast7.map(d => {
-                      const barH = d.pct > 0 ? Math.max(18, d.pct) : 8;
-                      return `
-                        <div class="flex flex-col items-center gap-1">
-                          <div class="w-full h-9 flex items-end justify-center border-b border-[var(--border)] pb-0.5">
-                            <div class="w-2.5 rounded-t-full transition-all ${d.pct > 0 ? (d.isToday ? 'bg-[var(--success)]' : 'bar-soft') : 'bg-[var(--content)]'}" style="height:${barH}%;"></div>
-                          </div>
-                          <span class="text-[10px] ${d.isToday ? 'font-bold text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.label}</span>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                </button>
-              </div>
+                  </button>
+                </div>
+              </section>
             </div>
 
             <!-- Right Column: Milestones & Daily Inspiration -->
