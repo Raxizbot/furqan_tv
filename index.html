@@ -1260,14 +1260,14 @@
 
     const BN_GREG_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
     const ISLAMIC_EVENTS_DEF = [
-      { id: 'shab_barat', m: 8,  d: 15, icon: 'sparkle',  bn: 'মধ্য শাবান (শবে বরাত)',       hijriLbl: '১৫ শাবান' },
-      { id: 'ramadan',    m: 9,  d: 1,  icon: 'moon',     bn: 'পবিত্র রমজান শুরু',           hijriLbl: '১ রমজান' },
-      { id: 'qadr',       m: 9,  d: 27, icon: 'sparkle',  bn: 'লাইলাতুল কদর (সম্ভাব্য)',     hijriLbl: '২৭ রমজান' },
-      { id: 'eid_fitr',   m: 10, d: 1,  icon: 'sun',      bn: 'পবিত্র ঈদুল ফিতর',           hijriLbl: '১ শাওয়াল' },
-      { id: 'arafah',     m: 12, d: 9,  icon: 'kaaba',    bn: 'পবিত্র আরাফার দিন',          hijriLbl: '৯ জিলহজ' },
-      { id: 'eid_adha',   m: 12, d: 10, icon: 'kaaba',    bn: 'পবিত্র ঈদুল আজহা',           hijriLbl: '১০ জিলহজ' },
-      { id: 'hijri_ny',   m: 1,  d: 1,  icon: 'calendar', bn: 'হিজরি নববর্ষ',               hijriLbl: '১ মুহাররম' },
-      { id: 'ashura',     m: 1,  d: 10, icon: 'moon',     bn: 'পবিত্র আশুরা',               hijriLbl: '১০ মুহাররম' }
+      { id: 'shab_barat', m: 8,  d: 15, icon: 'sparkle',  bn: 'মধ্য শাবান (শবে বরাত)',       shortBn: 'শবে বরাত',         hijriLbl: '১৫ শাবান' },
+      { id: 'ramadan',    m: 9,  d: 1,  icon: 'moon',     bn: 'পবিত্র রমজান শুরু',           shortBn: 'পবিত্র রমজান শুরু', hijriLbl: '১ রমজান' },
+      { id: 'qadr',       m: 9,  d: 27, icon: 'sparkle',  bn: 'লাইলাতুল কদর (সম্ভাব্য)',     shortBn: 'লাইলাতুল কদর',      hijriLbl: '২৭ রমজান' },
+      { id: 'eid_fitr',   m: 10, d: 1,  icon: 'sun',      bn: 'পবিত্র ঈদুল ফিতর',           shortBn: 'পবিত্র ঈদুল ফিতর',  hijriLbl: '১ শাওয়াল' },
+      { id: 'arafah',     m: 12, d: 9,  icon: 'kaaba',    bn: 'পবিত্র আরাফার দিন',          shortBn: 'পবিত্র আরাফার দিন', hijriLbl: '৯ জিলহজ' },
+      { id: 'eid_adha',   m: 12, d: 10, icon: 'kaaba',    bn: 'পবিত্র ঈদুল আজহা',           shortBn: 'পবিত্র ঈদুল আজহা',  hijriLbl: '১০ জিলহজ' },
+      { id: 'hijri_ny',   m: 1,  d: 1,  icon: 'calendar', bn: 'হিজরি নববর্ষ',               shortBn: 'হিজরি নববর্ষ',      hijriLbl: '১ মুহাররম' },
+      { id: 'ashura',     m: 1,  d: 10, icon: 'moon',     bn: 'পবিত্র আশুরা',               shortBn: 'পবিত্র আশুরা',      hijriLbl: '১০ মুহাররম' }
     ];
 
     function getHijriParts(dateObj) {
@@ -3371,7 +3371,7 @@
             <div class="lg:col-span-5 space-y-3">
               <div class="home-sec-label"><span>আসন্ন ইসলামী দিবস ও অনুপ্রেরণা</span></div>
 
-              <!-- 6. Ramadan & Islamic Milestones Compact Infographic (Dates & Footnote live in Hijri Calendar) -->
+              <!-- 6. Clickable Ramadan & Islamic Milestones Compact Card (-> Hijri Calendar) -->
               ${(() => {
                 const evData = getUpcomingIslamicEvents();
                 const ram = evData.ramadan;
@@ -3382,17 +3382,17 @@
                       badgeSub: evData.eidFitr ? 'দিন বাকি' : 'রমজান'
                     }
                   : (ram ? {
-                      title: ram.bn,
+                      title: ram.shortBn || ram.bn,
                       badgeVal: ram.daysLeft === 0 ? 'আজ' : toBnNum(ram.daysLeft),
                       badgeSub: ram.daysLeft === 0 ? 'শুরু' : 'দিন বাকি'
                     } : null);
                 const otherEvents = evData.list.filter(x => x.id !== 'ramadan').slice(0, 4);
                 const fmtDays = d => d === 0 ? 'আজ' : (d === 1 ? 'আগামীকাল' : `${toBnNum(d)} দিন`);
                 return `
-                  <section id="home-islamic-countdown" class="infog-card p-3 space-y-2.5">
+                  <button id="home-islamic-countdown" data-jump="calendar" type="button" title="হিজরি ক্যালেন্ডারে যেতে ক্লিক করুন" class="card-hover infog-card w-full text-left p-3 space-y-2.5 cursor-pointer block">
                     <div class="flex items-center justify-between gap-2">
                       <h2 class="text-sm font-bold flex items-center gap-1.5 min-w-0">${ico('moon','w-4 h-4 text-[var(--success)] shrink-0')}<span class="truncate">রমজান ও ইসলামী দিবস</span></h2>
-                      <span class="text-xs text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">${getHijriDateString(times.cityDate)}</span>
+                      <span class="text-[var(--success)] shrink-0 inline-flex items-center">${ico('arrowRight','w-4 h-4')}</span>
                     </div>
                     ${featured ? `
                       <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
@@ -3405,44 +3405,41 @@
                     ` : ''}
                     <div class="grid grid-cols-2 gap-1.5">
                       ${otherEvents.map(ev => `
-                        <div class="p-2.5 rounded-xl bg-[var(--content)] flex flex-col justify-between gap-1.5">
-                          <div class="flex items-start gap-1.5">
-                            <span class="text-[var(--success)] shrink-0 mt-0.5">${ico(ev.icon,'w-4 h-4')}</span>
-                            <p class="text-sm font-bold leading-snug text-[var(--foreground)]">${ev.bn}</p>
+                        <div class="p-2.5 rounded-xl bg-[var(--content)] flex flex-col items-center justify-between gap-1.5 text-center">
+                          <div class="flex items-center justify-center gap-1.5 w-full">
+                            <span class="text-[var(--success)] shrink-0">${ico(ev.icon,'w-4 h-4')}</span>
+                            <p class="text-sm font-bold leading-snug text-[var(--foreground)]">${ev.shortBn || ev.bn}</p>
                           </div>
-                          <p class="text-lg font-extrabold text-[var(--success)] tabular-nums leading-tight pl-5">${fmtDays(ev.daysLeft)}</p>
+                          <p class="text-lg font-extrabold text-[var(--success)] tabular-nums leading-tight text-center w-full">${fmtDays(ev.daysLeft)}</p>
                         </div>
                       `).join('')}
                     </div>
-                  </section>
+                  </button>
                 `;
               })()}
 
-              <!-- 7. Daily Ayah (Complete Arabic + Bangla Translation + Direct Link) -->
+              <!-- 7. Daily Ayah (Bangla Translation + Top/Bottom Dividers + Arrow-Only Link) -->
               <section id="home-daily-ayah-card" class="infog-card infog-quote-emerald p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-sm font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
-                  <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailySurah.nameBn} • আয়াত ${toBnNum(dailyAyah.no || 1)}</span>
+                <div class="pb-2 border-b border-[var(--border)] flex items-center justify-between gap-2 flex-nowrap">
+                  <span class="text-sm font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
+                  <span id="home-ayah-ref" class="text-sm font-medium text-[var(--muted-foreground)] truncate text-right">${dailySurah.nameBn} : ${toBnNum(dailyAyah.no || 1)}</span>
                 </div>
-                <p class="arabic-text text-[24px] text-right pt-0.5">${dailyAyah.ar}</p>
-                <p class="text-sm leading-relaxed text-[var(--foreground)] pt-1">${dailyAyah.bn}</p>
-                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
-                  <span class="text-sm text-[var(--muted-foreground)] truncate">${dailySurah.nameBn} • আয়াত ${toBnNum(dailyAyah.no || 1)}</span>
-                  <button data-home-resume-quran="${dailySurah.num}:${dailyAyah.no || 1}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg emerald-pill text-sm font-bold cursor-pointer shrink-0 hover:opacity-90 transition-opacity"><span>মূল আয়াতে যান</span>${ico('arrowRight','w-3.5 h-3.5')}</button>
+                <p id="home-ayah-body" class="text-sm leading-relaxed text-[var(--foreground)]">${dailyAyah.bn}</p>
+                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-end">
+                  <button data-home-resume-quran="${dailySurah.num}:${dailyAyah.no || 1}" type="button" title="মূল আয়াতে যান" aria-label="মূল আয়াতে যান" class="w-9 h-8 rounded-lg emerald-pill inline-flex items-center justify-center cursor-pointer shrink-0 hover:opacity-90 transition-opacity">${ico('arrowRight','w-4 h-4')}</button>
                 </div>
               </section>
 
-              <!-- 8. Daily Hadith (Arabic + Spacing + Complete Bangla + Direct Link) -->
+              <!-- 8. Daily Hadith (Bangla Translation + Top/Bottom Dividers + Narrator & Arrow-Only Link) -->
               <section id="home-daily-hadith-card" class="infog-card infog-quote-amber p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-sm font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('scroll','w-3.5 h-3.5')}<span>${t('daily_hadith')}</span></span>
-                  <span class="text-sm font-medium text-[var(--muted-foreground)]">${dailyHadith.ref}</span>
+                <div class="pb-2 border-b border-[var(--border)] flex items-center justify-between gap-2 flex-nowrap">
+                  <span class="text-sm font-bold warning-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0">${ico('scroll','w-3.5 h-3.5')}<span>${t('daily_hadith')}</span></span>
+                  <span id="home-hadith-ref" class="text-sm font-medium text-[var(--muted-foreground)] truncate text-right">${dailyHadith.ref}</span>
                 </div>
-                ${dailyHadith.ar ? `<p id="home-hadith-ar" class="arabic-text text-[22px] sm:text-[24px] text-right pt-0.5 pb-2 border-b border-[var(--border)]">${String(dailyHadith.ar).replace(/<br\s*\/?>/gi, ' ')}</p>` : ''}
-                <p id="home-hadith-body" class="text-sm leading-relaxed text-[var(--foreground)] pt-1">${dailyHadith.bn}</p>
-                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-sm text-[var(--muted-foreground)]">— ${dailyHadith.narrator}</span>
-                  <button data-home-open-hadith="${dailyHadith.book}:${dailyHadith.chapter || 0}:${dailyHadith.id}" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg warning-pill text-[var(--warning)] text-sm font-bold cursor-pointer shrink-0 hover:opacity-90 transition-opacity"><span>মূল হাদিসে যান</span>${ico('arrowRight','w-3.5 h-3.5')}</button>
+                <p id="home-hadith-body" class="text-sm leading-relaxed text-[var(--foreground)]">${dailyHadith.bn}</p>
+                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                  <span class="text-sm text-[var(--muted-foreground)] truncate">— ${dailyHadith.narrator}</span>
+                  <button data-home-open-hadith="${dailyHadith.book}:${dailyHadith.chapter || 0}:${dailyHadith.id}" type="button" title="মূল হাদিসে যান" aria-label="মূল হাদিসে যান" class="w-9 h-8 rounded-lg warning-pill text-[var(--warning)] inline-flex items-center justify-center cursor-pointer shrink-0 hover:opacity-90 transition-opacity">${ico('arrowRight','w-4 h-4')}</button>
                 </div>
               </section>
             </div>
