@@ -51,7 +51,7 @@
     #top-chrome { flex-shrink: 0; z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
     #main-scroll { flex: 1 1 0%; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .surah-sticky-bar { position: sticky; top: 0; z-index: 30; }
-    .ayah-rail-sticky { position: sticky; top: 64px; max-height: calc(100dvh - 210px); }
+    .ayah-rail-sticky { position: sticky; top: 64px; max-height: calc(100dvh - 150px); }
     .ayah-anchor { scroll-margin-top: 72px; }
     .ayah-rail-btn { transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease; }
     .ayah-rail-btn:active { transform: scale(0.94); }
@@ -164,7 +164,7 @@
       background: var(--card);
       border-top: 1px solid var(--border);
     }
-    .mob-nav-btn.active { color: var(--success); }
+    .mob-nav-btn.active { color: var(--success); background: color-mix(in srgb, var(--success) 13%, transparent); font-weight: 700; }
     .home-sec-label {
       display: flex;
       align-items: center;
@@ -267,43 +267,6 @@
       </div>
     </header>
 
-    <div class="relative flex items-center gap-1">
-      <button id="nav-scroll-left" type="button" aria-label="বামে স্লাইড করুন" title="বামে স্লাইড করুন" class="hidden shrink-0 w-7 h-8 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] text-[var(--foreground)] items-center justify-center cursor-pointer shadow-sm">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <nav id="main-nav" aria-label="প্রধান মেনু" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 select-none" style="touch-action:pan-x;-webkit-overflow-scrolling:touch;">
-      <button data-tab="quran" class="nav-tab active shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="tab_quran">কুরআন</span>
-      </button>
-      <button data-tab="home" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21v-7a6 6 0 0 1 12 0v7"/><path d="M12 3v3"/><path d="M10.5 6.5c.8-.9 2.2-.9 3 0"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M3 21v-8l1-2 1 2v8"/><path d="M19 21v-8l1-2 1 2v8"/></svg><span data-i18n="tab_home">হোম</span>
-      </button>
-      <button data-tab="dua" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21H7a4 4 0 0 1-4-4v-5a2 2 0 0 1 4 0v2"/><path d="M13 21h4a4 4 0 0 0 4-4v-5a2 2 0 0 0-4 0v2"/><path d="M7 12V7a2 2 0 0 1 4 0v8"/><path d="M17 12V7a2 2 0 0 0-4 0v8"/></svg><span data-i18n="tab_dua">দু'আ</span>
-      </button>
-      <button data-tab="sunnah" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3l.7 1.8L21.5 5.5l-1.8.7L19 8l-.7-1.8-1.8-.7 1.8-.7L19 3z"/></svg><span data-i18n="tab_sunnah">সুন্নাহ</span>
-      </button>
-      <button data-tab="hadith" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M10 8h5"/><path d="M10 12h5"/></svg><span data-i18n="tab_hadith">হাদিস</span>
-      </button>
-      <button data-tab="tasbih" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="17.5" cy="7.5" r="1.8"/><circle cx="19.5" cy="13" r="1.8"/><circle cx="16.5" cy="18.2" r="1.8"/><circle cx="12" cy="19.8" r="1.8"/><circle cx="7.5" cy="18.2" r="1.8"/><circle cx="4.5" cy="13" r="1.8"/><circle cx="6.5" cy="7.5" r="1.8"/></svg><span data-i18n="tab_tasbih">তাসবিহ</span>
-      </button>
-      <button data-tab="amal" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="tab_amal">আমল</span>
-      </button>
-      <button data-tab="tools" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span data-i18n="tab_tools">টুলস</span>
-      </button>
-      <button data-tab="games" class="nav-tab shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
-        <svg class="inline-block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg><span data-i18n="tab_games">গেম</span>
-      </button>
-      </nav>
-      <button id="nav-scroll-right" type="button" aria-label="ডানে স্লাইড করুন" title="ডানে স্লাইড করুন" class="hidden shrink-0 w-7 h-8 rounded-xl border border-[var(--success)]/70 emerald-pill items-center justify-center cursor-pointer shadow-sm">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
       </div>
     </div>
     <div id="main-scroll">
@@ -311,22 +274,24 @@
         <main id="main-content" class="min-w-0"></main>
       </div>
     </div>
-    <nav id="mobile-bottom-nav" aria-label="মোবাইল নিচের মেনু" class="flex md:hidden items-center justify-around px-1 py-1.5 shadow-lg">
-      <button data-mob-tab="home" type="button" class="mob-nav-btn flex-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--muted-foreground)] cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21v-7a6 6 0 0 1 12 0v7"/><path d="M12 3v3"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>হোম</span>
-      </button>
-      <button data-mob-tab="quran" type="button" class="mob-nav-btn flex-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--muted-foreground)] cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>কুরআন</span>
-      </button>
-      <button data-mob-tab="hadith" type="button" class="mob-nav-btn flex-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--muted-foreground)] cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span>হাদিস</span>
-      </button>
-      <button data-mob-tab="amal" type="button" class="mob-nav-btn flex-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--muted-foreground)] cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>আমল</span>
-      </button>
-      <button id="mobile-more-btn" type="button" class="mob-nav-btn flex-1 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--muted-foreground)] cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>আরও</span>
-      </button>
+    <nav id="mobile-bottom-nav" aria-label="প্রধান নিচের মেনু" class="flex items-center justify-center px-2 py-1.5 shadow-lg">
+      <div class="w-full max-w-5xl flex items-center justify-around gap-1">
+        <button data-mob-tab="home" type="button" class="mob-nav-btn active flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21v-7a6 6 0 0 1 12 0v7"/><path d="M12 3v3"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span data-i18n="tab_home">হোম</span>
+        </button>
+        <button data-mob-tab="quran" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="tab_quran">কুরআন</span>
+        </button>
+        <button data-mob-tab="hadith" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg><span data-i18n="tab_hadith">হাদিস</span>
+        </button>
+        <button data-mob-tab="amal" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="tab_amal">আমল</span>
+        </button>
+        <button id="mobile-more-btn" type="button" class="mob-nav-btn flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>আরও</span>
+        </button>
+      </div>
     </nav>
     <div id="hl-popover" role="dialog" aria-label="টেক্সট হাইলাইট অপশন"></div>
     <div id="bm-cat-modal" role="dialog" aria-modal="true" aria-label="বুকমার্ক ক্যাটাগরি নির্বাচন" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.58);backdrop-filter:blur(3px);"></div>
@@ -337,8 +302,8 @@
     <div id="quit-sos-modal" role="dialog" aria-modal="true" aria-label="ইচ্ছা দমন সহায়তা" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
     <div id="mobile-more-modal" role="dialog" aria-modal="true" aria-label="সকল সেকশন" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4" style="background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);"></div>
     <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="পুরো অ্যাপে খুঁজুন" class="hidden fixed inset-0 z-50 flex items-start justify-center p-3 sm:pt-16" style="background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);"></div>
-    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-16 md:bottom-5 right-4 z-40 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[var(--card)] border border-[var(--success)] text-xs font-bold text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg><span>উপরে</span></button>
-    <div id="toast" class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <button id="scroll-top-btn" type="button" aria-label="উপরে যান" title="উপরে যান" class="fixed bottom-20 right-4 z-40 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[var(--card)] border border-[var(--success)] text-xs font-bold text-[var(--success)] shadow-lg cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg><span>উপরে</span></button>
+    <div id="toast" class="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
   </div>
   <script src="./data/quran.js"></script>
 <script src="./data/quran_extra.js"></script>
@@ -2183,7 +2148,7 @@
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
       mazhab: saved.mazhab || 'hanafi',
-      activeTab: 'quran',
+      activeTab: 'home',
       // Quran state (Master-Detail: 'list' menu -> 'detail' Surah reader)
       quranView: 'list',
       selectedSurahNum: saved.lastReadSurah || 1,
@@ -8321,10 +8286,21 @@
               </button>
             `).join('')}
           </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
+            <button id="mob-more-search" type="button" class="py-2 px-3 rounded-xl emerald-tint border border-[var(--success)]/50 text-xs font-bold text-[var(--success)] flex items-center justify-center gap-1.5 cursor-pointer">${ico('search','w-3.5 h-3.5')}<span>পুরো অ্যাপে খুঁজুন</span></button>
+            <button id="mob-more-theme" type="button" class="py-2 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">${ico('sun','w-3.5 h-3.5 text-[var(--success)]')}<span>থিম: ${THEME_LABELS[state.theme] || 'ডার্ক'}</span></button>
+          </div>
         </div>
       `;
       m.classList.remove('hidden');
       const cb = document.getElementById('mob-more-close');
+      const msb = document.getElementById('mob-more-search');
+      if (msb) msb.addEventListener('click', () => { closeMobileMoreModal(); openGlobalSearchModal(''); });
+      const mtb = document.getElementById('mob-more-theme');
+      if (mtb) mtb.addEventListener('click', () => {
+        const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(state.theme) + 1) % THEME_CYCLE.length];
+        applyTheme(nextTheme); persist(); openMobileMoreModal();
+      });
       if (cb) cb.addEventListener('click', closeMobileMoreModal);
       m.querySelectorAll('[data-mob-jump]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -8607,9 +8583,8 @@
 
     function render() {
       initHeader();
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
-      });
+      const topChromeEl = document.getElementById('top-chrome');
+      if (topChromeEl) topChromeEl.classList.toggle('hidden', state.activeTab !== 'home');
       const mobCore = new Set(['home', 'quran', 'hadith', 'amal']);
       document.querySelectorAll('[data-mob-tab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mobTab === state.activeTab);
@@ -9995,7 +9970,16 @@ ${h.bn}
     }
     document.querySelectorAll('[data-mob-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeTab = btn.dataset.mobTab;
+        const target = btn.dataset.mobTab;
+        if (target === 'quran' && state.activeTab === 'quran') {
+          backToSurahMenu();
+          return;
+        }
+        if (target === 'hadith' && state.activeTab === 'hadith') {
+          backToHadithMenu();
+          return;
+        }
+        state.activeTab = target;
         render();
         const sc = document.getElementById('main-scroll');
         if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10003,99 +9987,6 @@ ${h.bn}
     });
     const mobMoreBtn = document.getElementById('mobile-more-btn');
     if (mobMoreBtn) mobMoreBtn.addEventListener('click', openMobileMoreModal);
-
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.tab === 'quran' && state.activeTab === 'quran') {
-          backToSurahMenu();
-          return;
-        }
-        if (btn.dataset.tab === 'hadith' && state.activeTab === 'hadith') {
-          backToHadithMenu();
-          return;
-        }
-        if (btn.dataset.tab === 'sunnah' && state.activeTab === 'sunnah') {
-          backToSunnahMenu();
-          return;
-        }
-        state.activeTab = btn.dataset.tab;
-        if (typeof btn.scrollIntoView === 'function') {
-          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); } catch {}
-        }
-        render();
-      });
-    });
-
-    // Main Nav Horizontal Sliding: Left/Right Buttons + Mouse Wheel + Click-and-Drag
-    (function initMainNavScroll() {
-      const nav = document.getElementById('main-nav');
-      const leftBtn = document.getElementById('nav-scroll-left');
-      const rightBtn = document.getElementById('nav-scroll-right');
-      if (!nav) return;
-
-      function updateNavArrows() {
-        const overflow = nav.scrollWidth > nav.clientWidth + 4;
-        const canLeft = overflow && nav.scrollLeft > 4;
-        const canRight = overflow && (nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
-        if (leftBtn) {
-          leftBtn.classList.toggle('hidden', !canLeft);
-          leftBtn.classList.toggle('flex', canLeft);
-        }
-        if (rightBtn) {
-          rightBtn.classList.toggle('hidden', !canRight);
-          rightBtn.classList.toggle('flex', canRight);
-        }
-      }
-
-      if (leftBtn) leftBtn.addEventListener('click', () => {
-        if (typeof nav.scrollBy === 'function') nav.scrollBy({ left: -240, behavior: 'smooth' });
-        else nav.scrollLeft = Math.max(0, nav.scrollLeft - 240);
-      });
-      if (rightBtn) rightBtn.addEventListener('click', () => {
-        if (typeof nav.scrollBy === 'function') nav.scrollBy({ left: 240, behavior: 'smooth' });
-        else nav.scrollLeft += 240;
-      });
-
-      // Mouse wheel vertical -> horizontal slide
-      nav.addEventListener('wheel', e => {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          nav.scrollLeft += e.deltaY;
-        }
-      }, { passive: false });
-
-      // Click & drag horizontal slide (preserves normal tab clicks)
-      let dragging = false, moved = false, startX = 0, startScroll = 0;
-      nav.addEventListener('mousedown', e => {
-        if (e.button !== 0) return;
-        dragging = true;
-        moved = false;
-        startX = e.clientX;
-        startScroll = nav.scrollLeft;
-      });
-      window.addEventListener('mousemove', e => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 6) moved = true;
-        if (moved) {
-          nav.scrollLeft = startScroll - dx;
-        }
-      });
-      window.addEventListener('mouseup', () => {
-        if (!dragging) return;
-        dragging = false;
-        if (moved) {
-          const blockClick = ev => { ev.stopPropagation(); ev.preventDefault(); };
-          nav.addEventListener('click', blockClick, { capture: true, once: true });
-          setTimeout(() => nav.removeEventListener('click', blockClick, { capture: true }), 40);
-        }
-      });
-
-      nav.addEventListener('scroll', updateNavArrows, { passive: true });
-      window.addEventListener('resize', updateNavArrows);
-      setTimeout(updateNavArrows, 60);
-      setTimeout(updateNavArrows, 350);
-    })();
 
     window.addEventListener('keydown', e => {
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
