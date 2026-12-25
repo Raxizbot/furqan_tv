@@ -19,7 +19,7 @@
       font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
       direction: rtl;
       unicode-bidi: isolate;
-      line-height: 2.15;
+      line-height: 1.55;
       letter-spacing: 0;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -255,15 +255,18 @@
     #main-content :is(section, button, div).rounded-2xl :is(div, article).rounded-lg[class*="py-"] {
       padding: 5px 4px !important;
     }
-    /* Uniform 4px spacing between ALL blocks, cards, grid items, and two-pane rails */
-    #main-content .space-y-4 > :not([hidden]) ~ :not([hidden]),
-    #main-content .space-y-3 > :not([hidden]) ~ :not([hidden]),
-    #main-content .space-y-2\.5 > :not([hidden]) ~ :not([hidden]),
-    #main-content .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    /* Uniform 4px spacing between ALL outer & nested inner blocks, cards, grids, and flex rows */
+    #main-content [class*="space-y-"] > :not([hidden]) ~ :not([hidden]) {
       margin-top: 4px !important;
     }
     #main-content .grid[class*="gap-"],
+    #main-content .flex-col[class*="gap-"],
     #main-content .flex.items-start[class*="gap-"] {
+      gap: 4px !important;
+    }
+    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-2"],
+    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-3"],
+    #main-content :is(section, article, button, div).rounded-2xl .flex[class*="gap-4"] {
       gap: 4px !important;
     }
     /* Preserve tiny inline badge/counter boxes (like 7-day bar frames) */
@@ -2201,7 +2204,7 @@
       quranJuz: 0,
       quranVisibleCount: 50,
       activeAyahNo: 1,
-      quranFontSize: saved.quranFontSize || 26,
+      quranFontSize: (!saved.fontDefaultV24Applied && (!saved.quranFontSize || saved.quranFontSize === 26)) ? 24 : (saved.quranFontSize || 24),
       showAr: saved.showAr !== undefined ? saved.showAr : true,
       showPron: saved.showPron !== undefined ? saved.showPron : true,
       showTrans: saved.showTrans !== undefined ? saved.showTrans : true,
@@ -2282,7 +2285,7 @@
       hadithVisibleCount: 40,
       hadithTopic: 'all',
       hadithQuery: '',
-      hadithFontSize: saved.hadithFontSize || 20,
+      hadithFontSize: (!saved.fontDefaultV24Applied && (!saved.hadithFontSize || saved.hadithFontSize === 20)) ? 24 : (saved.hadithFontSize || 24),
       hadithShowAr: saved.hadithShowAr !== undefined ? saved.hadithShowAr : true,
       hadithShowTrans: saved.hadithShowTrans !== undefined ? saved.hadithShowTrans : true,
       hadithShowDesc: true,
@@ -2359,6 +2362,7 @@
           audioSpeed: state.audioSpeed,
           mazhab: state.mazhab,
           quranFontSize: state.quranFontSize,
+          fontDefaultV24Applied: true,
           showAr: state.showAr,
           showPron: state.showPron,
           markedSurahs: state.markedSurahs,
@@ -3092,7 +3096,7 @@
                   <span class="text-xs font-bold emerald-pill px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${ico('sparkle','w-3.5 h-3.5')}<span>${t('daily_ayah')}</span></span>
                   <span class="text-xs text-[var(--muted-foreground)]">${dailySurah.nameBn}</span>
                 </div>
-                <p class="arabic-text text-xl text-right pt-1">${dailyAyah.ar}</p>
+                <p class="arabic-text text-[24px] text-right pt-1">${dailyAyah.ar}</p>
                 <p class="text-xs leading-relaxed text-[var(--foreground)]">${dailyAyah.bn}</p>
               </section>
 
@@ -5200,7 +5204,7 @@
                     </div>
                     <button data-fav-dua="${d.id}" type="button" title="${isFav ? 'প্রিয় তালিকা থেকে সরান' : 'প্রিয় দু\'আ হিসেবে সেভ করুন'}" class="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 text-sm cursor-pointer ${isFav ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">${isFav ? '★' : '☆'}</button>
                   </div>
-                  <p class="arabic-text text-xl sm:text-2xl text-right text-[var(--success)] py-1" style="line-height: 1.7;">${d.ar}</p>
+                  <p class="arabic-text text-[24px] text-right text-[var(--success)] py-1">${d.ar}</p>
                   <p class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 leading-relaxed"><strong class="text-[var(--success)] font-semibold">উচ্চারণ:</strong> ${escapeHtml(d.pron)}</p>
                   <p class="text-xs sm:text-sm leading-relaxed"><strong class="text-[var(--muted-foreground)] font-semibold">অর্থ:</strong> ${escapeHtml(d.bn)}</p>
                   ${d.virtue ? `<p class="text-xs leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--success)] font-semibold">ফযীলত:</strong> “${escapeHtml(d.virtue)}”</p>` : ''}
