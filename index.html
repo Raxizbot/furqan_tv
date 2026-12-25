@@ -4210,39 +4210,47 @@
 
       const themes = {
         emerald: {
-          bg1: '#052820', bg2: '#071419', bg3: '#020b0e',
-          gold1: '#fde68a', gold2: '#d97706', gold3: '#fbbf24',
-          archStroke: '#10b981', pattern: '#34d399',
-          ar: '#fef9c3', arShadow: 'rgba(251,191,36,0.28)',
-          bn: '#ecfdf5', pron: '#a7f3d0', muted: '#94a3b8', pillBg: 'rgba(16,185,129,0.16)'
+          bg1: '#0d4234', bg2: '#072a20', bg3: '#031610',
+          goldHi: '#faebb0', goldMid: '#d4a64a', goldLo: '#9b6f21', goldBright: '#fff2c2',
+          pattern: '#2d7a5e', mandala: '#3f8f6f', mandalaGold: '#cfa147',
+          cartoucheBg: 'rgba(4, 24, 18, 0.78)', footerBg: 'rgba(3, 19, 14, 0.88)',
+          arHi: '#fdf0b8', arLo: '#d6a94e', arShadow: 'rgba(218, 168, 68, 0.28)',
+          refCol: '#f0d488', pron: '#cbb889', bn: '#edf4ef', sub: '#d8bf7a',
+          lanternGlow: 'rgba(255, 224, 130, 0.44)', isLight: false
         },
         kiswah: {
-          bg1: '#121212', bg2: '#09090b', bg3: '#000000',
-          gold1: '#fef08a', gold2: '#b45309', gold3: '#f59e0b',
-          archStroke: '#f59e0b', pattern: '#fbbf24',
-          ar: '#fde68a', arShadow: 'rgba(245,158,11,0.34)',
-          bn: '#f4f4f5', pron: '#fcd34d', muted: '#a1a1aa', pillBg: 'rgba(245,158,11,0.15)'
+          bg1: '#1a1a1f', bg2: '#0d0d10', bg3: '#030304',
+          goldHi: '#fef1b2', goldMid: '#d9a43d', goldLo: '#8e6016', goldBright: '#fff6cc',
+          pattern: '#735c2c', mandala: '#9e7d38', mandalaGold: '#e0ad48',
+          cartoucheBg: 'rgba(10, 10, 12, 0.84)', footerBg: 'rgba(8, 8, 10, 0.92)',
+          arHi: '#fef2ba', arLo: '#d9a644', arShadow: 'rgba(245, 185, 60, 0.32)',
+          refCol: '#f6dc90', pron: '#d4be88', bn: '#f4f4f5', sub: '#d9be76',
+          lanternGlow: 'rgba(255, 220, 118, 0.45)', isLight: false
         },
         midnight: {
-          bg1: '#0f1c38', bg2: '#081024', bg3: '#030712',
-          gold1: '#fde68a', gold2: '#d97706', gold3: '#fbbf24',
-          archStroke: '#38bdf8', pattern: '#7dd3fc',
-          ar: '#f8fafc', arShadow: 'rgba(56,189,248,0.25)',
-          bn: '#e2e8f0', pron: '#bae6fd', muted: '#94a3b8', pillBg: 'rgba(56,189,248,0.14)'
+          bg1: '#0f254a', bg2: '#081733', bg3: '#030917',
+          goldHi: '#faebb0', goldMid: '#d3a347', goldLo: '#92671d', goldBright: '#fff3c4',
+          pattern: '#2e5d94', mandala: '#3f76b3', mandalaGold: '#d8ab52',
+          cartoucheBg: 'rgba(5, 16, 36, 0.80)', footerBg: 'rgba(4, 12, 28, 0.90)',
+          arHi: '#fdf1bc', arLo: '#d8ac54', arShadow: 'rgba(120, 190, 255, 0.25)',
+          refCol: '#f3d88e', pron: '#bdd5ea', bn: '#f1f5f9', sub: '#d8c284',
+          lanternGlow: 'rgba(255, 228, 138, 0.42)', isLight: false
         },
         mushaf: {
-          bg1: '#fbf3df', bg2: '#f3e3bf', bg3: '#e7d19f',
-          gold1: '#b45309', gold2: '#78350f', gold3: '#92400e',
-          archStroke: '#0f766e', pattern: '#b45309',
-          ar: '#143824', arShadow: 'rgba(180,83,9,0.12)',
-          bn: '#1f2937', pron: '#0f766e', muted: '#6b7280', pillBg: 'rgba(15,118,110,0.12)'
+          bg1: '#fbf4e2', bg2: '#f2e3c2', bg3: '#e3cc9c',
+          goldHi: '#c88c28', goldMid: '#9a6515', goldLo: '#66400a', goldBright: '#dfa338',
+          pattern: '#b08642', mandala: '#9c7838', mandalaGold: '#8f5f18',
+          cartoucheBg: 'rgba(250, 241, 220, 0.86)', footerBg: 'rgba(246, 234, 206, 0.92)',
+          arHi: '#154430', arLo: '#0c2d1f', arShadow: 'rgba(154, 101, 21, 0.14)',
+          refCol: '#7a4d0e', pron: '#1b5e46', bn: '#1f2937', sub: '#754c12',
+          lanternGlow: 'rgba(224, 158, 42, 0.34)', isLight: true
         }
       };
       const th = themes[shareCardCtx.theme] || themes.emerald;
 
       const W = 1080;
-      const maxW = W - 228;
-      const wrapLines = (text, font, maxLines) => {
+      const maxW = W - 264;
+      const wrapLines = (text, font, maxLines, lineMaxW = maxW) => {
         if (!text) return [];
         ctx.font = font;
         const words = String(text).replace(/\s+/g, ' ').trim().split(' ');
@@ -4250,7 +4258,7 @@
         let cur = '';
         for (const w of words) {
           const test = cur ? cur + ' ' + w : w;
-          if (ctx.measureText(test).width > maxW && cur) {
+          if (ctx.measureText(test).width > lineMaxW && cur) {
             out.push(cur);
             cur = w;
             if (out.length >= maxLines - 1) break;
@@ -4267,182 +4275,865 @@
 
       const isQuran = shareCardCtx.badge === 'আল-কুরআন';
       const rawAr = (shareCardCtx.ar || '').trim();
-      const arText = (isQuran && rawAr) ? `﴿ ${rawAr} ﴾` : rawAr;
       const pronText = shareCardCtx.showPron ? (shareCardCtx.pron || '').trim() : '';
       const bnText = (shareCardCtx.bn || '').trim();
 
-      const arSize = arText.length > 260 ? 38 : (arText.length > 130 ? 48 : 58);
-      const bnSize = bnText.length > 360 ? 27 : (bnText.length > 180 ? 31 : 35);
-      const arFont = `700 ${arSize}px "Amiri", "Scheherazade New", "Traditional Arabic", serif`;
-      const pronFont = `500 25px "Noto Sans Bengali", sans-serif`;
-      const bnFont = `500 ${bnSize}px "Noto Sans Bengali", sans-serif`;
+      const arSize = rawAr.length > 260 ? 38 : (rawAr.length > 130 ? 48 : (rawAr.length > 55 ? 56 : 64));
+      const bnSize = bnText.length > 360 ? 27 : (bnText.length > 180 ? 32 : 38);
+      const arFont = `700 ${arSize}px "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif`;
+      const pronFont = `500 26px "Noto Sans Bengali", "Hind Siliguri", sans-serif`;
+      const bnFont = `500 ${bnSize}px "Noto Sans Bengali", "Hind Siliguri", sans-serif`;
 
-      const arLines = wrapLines(arText, arFont, 8);
-      const pronLines = wrapLines(pronText, pronFont, 4);
-      const bnLines = wrapLines(bnText, bnFont, 10);
+      const arLines = wrapLines(rawAr, arFont, 8, isQuran ? maxW - 72 : maxW);
+      const pronLines = wrapLines(pronText, pronFont, 4, maxW);
+      const bnLines = wrapLines(bnText, bnFont, 10, maxW);
 
-      const arLineH = Math.round(arSize * 1.85);
-      const pronLineH = 40;
-      const bnLineH = Math.round(bnSize * 1.6);
+      const arLineH = Math.round(arSize * 1.72);
+      const pronLineH = 42;
+      const bnLineH = Math.round(bnSize * 1.56);
 
-      const contentH = (arLines.length ? arLines.length * arLineH + 54 : 0)
+      const contentH = (arLines.length ? arLines.length * arLineH + 62 : 0)
         + (pronLines.length ? pronLines.length * pronLineH + 26 : 0)
-        + (bnLines.length ? bnLines.length * bnLineH + 24 : 0);
-      const H = Math.max(1140, Math.min(1680, 470 + contentH));
+        + (bnLines.length ? bnLines.length * bnLineH + 18 : 0);
+      const H = Math.max(1180, Math.min(1720, 620 + contentH));
       canvas.width = W;
       canvas.height = H;
 
-      // Helper: draw Islamic 8-point Rub el Hizb star
-      const drawStar8 = (cx, cy, r, strokeCol, alpha, fillCol) => {
+      // Metallic gold gradients
+      const makeGoldGrad = (x0, y0, x1, y1) => {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, th.goldHi);
+        g.addColorStop(0.28, th.goldMid);
+        g.addColorStop(0.52, th.goldBright);
+        g.addColorStop(0.76, th.goldLo);
+        g.addColorStop(1, th.goldHi);
+        return g;
+      };
+      const goldDiag = makeGoldGrad(0, 0, W, H);
+      const goldVert = makeGoldGrad(0, 0, 0, H);
+
+      // Helper: Rub el Hizb 8-point star (subtle or ornate gold)
+      const drawStar8 = (cx, cy, r, strokeCol, alpha, fillCol, lw = 1.4, withDot = false) => {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.globalAlpha = alpha;
         ctx.strokeStyle = strokeCol;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = lw;
+        const s = r * 0.72;
         for (let k = 0; k < 2; k++) {
           ctx.save();
           ctx.rotate((k * Math.PI) / 4);
           ctx.beginPath();
-          ctx.rect(-r, -r, r * 2, r * 2);
+          ctx.rect(-s, -s, s * 2, s * 2);
           if (fillCol) { ctx.fillStyle = fillCol; ctx.fill(); }
           ctx.stroke();
           ctx.restore();
         }
+        if (withDot) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = strokeCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(1.8, r * 0.12), 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       };
 
-      // 1. Deep Manuscript Radial Background
-      const bgGrad = ctx.createRadialGradient(W / 2, H * 0.34, 60, W / 2, H / 2, H * 0.78);
+      // Helper: Ornate golden rosette emblem (flanking title & Furkan TV)
+      const drawGoldRosette = (cx, cy, r) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const g = makeGoldGrad(-r, -r, r, r);
+        ctx.strokeStyle = g;
+        ctx.fillStyle = th.cartoucheBg;
+        ctx.lineWidth = 1.9;
+        // Outer 8-point Rub el Hizb
+        const s = r * 0.72;
+        for (let k = 0; k < 2; k++) {
+          ctx.save();
+          ctx.rotate((k * Math.PI) / 4);
+          ctx.beginPath();
+          ctx.rect(-s, -s, s * 2, s * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        // Inner star petals
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a = (i * Math.PI) / 8;
+          const rad = i % 2 === 0 ? r * 0.62 : r * 0.30;
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = th.goldLo;
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = th.goldBright;
+        ctx.stroke();
+        // Center jewel
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      // Helper: 5-point star
+      const drawStar5 = (cx, cy, rOut, rIn, fill) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + (i * Math.PI) / 5;
+          const rad = i % 2 === 0 ? rOut : rIn;
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.restore();
+      };
+
+      // Helper: Rumi / Islimi sculpted leaf
+      const drawRumiLeaf = (x, y, ang, len, wid, flip = 1, gFill = goldDiag) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        ctx.scale(1, flip);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.32, -wid * 1.15, len * 0.78, -wid * 0.65, len, -wid * 0.08);
+        ctx.bezierCurveTo(len * 0.72, wid * 0.42, len * 0.28, wid * 0.35, 0, 0);
+        ctx.closePath();
+        ctx.fillStyle = gFill;
+        ctx.fill();
+        ctx.strokeStyle = th.goldLo;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        // Fine central leaf vein
+        ctx.beginPath();
+        ctx.moveTo(len * 0.1, 0);
+        ctx.quadraticCurveTo(len * 0.45, -wid * 0.28, len * 0.8, -wid * 0.08);
+        ctx.strokeStyle = th.bg3;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // Helper: Golden botanical blossom flower
+      const drawArabesqueFlower = (cx, cy, r, petals = 8) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const fg = makeGoldGrad(-r, -r, r, r);
+        ctx.fillStyle = th.bg2;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        for (let i = 0; i < petals; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / petals);
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.22);
+          ctx.bezierCurveTo(r * 0.32, -r * 0.45, r * 0.28, -r * 0.88, 0, -r * 0.96);
+          ctx.bezierCurveTo(-r * 0.28, -r * 0.88, -r * 0.32, -r * 0.45, 0, -r * 0.22);
+          ctx.closePath();
+          ctx.fillStyle = fg;
+          ctx.fill();
+          ctx.strokeStyle = th.goldLo;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = th.bg3;
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      // Helper: Intricate 12-point Islamic corner geometric star medallion
+      const drawStar12Medallion = (cx, cy, R) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const g = makeGoldGrad(-R, -R, R, R);
+        ctx.strokeStyle = g;
+        ctx.lineJoin = 'round';
+        // Outer double scallop circle
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12;
+          const rad = i % 2 === 0 ? R : R * 0.84;
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = th.cartoucheBg;
+        ctx.fill();
+        ctx.stroke();
+        // Interlaced 12-point star polygon {12/5}
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i < 12; i++) {
+          const a1 = (i * Math.PI * 2) / 12;
+          const a2 = ((i + 5) * Math.PI * 2) / 12;
+          ctx.moveTo(Math.cos(a1) * R * 0.94, Math.sin(a1) * R * 0.94);
+          ctx.lineTo(Math.cos(a2) * R * 0.94, Math.sin(a2) * R * 0.94);
+        }
+        ctx.stroke();
+        // Secondary {12/4} interlaced hexagrams
+        ctx.lineWidth = 1.4;
+        for (let offset = 0; offset < 4; offset++) {
+          ctx.beginPath();
+          for (let j = 0; j < 3; j++) {
+            const a = ((offset + j * 4) * Math.PI * 2) / 12;
+            const px = Math.cos(a) * R * 0.72, py = Math.sin(a) * R * 0.72;
+            if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        // Central 12-point core rosette
+        ctx.beginPath();
+        for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12;
+          const rad = i % 2 === 0 ? R * 0.36 : R * 0.18;
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = th.bg2;
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath(); ctx.arc(0, 0, R * 0.09, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      // Helper: Scalloped Pointed-End Islamic Cartouche Path
+      const traceIslamicCartouche = (cx, cy, w, h, notch = 16) => {
+        const hw = w / 2, hh = h / 2;
+        const xL = cx - hw, xR = cx + hw, yT = cy - hh, yB = cy + hh;
+        const n = Math.min(notch, hh * 0.65);
+        ctx.beginPath();
+        ctx.moveTo(xL + n * 1.45, yT);
+        ctx.lineTo(xR - n * 1.45, yT);
+        // Right scalloped ogee ear
+        ctx.quadraticCurveTo(xR - n * 0.55, yT, xR - n * 0.45, cy - n * 0.42);
+        ctx.quadraticCurveTo(xR + n * 0.15, cy - n * 0.15, xR + n * 0.52, cy);
+        ctx.quadraticCurveTo(xR + n * 0.15, cy + n * 0.15, xR - n * 0.45, cy + n * 0.42);
+        ctx.quadraticCurveTo(xR - n * 0.55, yB, xR - n * 1.45, yB);
+        ctx.lineTo(xL + n * 1.45, yB);
+        // Left scalloped ogee ear
+        ctx.quadraticCurveTo(xL + n * 0.55, yB, xL + n * 0.45, cy + n * 0.42);
+        ctx.quadraticCurveTo(xL - n * 0.15, cy + n * 0.15, xL - n * 0.52, cy);
+        ctx.quadraticCurveTo(xL - n * 0.15, cy - n * 0.15, xL + n * 0.45, cy - n * 0.42);
+        ctx.quadraticCurveTo(xL + n * 0.55, yT, xL + n * 1.45, yT);
+        ctx.closePath();
+      };
+
+      // Helper: Cusped Ogee Mughal Mihrab Arch Path (full closed outline)
+      const traceMihrabArch = (inset = 0) => {
+        const l = 84 + inset;
+        const r = W - 84 - inset;
+        const b = H - 84 - inset;
+        const apexY = 50 + inset * 1.25;
+        const cuspY = 398 + inset * 0.35;
+        const cuspInX = 104 + inset * 0.9;
+        const shY = 342 + inset * 0.35;
+        const shX = 114 + inset * 0.95;
+
+        ctx.beginPath();
+        ctx.moveTo(l, b);
+        ctx.lineTo(l, cuspY);
+        // Left cusped bracket shoulder
+        ctx.quadraticCurveTo(l + 10, cuspY - 22, cuspInX, cuspY - 34);
+        ctx.quadraticCurveTo(shX - 2, cuspY - 46, shX, shY);
+        // Left sweeping pointed ogee arch up to apex
+        ctx.bezierCurveTo(shX - 18, 180 + inset * 0.65, W / 2 - 148, 128 + inset * 0.9, W / 2, apexY);
+        // Right sweeping pointed ogee arch down to shoulder
+        ctx.bezierCurveTo(W / 2 + 148, 128 + inset * 0.9, W - shX + 18, 180 + inset * 0.65, W - shX, shY);
+        // Right cusped bracket shoulder
+        ctx.quadraticCurveTo(W - shX + 2, cuspY - 46, W - cuspInX, cuspY - 34);
+        ctx.quadraticCurveTo(r - 10, cuspY - 22, r, cuspY);
+        ctx.lineTo(r, b);
+        ctx.closePath();
+      };
+
+      // =========================================================================
+      // LAYER 1: DEEP EMERALD RADIAL MANUSCRIPT BACKGROUND
+      // =========================================================================
+      const bgGrad = ctx.createRadialGradient(W / 2, H * 0.36, 40, W / 2, H * 0.48, H * 0.76);
       bgGrad.addColorStop(0, th.bg1);
-      bgGrad.addColorStop(0.62, th.bg2);
+      bgGrad.addColorStop(0.54, th.bg2);
       bgGrad.addColorStop(1, th.bg3);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Subtle Tiled Islamic Geometric Tessellation Watermark
-      ctx.save();
-      ctx.strokeStyle = th.pattern;
-      ctx.globalAlpha = shareCardCtx.theme === 'mushaf' ? 0.065 : 0.055;
-      ctx.lineWidth = 1;
-      const step = 135;
-      for (let gx = step / 2; gx < W; gx += step) {
-        for (let gy = step / 2; gy < H; gy += step) {
-          drawStar8(gx, gy, 24, th.pattern, shareCardCtx.theme === 'mushaf' ? 0.075 : 0.055, null);
+      // Subtle tiled 8-point Rub el Hizb geometric background grid
+      const tilePitch = 136;
+      const tileAlpha = th.isLight ? 0.085 : 0.08;
+      for (let gx = 104; gx < W - 70; gx += tilePitch) {
+        for (let gy = 148; gy < H - 100; gy += tilePitch) {
+          drawStar8(gx, gy, 30, th.pattern, tileAlpha, null, 1.25, true);
         }
       }
-      ctx.restore();
 
-      // Central faint Shamsa sunburst behind Arabic calligraphy
+      // =========================================================================
+      // LAYER 2: INTRICATE 16-FOLD CENTRAL ISLAMIC SHAMSA MANDALA WATERMARK
+      // =========================================================================
       ctx.save();
-      ctx.translate(W / 2, H * 0.44);
-      ctx.strokeStyle = th.gold3;
-      ctx.globalAlpha = 0.08;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(0, 0, 290, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, 245, 0, Math.PI * 2); ctx.stroke();
-      drawStar8(0, 0, 178, th.gold3, 0.08, null);
+      const manY = Math.min(H * 0.46, 540);
+      const manR = 318;
+      ctx.translate(W / 2, manY);
+      const manAlpha = th.isLight ? 0.16 : 0.17;
+      ctx.strokeStyle = th.mandala;
+      ctx.globalAlpha = manAlpha;
+      ctx.lineWidth = 1.35;
+
+      // Concentric fine guide rings
+      [48, 88, 134, 186, 236, 268, 286].forEach(rad => {
+        ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+      });
+      // Interlaced 16-point star chords {16/5} & {16/3} & {16/7}
+      for (const [jump, rr] of [[5, 236], [3, 186], [7, 236]]) {
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a1 = (i * Math.PI * 2) / 16;
+          const a2 = ((i + jump) * Math.PI * 2) / 16;
+          ctx.moveTo(Math.cos(a1) * rr, Math.sin(a1) * rr);
+          ctx.lineTo(Math.cos(a2) * rr, Math.sin(a2) * rr);
+        }
+        ctx.stroke();
+      }
+      // 16 outer scalloped ogee mandala petals + interior diamond & scroll motifs
+      for (let i = 0; i < 16; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 16);
+        // Inner petal
+        ctx.beginPath();
+        ctx.moveTo(0, -88);
+        ctx.bezierCurveTo(22, -116, 22, -158, 0, -186);
+        ctx.bezierCurveTo(-22, -158, -22, -116, 0, -88);
+        ctx.stroke();
+        // Mid diamond inside petal
+        ctx.beginPath();
+        ctx.moveTo(0, -152); ctx.lineTo(7, -138); ctx.lineTo(0, -124); ctx.lineTo(-7, -138);
+        ctx.closePath();
+        ctx.stroke();
+        // Outer scalloped ogee arch petal
+        ctx.beginPath();
+        ctx.moveTo(-25, -236);
+        ctx.bezierCurveTo(-32, -272, -15, -296, 0, -manR);
+        ctx.bezierCurveTo(15, -296, 32, -272, 25, -236);
+        ctx.stroke();
+        // Secondary inner arch echo
+        ctx.beginPath();
+        ctx.moveTo(-17, -238);
+        ctx.bezierCurveTo(-21, -264, -10, -282, 0, -manR + 14);
+        ctx.bezierCurveTo(10, -282, 21, -264, 17, -238);
+        ctx.stroke();
+        // Tiny inscribed diamond in outer arch
+        ctx.beginPath();
+        ctx.moveTo(0, -286); ctx.lineTo(7, -271); ctx.lineTo(0, -256); ctx.lineTo(-7, -271);
+        ctx.closePath();
+        ctx.stroke();
+        // Delicate trefoil bead at crest
+        ctx.beginPath();
+        ctx.arc(0, -manR - 5, 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Faint central 16-point starburst in warm gold tint
+      ctx.strokeStyle = th.mandalaGold;
+      ctx.globalAlpha = th.isLight ? 0.15 : 0.135;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (let i = 0; i < 32; i++) {
+        const a = (i * Math.PI) / 16;
+        const rad = i % 2 === 0 ? 138 : 66;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
       ctx.restore();
 
-      // Gold metallic gradient for borders & ornaments
-      const goldGrad = ctx.createLinearGradient(0, 0, W, H);
-      goldGrad.addColorStop(0, th.gold1);
-      goldGrad.addColorStop(0.5, th.gold2);
-      goldGrad.addColorStop(1, th.gold1);
+      // =========================================================================
+      // LAYER 3: OUTER DOUBLE METALLIC FRAME + SIDE/BOTTOM GEOMETRIC LATTICE BAND
+      // =========================================================================
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 8;
+      ctx.strokeStyle = goldDiag;
+      ctx.lineWidth = 4.6;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.restore();
 
-      // 3. Outer Illuminated Manuscript Frame + 4 Ornate Corner Rosettes
-      ctx.strokeStyle = goldGrad;
-      ctx.lineWidth = 5;
-      ctx.strokeRect(32, 32, W - 64, H - 64);
-      ctx.strokeStyle = th.archStroke;
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 1.8;
-      ctx.strokeRect(46, 46, W - 92, H - 92);
-      ctx.globalAlpha = 1;
+      ctx.strokeStyle = goldVert;
+      ctx.lineWidth = 1.7;
+      ctx.strokeRect(41, 41, W - 82, H - 82);
 
-      // 4 Corner Islamic Rosettes
-      [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(([cx, cy]) => {
-        drawStar8(cx, cy, 18, th.gold3, 0.85, th.pillBg);
+      // Subtle geometric interlocking star mosaic band along left, right & bottom border strips
+      const stripStep = 36;
+      const stripAlpha = th.isLight ? 0.34 : 0.28;
+      // Left & right side channels (from below arch shoulder down to bottom corner)
+      for (let sy = 408; sy < H - 90; sy += stripStep) {
+        drawStar8(62, sy, 14, th.goldMid, stripAlpha, null, 1.15, true);
+        drawStar8(W - 62, sy, 14, th.goldMid, stripAlpha, null, 1.15, true);
+      }
+      // Bottom horizontal channel
+      for (let sx = 104; sx < W - 96; sx += stripStep) {
+        drawStar8(sx, H - 62, 14, th.goldMid, stripAlpha, null, 1.15, true);
+      }
+
+      // =========================================================================
+      // LAYER 4: TOP SPANDRELS (MIRRORED 12-POINT STAR + LUSH RUMI ARABESQUE)
+      // =========================================================================
+      const drawSpandrelHalf = (mirrored) => {
         ctx.save();
-        ctx.fillStyle = th.gold1;
-        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+        if (mirrored) {
+          ctx.translate(W, 0);
+          ctx.scale(-1, 1);
+        }
+        // Clip strictly to left spandrel (outside/above the Mihrab arch)
+        ctx.beginPath();
+        ctx.moveTo(42, 42);
+        ctx.lineTo(W / 2, 42);
+        ctx.lineTo(W / 2, 50);
+        ctx.bezierCurveTo(W / 2 - 148, 128, 114 - 18, 180, 114, 342);
+        ctx.quadraticCurveTo(112, 352, 104, 364);
+        ctx.quadraticCurveTo(94, 376, 84, 398);
+        ctx.lineTo(42, 422);
+        ctx.closePath();
+        ctx.clip();
+
+        // Dark recessed spandrel depth vignette
+        const spGrad = ctx.createLinearGradient(42, 42, W / 2, 340);
+        spGrad.addColorStop(0, th.isLight ? 'rgba(130, 88, 22, 0.13)' : 'rgba(2, 14, 10, 0.62)');
+        spGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = spGrad;
+        ctx.fillRect(42, 42, W / 2, 390);
+
+        // Flowing primary golden arabesque vines across upper spandrel
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 1.5;
+        ctx.strokeStyle = goldDiag;
+        ctx.lineCap = 'round';
+
+        // Main sweeping S-vine from corner star to arch apex
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(168, 92);
+        ctx.bezierCurveTo(228, 44, 282, 116, 348, 72);
+        ctx.bezierCurveTo(400, 40, 456, 84, 518, 52);
+        ctx.stroke();
+
+        // Secondary interlocking counter-vine hugging arch curve
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(166, 162);
+        ctx.bezierCurveTo(222, 146, 268, 86, 332, 108);
+        ctx.bezierCurveTo(382, 124, 434, 64, 494, 72);
+        ctx.stroke();
+
+        // Third delicate lower-arch filler vine bridging corner star & mid-arch pocket
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(154, 186);
+        ctx.bezierCurveTo(192, 178, 224, 140, 264, 134);
+        ctx.bezierCurveTo(302, 128, 336, 98, 378, 96);
+        ctx.stroke();
+
+        // Lower shoulder cascade vine trailing down left side of arch
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(96, 186);
+        ctx.bezierCurveTo(48, 224, 108, 260, 68, 304);
+        ctx.bezierCurveTo(48, 328, 88, 356, 62, 392);
+        ctx.stroke();
+
+        // Counter-scroll vine inside shoulder
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(136, 184);
+        ctx.bezierCurveTo(112, 224, 60, 234, 94, 274);
+        ctx.bezierCurveTo(114, 298, 60, 332, 84, 372);
+        ctx.stroke();
+
+        // Spiral curls decorating spandrel pockets
+        const curls = [
+          [214, 64, 17, 0.3], [244, 118, 16, 2.2], [292, 118, 14, 1.1], [338, 58, 16, 0.6],
+          [388, 94, 14, 2.8], [442, 62, 15, 0.4], [486, 56, 11, 1.9],
+          [176, 164, 15, 3.4], [116, 218, 13, 0.7],
+          [72, 224, 15, 1.2], [78, 278, 14, 3.6], [70, 334, 13, 0.8]
+        ];
+        ctx.lineWidth = 1.9;
+        for (const [cx, cy, rr, sa] of curls) {
+          ctx.beginPath();
+          for (let t = 0; t <= 26; t++) {
+            const p = t / 26;
+            const ang = sa + p * Math.PI * 2.15;
+            const rad = rr * (1 - p * 0.78);
+            const px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+            if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+
+        // Sculpted golden Rumi leaves arranged rhythmically along vines
+        const leaves = [
+          [190, 72, -0.55, 38, 13, 1], [218, 96, 0.62, 35, 11, -1],
+          [248, 66, -0.35, 36, 12, 1], [268, 108, 0.38, 35, 11, -1],
+          [216, 146, -0.25, 34, 11, 1], [254, 134, -0.45, 32, 10, -1],
+          [314, 86, -0.75, 34, 11, 1], [326, 108, 0.25, 30, 10, -1],
+          [358, 70, -0.25, 38, 12, 1], [374, 100, 0.55, 32, 10, -1],
+          [414, 62, -0.45, 36, 11, 1], [432, 82, 0.35, 30, 10, -1],
+          [468, 60, -0.35, 34, 11, 1], [496, 64, 0.15, 28, 9, -1],
+          // Shoulder cascade leaves
+          [148, 184, 0.95, 32, 11, 1], [116, 198, 1.25, 34, 11, 1],
+          [72, 210, 2.25, 30, 10, -1], [96, 246, 1.05, 32, 11, 1],
+          [66, 266, 2.05, 30, 10, -1], [88, 298, 1.15, 30, 10, 1],
+          [62, 322, 1.95, 28, 9, -1], [78, 354, 1.25, 26, 9, 1],
+          [58, 376, 1.85, 24, 8, -1]
+        ];
+        for (const [lx, ly, la, ll, lw, lf] of leaves) {
+          drawRumiLeaf(lx, ly, la, ll, lw, lf, goldDiag);
+        }
+
+        // Prominent golden rosette blossoms in the spandrel
+        drawArabesqueFlower(288, 72, 19, 8);
+        drawArabesqueFlower(396, 70, 13, 6);
+        drawArabesqueFlower(204, 116, 13, 6);
+        drawArabesqueFlower(158, 166, 11, 6);
+        drawArabesqueFlower(74, 246, 12, 6);
+
+        // Tiny golden accent berries tucked along vines
+        ctx.fillStyle = th.goldBright;
+        [[234, 82], [312, 64], [358, 94], [454, 72], [186, 140], [92, 224], [84, 280], [74, 340]].forEach(([bx, by]) => {
+          ctx.beginPath(); ctx.arc(bx, by, 2.5, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Large intricate 12-point geometric star medallion nestled cleanly in the upper corner
+        drawStar12Medallion(124, 134, 54);
+
+        ctx.restore();
+        ctx.restore();
+      };
+      drawSpandrelHalf(false);
+      drawSpandrelHalf(true);
+
+      // =========================================================================
+      // LAYER 5: POINTED CUSPED OGEE MIHRAB ARCH (DOUBLE GOLD MOLDING)
+      // =========================================================================
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.52)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      traceMihrabArch(0);
+      ctx.strokeStyle = goldDiag;
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Inner dark channel + secondary metallic gold arch molding
+      ctx.save();
+      traceMihrabArch(9);
+      ctx.strokeStyle = goldVert;
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+      traceMihrabArch(16);
+      ctx.strokeStyle = th.goldHi;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      ctx.restore();
+
+      // Bottom-left & bottom-right ornate corner arabesque vine flourishes (tucked cleanly inside border channel)
+      const drawBottomCornerScroll = (mirrored) => {
+        ctx.save();
+        if (mirrored) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+        ctx.strokeStyle = goldDiag;
+        ctx.lineCap = 'round';
+        // Vertical scroll nestled cleanly inside left channel (x = 46..78)
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(62, H - 84);
+        ctx.bezierCurveTo(46, H - 114, 78, H - 144, 56, H - 188);
+        ctx.stroke();
+        // Horizontal scroll sweeping cleanly inside bottom channel (y = H - 46..H - 78)
+        ctx.beginPath();
+        ctx.moveTo(84, H - 62);
+        ctx.bezierCurveTo(118, H - 48, 152, H - 78, 206, H - 56);
+        ctx.stroke();
+        drawRumiLeaf(60, H - 118, -1.45, 26, 9, 1, goldDiag);
+        drawRumiLeaf(64, H - 160, -1.75, 24, 8, -1, goldDiag);
+        drawRumiLeaf(118, H - 60, -0.22, 26, 9, 1, goldDiag);
+        drawRumiLeaf(166, H - 64, 0.22, 24, 8, -1, goldDiag);
+        ctx.restore();
+      };
+      drawBottomCornerScroll(false);
+      drawBottomCornerScroll(true);
+
+      // 4 Crisp Corner Square Geometric Medallions
+      [[59, 59], [W - 59, 59], [59, H - 59], [W - 59, H - 59]].forEach(([cx, cy]) => {
+        ctx.save();
+        ctx.fillStyle = th.cartoucheBg;
+        ctx.strokeStyle = goldDiag;
+        ctx.lineWidth = 2.0;
+        ctx.fillRect(cx - 19, cy - 19, 38, 38);
+        ctx.strokeRect(cx - 19, cy - 19, 38, 38);
+        drawStar8(cx, cy, 14, th.goldHi, 0.95, null, 1.35, true);
         ctx.restore();
       });
 
-      // 4. Pointed Islamic Mihrab Arch Framing the Interior
-      const drawMihrabPath = (inset) => {
-        const l = 68 + inset;
-        const r = W - 68 - inset;
-        const b = H - 68 - inset;
-        const archShoulder = 225 + inset * 0.5;
-        const archApex = 86 + inset;
-        ctx.beginPath();
-        ctx.moveTo(l, b);
-        ctx.lineTo(l, archShoulder);
-        ctx.bezierCurveTo(l, archShoulder - 78, W / 2 - 120, archApex + 36, W / 2, archApex);
-        ctx.bezierCurveTo(W / 2 + 120, archApex + 36, r, archShoulder - 78, r, archShoulder);
-        ctx.lineTo(r, b);
-        ctx.closePath();
+      // =========================================================================
+      // LAYER 6: HANGING CRESCENT, STAR & GLOWING ISLAMIC FANOUS LANTERN
+      // =========================================================================
+      const drawBeadedChain = (x, y1, y2) => {
+        ctx.save();
+        ctx.strokeStyle = th.goldMid;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+        ctx.fillStyle = th.goldBright;
+        for (let py = y1 + 6; py < y2 - 4; py += 9) {
+          ctx.beginPath(); ctx.arc(x, py, 1.7, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
       };
+
+      // Center chain + Golden Crescent (Hilal) + Star + 3 Beaded Tassels
+      const cresX = W / 2, cresY = 140;
+      drawBeadedChain(cresX, 60, cresY - 26);
+
+      // 3 delicate beaded tassels hanging under the crescent
+      const drawTassel = (tx, ty1, ty2) => {
+        drawBeadedChain(tx, ty1, ty2);
+        ctx.save();
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath(); ctx.arc(tx, ty2 + 3, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+      drawTassel(cresX - 22, cresY + 18, cresY + 46);
+      drawTassel(cresX, cresY + 26, cresY + 60);
+      drawTassel(cresX + 22, cresY + 18, cresY + 46);
+
       ctx.save();
-      drawMihrabPath(0);
-      ctx.strokeStyle = goldGrad;
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      drawMihrabPath(12);
-      ctx.strokeStyle = th.archStroke;
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
+      ctx.shadowColor = th.lanternGlow;
+      ctx.shadowBlur = 18;
+      // Clean geometric crescent via offscreen cutout: outer r=29, inner offset r=24
+      const oc = document.createElement('canvas');
+      oc.width = 90; oc.height = 90;
+      const octx = oc.getContext('2d');
+      if (octx) {
+        const og = octx.createLinearGradient(15, 15, 75, 75);
+        og.addColorStop(0, th.goldBright);
+        og.addColorStop(0.5, th.goldMid);
+        og.addColorStop(1, th.goldHi);
+        octx.fillStyle = og;
+        octx.beginPath(); octx.arc(45, 45, 29, 0, Math.PI * 2); octx.fill();
+        octx.globalCompositeOperation = 'destination-out';
+        octx.beginPath(); octx.arc(54, 37, 24, 0, Math.PI * 2); octx.fill();
+        ctx.drawImage(oc, cresX - 45, cresY - 45);
+      }
       ctx.restore();
 
-      // 5. Crown Shamsa Medallion & Crescent Finial at Arch Apex
-      drawStar8(W / 2, 134, 20, th.gold1, 0.85, th.pillBg);
+      // 5-point star inside crescent curve
       ctx.save();
-      ctx.fillStyle = th.gold1;
-      ctx.beginPath(); ctx.arc(W / 2, 134, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = th.bg1;
-      ctx.beginPath(); ctx.arc(W / 2 + 3.5, 132, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowColor = th.lanternGlow;
+      ctx.shadowBlur = 10;
+      drawStar5(cresX + 9, cresY - 10, 10, 4.3, th.goldBright);
       ctx.restore();
 
-      // Top Illuminated Badge & Reference Pill
+      // Left Glowing Islamic Fanous Lantern (chain anchored right on inner arch curve)
+      const lanX = W / 2 - 70, lanY = 168;
+      drawBeadedChain(lanX, 82, lanY - 30);
+      ctx.save();
+      // Warm luminous lantern aura
+      const glow = ctx.createRadialGradient(lanX, lanY + 4, 4, lanX, lanY + 4, 54);
+      glow.addColorStop(0, th.lanternGlow);
+      glow.addColorStop(0.5, th.isLight ? 'rgba(224,158,42,0.12)' : 'rgba(255,214,102,0.15)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(lanX, lanY + 4, 54, 0, Math.PI * 2); ctx.fill();
+
+      // Lantern dome top + ring
+      const lGold = makeGoldGrad(lanX - 18, lanY - 30, lanX + 18, lanY + 36);
+      ctx.strokeStyle = lGold;
+      ctx.fillStyle = lGold;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(lanX, lanY - 29, 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lanX, lanY - 25);
+      ctx.quadraticCurveTo(lanX + 12, lanY - 19, lanX + 14, lanY - 11);
+      ctx.lineTo(lanX - 14, lanY - 11);
+      ctx.quadraticCurveTo(lanX - 12, lanY - 19, lanX, lanY - 25);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lantern glowing warm glass body
+      const glassGrad = ctx.createRadialGradient(lanX, lanY + 4, 2, lanX, lanY + 5, 22);
+      glassGrad.addColorStop(0, '#fffce0');
+      glassGrad.addColorStop(0.55, '#fbbf24');
+      glassGrad.addColorStop(1, '#b45309');
+      ctx.beginPath();
+      ctx.moveTo(lanX - 15, lanY - 10);
+      ctx.lineTo(lanX + 15, lanY - 10);
+      ctx.lineTo(lanX + 12, lanY + 20);
+      ctx.lineTo(lanX - 12, lanY + 20);
+      ctx.closePath();
+      ctx.fillStyle = glassGrad;
+      ctx.fill();
+      ctx.strokeStyle = lGold;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      // Decorative lantern mullions
+      ctx.beginPath();
+      ctx.moveTo(lanX - 5, lanY - 10); ctx.lineTo(lanX - 4, lanY + 20);
+      ctx.moveTo(lanX + 5, lanY - 10); ctx.lineTo(lanX + 4, lanY + 20);
+      ctx.strokeStyle = th.goldLo;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Lantern base & finial drop
+      ctx.fillStyle = lGold;
+      ctx.beginPath();
+      ctx.moveTo(lanX - 14, lanY + 20);
+      ctx.lineTo(lanX + 14, lanY + 20);
+      ctx.lineTo(lanX + 6, lanY + 28);
+      ctx.lineTo(lanX - 6, lanY + 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(lanX, lanY + 32, 2.8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Right Hanging Star Pendant (chain anchored right on inner arch curve)
+      const rstX = W / 2 + 68, rstY = 164;
+      drawBeadedChain(rstX, 82, rstY - 6);
+      ctx.save();
+      ctx.shadowColor = th.lanternGlow;
+      ctx.shadowBlur = 12;
+      drawStar5(rstX, rstY, 8.5, 3.6, th.goldBright);
+      ctx.restore();
+
+      // =========================================================================
+      // LAYER 7: ILLUMINATED METALLIC TITLE + SCALLOPED REFERENCE CARTOUCHE
+      // =========================================================================
       ctx.textAlign = 'center';
-      ctx.fillStyle = th.gold1;
-      ctx.font = '700 30px "Noto Sans Bengali", sans-serif';
-      ctx.fillText(`۞  ${shareCardCtx.badge || 'Furkan TV'}  ۞`, W / 2, 206);
+      ctx.textBaseline = 'alphabetic';
+      const badgeTitle = shareCardCtx.badge || 'Furkan TV';
+      ctx.save();
+      ctx.font = '700 50px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+      const titleY = 264;
+      const titleW = ctx.measureText(badgeTitle).width;
+      const titleGrad = makeGoldGrad(W / 2, titleY - 46, W / 2, titleY + 6);
+      ctx.shadowColor = 'rgba(0,0,0,0.48)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = titleGrad;
+      ctx.fillText(badgeTitle, W / 2, titleY);
+      ctx.restore();
 
-      // Reference Cartouche Pill
+      // Flanking vector 8-point golden rosette stars beside title
+      const rosOffset = Math.min(W / 2 - 140, titleW / 2 + 40);
+      drawGoldRosette(W / 2 - rosOffset, titleY - 15, 22);
+      drawGoldRosette(W / 2 + rosOffset, titleY - 15, 22);
+
+      // Ornate Scalloped Reference Cartouche Pill
       const refStr = shareCardCtx.ref || '';
       if (refStr) {
-        ctx.font = '600 23px "Noto Sans Bengali", sans-serif';
-        const refW = Math.min(W - 220, ctx.measureText(refStr).width + 64);
-        const rx = (W - refW) / 2;
-        const ry = 224;
-        const rh = 44;
         ctx.save();
-        ctx.fillStyle = th.pillBg;
-        ctx.strokeStyle = th.gold3;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(rx, ry, refW, rh, 22);
-        else { ctx.moveTo(rx + 22, ry); ctx.arcTo(rx + refW, ry, rx + refW, ry + rh, 22); ctx.arcTo(rx + refW, ry + rh, rx, ry + rh, 22); ctx.arcTo(rx, ry + rh, rx, ry, 22); ctx.arcTo(rx, ry, rx + refW, ry, 22); ctx.closePath(); }
+        ctx.font = '600 26px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+        const refW = Math.max(300, Math.min(W - 250, ctx.measureText(refStr).width + 88));
+        const refCy = 314;
+        const refH = 52;
+        ctx.shadowColor = 'rgba(0,0,0,0.42)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 3;
+        traceIslamicCartouche(W / 2, refCy, refW, refH, 16);
+        ctx.fillStyle = th.cartoucheBg;
         ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.strokeStyle = goldDiag;
+        ctx.lineWidth = 2.2;
         ctx.stroke();
-        ctx.fillStyle = th.bn;
-        ctx.fillText(refStr, W / 2, ry + 30);
+        // Inner delicate hairline cartouche border
+        traceIslamicCartouche(W / 2, refCy, refW - 12, refH - 10, 12);
+        ctx.strokeStyle = th.goldHi;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = th.refCol;
+        ctx.fillText(refStr, W / 2, refCy + 9);
         ctx.restore();
       }
 
-      // 6. Main Centered Calligraphic Body
-      const bodyStartY = 304 + Math.max(0, Math.floor((H - 470 - contentH) / 2));
-      let y = bodyStartY;
+      // =========================================================================
+      // LAYER 8: CALLIGRAPHIC ARABIC BODY + GILDED BRACKETS + ORNATE DIVIDER
+      // =========================================================================
+      // Helper: Ornate gilded Quranic ayah bracket (flanking left & right)
+      const drawAyahBracket = (bx, by, hScale, side) => {
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(side, 1);
+        const s = hScale;
+        const bg = makeGoldGrad(-16 * s, -34 * s, 16 * s, 34 * s);
+        ctx.strokeStyle = bg;
+        ctx.fillStyle = bg;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 2.6 * s;
+        ctx.beginPath();
+        ctx.moveTo(-4 * s, -34 * s);
+        ctx.bezierCurveTo(10 * s, -22 * s, 13 * s, -8 * s, 16 * s, 0);
+        ctx.bezierCurveTo(13 * s, 8 * s, 10 * s, 22 * s, -4 * s, 34 * s);
+        ctx.stroke();
+        ctx.lineWidth = 1.25 * s;
+        ctx.beginPath();
+        ctx.moveTo(-6 * s, -24 * s);
+        ctx.bezierCurveTo(4 * s, -14 * s, 6 * s, -4 * s, 8 * s, 0);
+        ctx.bezierCurveTo(6 * s, 4 * s, 4 * s, 14 * s, -6 * s, 24 * s);
+        ctx.stroke();
+        drawGoldRosette(12 * s, 0, 10 * s);
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath(); ctx.arc(-6 * s, -35 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-6 * s, 35 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      const bodyTopLimit = 368;
+      const bodyBottomLimit = H - 224;
+      const availH = Math.max(contentH, bodyBottomLimit - bodyTopLimit);
+      let y = bodyTopLimit + Math.max(0, Math.floor((availH - contentH) * 0.43));
 
       if (arLines.length) {
         ctx.save();
         ctx.font = arFont;
-        ctx.fillStyle = th.ar;
+        ctx.direction = 'rtl';
+        const arBlockTop = y;
+        let maxLineW = 0;
+        for (const ln of arLines) maxLineW = Math.max(maxLineW, ctx.measureText(ln).width);
+
+        const arGrad = ctx.createLinearGradient(0, arBlockTop, 0, arBlockTop + arLines.length * arLineH);
+        arGrad.addColorStop(0, th.arHi);
+        arGrad.addColorStop(1, th.arLo);
+        ctx.fillStyle = arGrad;
         ctx.shadowColor = th.arShadow;
         ctx.shadowBlur = 16;
-        ctx.direction = 'rtl';
+        ctx.shadowOffsetY = 2;
+
         for (const ln of arLines) {
           y += arLineH;
           ctx.fillText(ln, W / 2, y);
@@ -4450,50 +5141,177 @@
         ctx.direction = 'ltr';
         ctx.restore();
 
-        // Ornate Calligraphic Arabesque Divider
-        y += 34;
+        // Draw gilded Quranic filigree brackets flanking the Arabic block
+        if (isQuran) {
+          const arMidY = arBlockTop + (arLines.length * arLineH) / 2 + arSize * 0.14;
+          const bOffset = Math.min(W / 2 - 122, maxLineW / 2 + 28);
+          const bScale = arLines.length === 1 ? Math.max(0.85, Math.min(1.15, arSize / 58)) : 1.05;
+          drawAyahBracket(W / 2 - bOffset, arMidY, bScale, -1);
+          drawAyahBracket(W / 2 + bOffset, arMidY, bScale, 1);
+        }
+
+        // Ornate Gold Filigree Arabesque Divider
+        y += 40;
         ctx.save();
-        ctx.strokeStyle = goldGrad;
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 210, y); ctx.lineTo(W / 2 - 34, y); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(W / 2 + 34, y); ctx.lineTo(W / 2 + 210, y); ctx.stroke();
-        drawStar8(W / 2, y, 10, th.gold1, 0.95, th.pillBg);
+        const divGradL = ctx.createLinearGradient(W / 2 - 230, y, W / 2 - 24, y);
+        divGradL.addColorStop(0, 'rgba(212,166,74,0)');
+        divGradL.addColorStop(0.25, th.goldMid);
+        divGradL.addColorStop(1, th.goldHi);
+        const divGradR = ctx.createLinearGradient(W / 2 + 24, y, W / 2 + 230, y);
+        divGradR.addColorStop(0, th.goldHi);
+        divGradR.addColorStop(0.75, th.goldMid);
+        divGradR.addColorStop(1, 'rgba(212,166,74,0)');
+
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = divGradL;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 230, y); ctx.lineTo(W / 2 - 26, y); ctx.stroke();
+        ctx.strokeStyle = divGradR;
+        ctx.beginPath(); ctx.moveTo(W / 2 + 26, y); ctx.lineTo(W / 2 + 230, y); ctx.stroke();
+
+        // Mirrored arabesque scroll flourishes beside central star
+        [-1, 1].forEach(dir => {
+          ctx.save();
+          ctx.translate(W / 2, y);
+          ctx.scale(dir, 1);
+          ctx.strokeStyle = th.goldHi;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(22, 0);
+          ctx.bezierCurveTo(34, -12, 50, -10, 56, -2);
+          ctx.bezierCurveTo(60, 4, 72, 10, 84, 0);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(22, 0);
+          ctx.bezierCurveTo(34, 12, 50, 10, 56, 2);
+          ctx.stroke();
+          ctx.fillStyle = th.goldBright;
+          ctx.beginPath(); ctx.arc(40, 0, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+        drawGoldRosette(W / 2, y, 13);
         ctx.restore();
-        y += 20;
+        y += 22;
       }
 
       if (pronLines.length) {
+        ctx.save();
         ctx.font = pronFont;
         ctx.fillStyle = th.pron;
+        ctx.shadowColor = 'rgba(0,0,0,0.38)';
+        ctx.shadowBlur = 4;
         for (const ln of pronLines) {
           y += pronLineH;
           ctx.fillText(ln, W / 2, y);
         }
-        y += 22;
+        ctx.restore();
+        y += 24;
       }
 
       if (bnLines.length) {
+        ctx.save();
         ctx.font = bnFont;
         ctx.fillStyle = th.bn;
+        ctx.shadowColor = 'rgba(0,0,0,0.42)';
+        ctx.shadowBlur = 6;
         for (const ln of bnLines) {
           y += bnLineH;
           ctx.fillText(ln, W / 2, y);
         }
+        ctx.restore();
       }
 
-      // 7. Illuminated Calligraphic Footer Seal
+      // =========================================================================
+      // LAYER 9: ROYAL GILDED FOOTER CARTOUCHE & ARABESQUE CREST
+      // =========================================================================
+      const footCy = H - 108;
+      const footW = 478;
+      const footH = 86;
+
+      // Top arabesque crest above footer cartouche
       ctx.save();
-      ctx.strokeStyle = goldGrad;
-      ctx.globalAlpha = 0.6;
+      const crestY = footCy - footH / 2 - 11;
+      const flL = ctx.createLinearGradient(W / 2 - 188, crestY, W / 2 - 58, crestY);
+      flL.addColorStop(0, 'rgba(212,166,74,0)'); flL.addColorStop(1, th.goldHi);
+      const flR = ctx.createLinearGradient(W / 2 + 58, crestY, W / 2 + 188, crestY);
+      flR.addColorStop(0, th.goldHi); flR.addColorStop(1, 'rgba(212,166,74,0)');
       ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(150, H - 144); ctx.lineTo(W - 150, H - 144); ctx.stroke();
+      ctx.strokeStyle = flL; ctx.beginPath(); ctx.moveTo(W / 2 - 188, crestY); ctx.lineTo(W / 2 - 56, crestY); ctx.stroke();
+      ctx.strokeStyle = flR; ctx.beginPath(); ctx.moveTo(W / 2 + 56, crestY); ctx.lineTo(W / 2 + 188, crestY); ctx.stroke();
+
+      // Central teardrop crown bud
+      ctx.fillStyle = makeGoldGrad(W / 2, crestY - 22, W / 2, crestY + 4);
+      ctx.beginPath();
+      ctx.moveTo(W / 2, crestY - 23);
+      ctx.bezierCurveTo(W / 2 + 11, crestY - 12, W / 2 + 8, crestY + 2, W / 2, crestY + 4);
+      ctx.bezierCurveTo(W / 2 - 8, crestY + 2, W / 2 - 11, crestY - 12, W / 2, crestY - 23);
+      ctx.closePath();
+      ctx.fill();
+
+      // Mirrored curling leaves flanking crest
+      [-1, 1].forEach(dir => {
+        ctx.save();
+        ctx.translate(W / 2, crestY);
+        ctx.scale(dir, 1);
+        ctx.strokeStyle = goldDiag;
+        ctx.lineWidth = 2.0;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(8, 2);
+        ctx.bezierCurveTo(20, -14, 34, -12, 36, -2);
+        ctx.bezierCurveTo(38, 6, 48, 4, 52, -4);
+        ctx.stroke();
+        drawRumiLeaf(10, -2, -0.55, 22, 7.5, 1, goldDiag);
+        ctx.fillStyle = th.goldBright;
+        ctx.beginPath(); ctx.arc(24, -1, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+
+      // Side lotus ear scrolls flanking left & right ends of footer cartouche
+      [-1, 1].forEach(dir => {
+        ctx.save();
+        ctx.translate(W / 2 + dir * (footW / 2 + 12), footCy);
+        ctx.scale(dir, 1);
+        drawRumiLeaf(0, 0, -0.55, 24, 9, 1, goldDiag);
+        drawRumiLeaf(0, 0, 0.55, 24, 9, -1, goldDiag);
+        drawRumiLeaf(2, 0, 0, 26, 8, 1, goldDiag);
+        ctx.restore();
+      });
+
+      // Main Footer Scalloped Cartouche
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.48)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+      traceIslamicCartouche(W / 2, footCy, footW, footH, 20);
+      ctx.fillStyle = th.footerBg;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = goldDiag;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      traceIslamicCartouche(W / 2, footCy, footW - 14, footH - 12, 15);
+      ctx.strokeStyle = th.goldHi;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1.0;
+      ctx.stroke();
       ctx.globalAlpha = 1;
-      ctx.fillStyle = th.gold1;
-      ctx.font = '700 30px "Noto Sans Bengali", sans-serif';
-      ctx.fillText('۞  Furkan TV  ۞', W / 2, H - 102);
-      ctx.fillStyle = th.muted;
-      ctx.font = '500 18px "Noto Sans Bengali", sans-serif';
-      ctx.fillText('আল-কুরআন • সিহাহ সিত্তাহ • মাসনুন দু\'আ', W / 2, H - 76);
+
+      // Footer Brand Title: [Rosette] Furkan TV [Rosette]
+      const brandStr = 'Furkan TV';
+      ctx.font = '700 31px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+      const brandW = ctx.measureText(brandStr).width;
+      const brandGrad = makeGoldGrad(W / 2, footCy - 26, W / 2, footCy + 4);
+      ctx.fillStyle = brandGrad;
+      ctx.fillText(brandStr, W / 2, footCy - 4);
+      drawGoldRosette(W / 2 - brandW / 2 - 26, footCy - 14, 13);
+      drawGoldRosette(W / 2 + brandW / 2 + 26, footCy - 14, 13);
+
+      // Footer Subtitle
+      ctx.fillStyle = th.sub;
+      ctx.font = '500 19px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
+      ctx.fillText('আল-কুরআন • সিহাহ সিত্তাহ • মাসনুন দু\'আ', W / 2, footCy + 25);
       ctx.restore();
     }
 
@@ -4520,7 +5338,7 @@
             <button id="share-modal-close" type="button" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs cursor-pointer">✕</button>
           </div>
           <div class="flex justify-center bg-[var(--content)] border border-[var(--border)] rounded-xl p-2">
-            <canvas id="share-card-canvas" width="1080" height="1140" class="w-full max-w-[340px] h-auto rounded-lg shadow-xl"></canvas>
+            <canvas id="share-card-canvas" width="1080" height="1180" class="w-full max-w-[340px] h-auto rounded-lg shadow-xl"></canvas>
           </div>
           <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
             <div class="flex items-center gap-1.5 flex-wrap">
