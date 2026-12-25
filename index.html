@@ -3371,58 +3371,49 @@
             <div class="lg:col-span-5 space-y-3">
               <div class="home-sec-label"><span>আসন্ন ইসলামী দিবস ও অনুপ্রেরণা</span></div>
 
-              <!-- 6. Ramadan & Islamic Milestones Infographic -->
+              <!-- 6. Ramadan & Islamic Milestones Compact Infographic (Dates & Footnote live in Hijri Calendar) -->
               ${(() => {
                 const evData = getUpcomingIslamicEvents();
                 const ram = evData.ramadan;
                 const featured = evData.inRamadan
                   ? {
                       title: `রমজান মুবারক • আজ ${toBnNum(evData.todayH.day)}তম রোজা`,
-                      sub: evData.eidFitr ? `ঈদুল ফিতর: সম্ভাব্য ${evData.eidFitr.gregBn}` : 'বরকতময় মাস চলমান',
                       badgeVal: evData.eidFitr ? toBnNum(evData.eidFitr.daysLeft) : 'চলমান',
                       badgeSub: evData.eidFitr ? 'দিন বাকি' : 'রমজান'
                     }
                   : (ram ? {
                       title: ram.bn,
-                      sub: `${ram.hijriLbl}, ${toBnNum(ram.hijriYear)} হিজরি • সম্ভাব্য ${ram.gregBn}`,
                       badgeVal: ram.daysLeft === 0 ? 'আজ' : toBnNum(ram.daysLeft),
                       badgeSub: ram.daysLeft === 0 ? 'শুরু' : 'দিন বাকি'
                     } : null);
                 const otherEvents = evData.list.filter(x => x.id !== 'ramadan').slice(0, 4);
                 const fmtDays = d => d === 0 ? 'আজ' : (d === 1 ? 'আগামীকাল' : `${toBnNum(d)} দিন`);
                 return `
-                  <section id="home-islamic-countdown" class="infog-card p-3.5 space-y-3">
+                  <section id="home-islamic-countdown" class="infog-card p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                      <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('moon','w-4 h-4 text-[var(--success)]')}<span>রমজান ও ইসলামী দিবস</span></h2>
-                      <span class="text-[11px] text-[var(--muted-foreground)]">${getHijriDateString(new Date())}</span>
+                      <h2 class="text-sm font-bold flex items-center gap-1.5 min-w-0">${ico('moon','w-4 h-4 text-[var(--success)] shrink-0')}<span class="truncate">রমজান ও ইসলামী দিবস</span></h2>
+                      <span class="text-xs text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">${getHijriDateString(times.cityDate)}</span>
                     </div>
                     ${featured ? `
-                      <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-3">
-                        <div class="min-w-0 space-y-0.5">
-                          <p class="text-xs font-bold text-[var(--success)] flex items-center gap-1.5">${ico('moon','w-3.5 h-3.5')}<span>${featured.title}</span></p>
-                          <p class="text-[11px] text-[var(--muted-foreground)]">${featured.sub}</p>
-                        </div>
-                        <div class="shrink-0 text-center px-3 py-1.5 rounded-xl bg-[var(--card)]">
-                          <span class="block text-lg font-extrabold leading-none text-[var(--success)] tabular-nums">${featured.badgeVal}</span>
-                          <span class="block text-[10px] text-[var(--muted-foreground)] mt-0.5">${featured.badgeSub}</span>
+                      <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                        <p class="text-sm font-bold text-[var(--success)] flex items-center gap-1.5 min-w-0">${ico('moon','w-4 h-4 shrink-0')}<span>${featured.title}</span></p>
+                        <div class="shrink-0 inline-flex items-baseline gap-1 px-2.5 py-1 rounded-xl bg-[var(--card)]">
+                          <span class="text-lg font-extrabold leading-none text-[var(--success)] tabular-nums">${featured.badgeVal}</span>
+                          <span class="text-xs text-[var(--muted-foreground)] font-semibold">${featured.badgeSub}</span>
                         </div>
                       </div>
                     ` : ''}
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="grid grid-cols-2 gap-1.5">
                       ${otherEvents.map(ev => `
                         <div class="p-2.5 rounded-xl bg-[var(--content)] flex flex-col justify-between gap-1.5">
-                          <div class="flex items-center justify-between gap-1">
-                            <span class="text-[var(--success)] shrink-0">${ico(ev.icon,'w-3.5 h-3.5')}</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full emerald-pill tabular-nums">${fmtDays(ev.daysLeft)}</span>
+                          <div class="flex items-start gap-1.5">
+                            <span class="text-[var(--success)] shrink-0 mt-0.5">${ico(ev.icon,'w-4 h-4')}</span>
+                            <p class="text-sm font-bold leading-snug text-[var(--foreground)]">${ev.bn}</p>
                           </div>
-                          <div class="min-w-0">
-                            <p class="text-xs font-bold leading-snug truncate">${ev.bn}</p>
-                            <p class="text-[10px] text-[var(--muted-foreground)] truncate mt-0.5">${ev.hijriLbl} • ${ev.gregBn}</p>
-                          </div>
+                          <p class="text-lg font-extrabold text-[var(--success)] tabular-nums leading-tight pl-5">${fmtDays(ev.daysLeft)}</p>
                         </div>
                       `).join('')}
                     </div>
-                    <p class="text-[10px] text-[var(--muted-foreground)] text-right opacity-80">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
                   </section>
                 `;
               })()}
@@ -8324,6 +8315,61 @@
             </div>
             <p class="text-[11px] text-[var(--muted-foreground)] text-right">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
           </section>
+
+          ${(() => {
+            const evData = getUpcomingIslamicEvents();
+            const ram = evData.ramadan;
+            const featured = evData.inRamadan
+              ? {
+                  title: `রমজান মুবারক • আজ ${toBnNum(evData.todayH.day)}তম রোজা`,
+                  sub: evData.eidFitr ? `ঈদুল ফিতর: সম্ভাব্য ${evData.eidFitr.gregBn}` : 'বরকতময় মাস চলমান',
+                  badgeVal: evData.eidFitr ? toBnNum(evData.eidFitr.daysLeft) : 'চলমান',
+                  badgeSub: evData.eidFitr ? 'দিন বাকি' : 'রমজান'
+                }
+              : (ram ? {
+                  title: ram.bn,
+                  sub: `${ram.hijriLbl}, ${toBnNum(ram.hijriYear)} হিজরি • সম্ভাব্য ${ram.gregBn}`,
+                  badgeVal: ram.daysLeft === 0 ? 'আজ' : toBnNum(ram.daysLeft),
+                  badgeSub: ram.daysLeft === 0 ? 'শুরু' : 'দিন বাকি'
+                } : null);
+            const otherEvents = evData.list.filter(x => x.id !== 'ramadan');
+            const fmtDays = d => d === 0 ? 'আজ' : (d === 1 ? 'আগামীকাল' : `${toBnNum(d)} দিন`);
+            return `
+              <section id="cal-islamic-countdown" class="infog-card p-3 space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h2 class="text-sm font-bold flex items-center gap-1.5">${ico('moon','w-4 h-4 text-[var(--success)]')}<span>রমজান ও ইসলামী দিবস</span></h2>
+                  <span class="text-xs text-[var(--muted-foreground)]">${getHijriDateString(computePrayerTimes(getCity(), new Date(), state.mazhab).cityDate)}</span>
+                </div>
+                ${featured ? `
+                  <div class="emerald-tint rounded-xl px-3 py-2.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-0.5">
+                      <p class="text-sm font-bold text-[var(--success)] flex items-center gap-1.5">${ico('moon','w-4 h-4 shrink-0')}<span>${featured.title}</span></p>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-snug">${featured.sub}</p>
+                    </div>
+                    <div class="shrink-0 text-center px-3 py-1.5 rounded-xl bg-[var(--card)]">
+                      <span class="block text-lg font-extrabold leading-none text-[var(--success)] tabular-nums">${featured.badgeVal}</span>
+                      <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">${featured.badgeSub}</span>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${otherEvents.map(ev => `
+                    <div class="p-2.5 rounded-xl bg-[var(--content)] flex items-center justify-between gap-2.5">
+                      <div class="flex items-start gap-2 min-w-0">
+                        <span class="w-7 h-7 rounded-lg emerald-tint text-[var(--success)] inline-flex items-center justify-center shrink-0 mt-0.5">${ico(ev.icon,'w-4 h-4')}</span>
+                        <div class="min-w-0">
+                          <p class="text-sm font-bold leading-snug text-[var(--foreground)]">${ev.bn}</p>
+                          <p class="text-xs text-[var(--muted-foreground)] leading-snug mt-0.5">${ev.hijriLbl} • ${ev.gregBn}</p>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-full emerald-pill tabular-nums shrink-0 whitespace-nowrap">${fmtDays(ev.daysLeft)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] text-right opacity-85">* হিজরি তারিখ চাঁদ দেখার ওপর নির্ভরশীল (±১ দিন)</p>
+              </section>
+            `;
+          })()}
         </div>
       `;
     }
