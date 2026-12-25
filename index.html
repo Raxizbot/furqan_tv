@@ -135,6 +135,47 @@
       vertical-align: middle;
       user-select: none;
     }
+    .icon-filter-row { column-gap: 7px !important; row-gap: 8px !important; }
+    .icon-has-warn {
+      background: color-mix(in srgb, var(--warning) 16%, var(--content)) !important;
+      border-color: color-mix(in srgb, var(--warning) 62%, var(--border)) !important;
+      color: var(--warning) !important;
+    }
+    .icon-has-success {
+      background: color-mix(in srgb, var(--success) 16%, var(--content)) !important;
+      border-color: color-mix(in srgb, var(--success) 62%, var(--border)) !important;
+      color: var(--success) !important;
+    }
+    .icon-has-primary {
+      background: color-mix(in srgb, var(--primary) 16%, var(--content)) !important;
+      border-color: color-mix(in srgb, var(--primary) 62%, var(--border)) !important;
+      color: var(--primary) !important;
+    }
+    .icon-count-pill {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3.5px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+      pointer-events: none;
+    }
+    .icon-count-warn { background: var(--warning); color: #0b1117; }
+    .icon-count-success { background: var(--success); color: var(--primary-foreground); }
+    .icon-count-primary { background: var(--primary); color: #06131f; }
+    html[data-theme="light"] .icon-count-warn,
+    html[data-theme="mushaf"] .icon-count-warn,
+    html[data-theme="light"] .icon-count-primary,
+    html[data-theme="mushaf"] .icon-count-primary { color: #ffffff; }
     .game-opt-btn { transition: transform .12s ease, border-color .15s ease, background-color .15s ease; }
     .game-opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
     .mem-card { min-height: 92px; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
@@ -406,6 +447,10 @@
     const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
     function toArNum(val) {
       return String(val).replace(/\d/g, d => AR_DIGITS[+d]);
+    }
+    function iconCountBadge(count, tone = 'success') {
+      if (!count || count <= 0) return '';
+      return `<span class="icon-count-pill icon-count-${tone} tabular-nums">${toBnNum(count)}</span>`;
     }
 
     const UI_TEXT = {
@@ -5499,13 +5544,13 @@
               <button data-tafsir-ayah="${key}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${tafsirOpen ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="আয়াতের ব্যাখ্যা" aria-label="ব্যাখ্যা">
                 ${UI_ICONS.book}
               </button>
-              <button data-tag-ayah="${key}" data-tag-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getAyahTags(key).length ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="আয়াত ট্যাগ করুন${getAyahTags(key).length ? ` (${toBnNum(getAyahTags(key).length)})` : ''}" aria-label="ট্যাগ">
-                ${UI_ICONS.tag}
+              <button data-tag-ayah="${key}" data-tag-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="relative inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getAyahTags(key).length ? 'icon-has-success font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="আয়াত ট্যাগ করুন${getAyahTags(key).length ? ` (${toBnNum(getAyahTags(key).length)})` : ''}" aria-label="ট্যাগ">
+                ${UI_ICONS.tag}${iconCountBadge(getAyahTags(key).length, 'success')}
               </button>
-              <button data-bookmark="${key}" data-bm-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isSaved ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${isSaved ? `বুকমার্ক: ${escapeHtml(getBookmarkCategoryName('ayah', key))}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক">
+              <button data-bookmark="${key}" data-bm-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isSaved ? 'icon-has-success font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${isSaved ? `বুকমার্ক: ${escapeHtml(getBookmarkCategoryName('ayah', key))}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক">
                 ${isSaved ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}
               </button>
-              <button data-edit-note="ayah:${key}" data-note-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getResearchNote('ayah:' + key) ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${getResearchNote('ayah:' + key) ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট">
+              <button data-edit-note="ayah:${key}" data-note-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getResearchNote('ayah:' + key) ? 'icon-has-primary font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}" title="${getResearchNote('ayah:' + key) ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট">
                 ${UI_ICONS.note}
               </button>
               <button data-clear-hl="${key}" type="button" title="এই আয়াতের সব হাইলাইট মুছুন (${toBnNum(countAyahHighlights(key))})" aria-label="হাইলাইট মুছুন" class="${countAyahHighlights(key) ? '' : 'hidden'} text-xs px-2 py-1 rounded-lg border border-[var(--warning)] warning-pill cursor-pointer font-semibold">
@@ -5927,21 +5972,21 @@
               <select id="juz-select" class="text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-2 cursor-pointer">${juzOptions}</select>
             </div>
             <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
                 <button id="filter-all-surahs" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.quranMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">
                   সকল সূরা (${toBnNum(114)})
                 </button>
-                <button id="filter-marked-surahs" type="button" title="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" aria-label="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.quranMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">
-                  ★
+                <button id="filter-marked-surahs" type="button" title="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" aria-label="চিহ্নিত সূরা (${toBnNum(state.markedSurahs.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${(state.quranMarkedOnly || state.markedSurahs.length) ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">
+                  ★${iconCountBadge(state.markedSurahs.length, 'warn')}
                 </button>
-                <button id="toggle-qbm" type="button" title="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" aria-label="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.bookmark}
+                <button id="toggle-qbm" type="button" title="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" aria-label="বুকমার্ক আয়াত (${toBnNum(state.bookmarks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.bookmarks.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                  ${state.bookmarks.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.bookmarks.length, 'success')}
                 </button>
-                <button id="toggle-qnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.note}
+                <button id="toggle-qnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('ayah:'))})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${countNotesByPrefix('ayah:') ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                  ${UI_ICONS.note}${iconCountBadge(countNotesByPrefix('ayah:'), 'primary')}
                 </button>
-                <button id="toggle-qthemes" type="button" title="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(QURAN_THEMES.length)})" aria-label="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(QURAN_THEMES.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">
-                  ${UI_ICONS.tag}
+                <button id="toggle-qthemes" type="button" title="বিষয়ভিত্তিক ও ট্যাগ (${toBnNum(Object.keys(state.ayahTags || {}).length || QURAN_THEMES.length)})" aria-label="বিষয়ভিত্তিক ও ট্যাগ" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${Object.keys(state.ayahTags || {}).length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
+                  ${UI_ICONS.tag}${iconCountBadge(Object.keys(state.ayahTags || {}).length, 'success')}
                 </button>
                 <button id="toggle-khatam" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.khatamOpen ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">
                   ${ico('trophy','w-3.5 h-3.5 text-[var(--success)]')}<span>খতমে কুরআন (${toBnNum((state.khatamJuz || []).length)}/৩০)</span>
@@ -6063,8 +6108,9 @@
               ${cats.map(c => {
                 const active = state.duaCat === c.id;
                 const isFav = c.id === 'fav';
+                const cnt = countFor(c.id);
                 return `
-                  <button data-dua-cat="${c.id}" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? (isFav ? 'warning-pill border-[var(--warning)]' : 'emerald-pill border-[var(--success)]') : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${c.bn} (${toBnNum(countFor(c.id))})</button>
+                  <button data-dua-cat="${c.id}" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? (isFav ? 'warning-pill border-[var(--warning)]' : 'emerald-pill border-[var(--success)]') : (isFav && cnt > 0 ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]')}">${c.bn} (${toBnNum(cnt)})</button>
                 `;
               }).join('')}
             </div>
@@ -6239,7 +6285,7 @@
             <div class="flex items-center gap-1.5 flex-wrap shrink-0">
               <button data-clear-shl="${key}" type="button" title="এই সুন্নাহর সব হাইলাইট সরান (${toBnNum(hlCount)})" aria-label="হাইলাইট সরান" class="${hlCount ? '' : 'hidden'} text-xs px-2 py-1 rounded-lg warning-pill border border-[var(--warning)] font-semibold cursor-pointer">✕</button>
               <button data-bm-sunnah="${key}" data-bm-label="${escapeHtml(itemLabel)}" type="button" title="${isBm ? `বুকমার্ক: ${escapeHtml(bmCatName)}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isBm ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">${isBm ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}</button>
-              <button data-edit-note="${escapeHtml(noteKey)}" data-note-label="${escapeHtml(itemLabel)}" type="button" title="${hasNote ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${hasNote ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">${UI_ICONS.note}</button>
+              <button data-edit-note="${escapeHtml(noteKey)}" data-note-label="${escapeHtml(itemLabel)}" type="button" title="${hasNote ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${hasNote ? 'icon-has-primary font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}</button>
               <button data-copy-sunnah="${key}" type="button" title="সুন্নাহ কপি করুন" aria-label="সুন্নাহ কপি করুন" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer">${UI_ICONS.copy}</button>
               <button data-share-sunnah="${key}" type="button" title="ইমেজ কার্ড শেয়ার" aria-label="ইমেজ কার্ড শেয়ার" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer">${UI_ICONS.share}</button>
             </div>
@@ -6340,9 +6386,9 @@
             <div class="sticky surah-sticky-bar bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap shadow-lg">
               <button id="sunnah-back-btn" type="button" title="সকল সুন্নাহ বিভাগে ফিরে যান" aria-label="সকল সুন্নাহ বিভাগে ফিরে যান" class="px-2.5 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer inline-flex items-center justify-center shrink-0">${ico('arrowLeft','w-4 h-4')}</button>
               <h2 class="text-sm font-bold flex items-center gap-1.5">${ico(cat.icon,'w-4 h-4 text-[var(--success)]')}<span>${escapeHtml(cat.title)} (${toBnNum(cat.items.length)}টি)</span></h2>
-              <div class="flex items-center gap-1.5">
-                <button id="toggle-sunnah-favs" type="button" title="বুকমার্ক (${toBnNum(state.favSunnahs.length)})" aria-label="বুকমার্ক (${toBnNum(state.favSunnahs.length)})" class="inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${ico('bookmark','w-3.5 h-3.5 text-[var(--success)]')}</button>
-                <button id="toggle-sunnah-notes" type="button" title="নোট (${toBnNum(totalNotes)})" aria-label="নোট (${toBnNum(totalNotes)})" class="inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${ico('note','w-3.5 h-3.5 text-[var(--success)]')}</button>
+              <div class="flex items-center gap-1.5 icon-filter-row">
+                <button id="toggle-sunnah-favs" type="button" title="বুকমার্ক (${toBnNum(state.favSunnahs.length)})" aria-label="বুকমার্ক (${toBnNum(state.favSunnahs.length)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${state.favSunnahs.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.favSunnahs.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.favSunnahs.length, 'success')}</button>
+                <button id="toggle-sunnah-notes" type="button" title="নোট (${toBnNum(totalNotes)})" aria-label="নোট (${toBnNum(totalNotes)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${totalNotes ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}${iconCountBadge(totalNotes, 'primary')}</button>
               </div>
             </div>
 
@@ -6396,9 +6442,9 @@
                 <h2 class="text-base font-bold flex items-center gap-1.5">${ico('sparkle','w-4 h-4 text-[var(--success)]')}<span>দৈনন্দিন সুন্নাহসমূহ (${toBnNum(SUNNAH_DATA.length)}টি বিভাগ • ${toBnNum(totalItems)}টি সুন্নাহ)</span></h2>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">রাসূলুল্লাহ (ﷺ)-এর দৈনন্দিন জীবনের প্রামাণিক সুন্নাহ, বুকমার্ক, নোট, হাইলাইট ও হাদিস সূত্র</p>
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button id="toggle-sunnah-favs" type="button" title="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" aria-label="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" class="inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${ico('bookmark','w-3.5 h-3.5 text-[var(--success)]')}</button>
-                <button id="toggle-sunnah-notes" type="button" title="আমার নোট (${toBnNum(totalNotes)})" aria-label="আমার নোট (${toBnNum(totalNotes)})" class="inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--success)] font-semibold cursor-pointer">${ico('note','w-3.5 h-3.5 text-[var(--success)]')}</button>
+              <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
+                <button id="toggle-sunnah-favs" type="button" title="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" aria-label="বুকমার্ক সুন্নাহ (${toBnNum(state.favSunnahs.length)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${state.favSunnahs.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.favSunnahs.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.favSunnahs.length, 'success')}</button>
+                <button id="toggle-sunnah-notes" type="button" title="আমার নোট (${toBnNum(totalNotes)})" aria-label="আমার নোট (${toBnNum(totalNotes)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${totalNotes ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}${iconCountBadge(totalNotes, 'primary')}</button>
               </div>
             </div>
             <input id="sunnah-search" type="search" value="${escapeHtml(state.sunnahQuery)}" placeholder="সুন্নাহ বিভাগ বা যেকোনো সুন্নাহ খুঁজুন (যেমন: ওযু, ঘুমানো, জুমুআ, সফর)..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[var(--success)]" />
@@ -6591,7 +6637,7 @@
               <button data-hbookmark="${h.id}" data-hbm-label="${escapeHtml(h.ref)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isSaved ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${isSaved ? `বুকমার্ক: ${escapeHtml(getBookmarkCategoryName('hadith', h.id))}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক">
                 ${isSaved ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}
               </button>
-              <button data-edit-note="hadith:${h.id}" data-note-label="${escapeHtml(h.ref)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getResearchNote('hadith:' + h.id) ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${getResearchNote('hadith:' + h.id) ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট">
+              <button data-edit-note="hadith:${h.id}" data-note-label="${escapeHtml(h.ref)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getResearchNote('hadith:' + h.id) ? 'icon-has-primary font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}" title="${getResearchNote('hadith:' + h.id) ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট">
                 ${UI_ICONS.note}
               </button>
               <button data-copy-hadith="${h.id}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="হাদিস কপি করুন" aria-label="হাদিস কপি করুন">
@@ -6709,9 +6755,9 @@
                   <button id="hadith-books-back" type="button" title="সকল হাদিস গ্রন্থে ফিরে যান" aria-label="সকল হাদিস গ্রন্থে ফিরে যান" class="px-2.5 py-1.5 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer inline-flex items-center justify-center shrink-0">${ico('arrowLeft','w-4 h-4')}</button>
                   <span class="text-sm font-bold">${bookObj.nameBn} — ${toBnNum(chapsMeta.length)} অধ্যায় (${toBnNum(bookObj.totalCount)} হাদিস)</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-xs">
+                <div class="flex items-center gap-1.5 text-xs icon-filter-row">
                   <button id="bk-filter-all" class="px-2.5 py-1 rounded-xl border cursor-pointer font-semibold ${!state.bukhariMarkedOnly ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">সব অধ্যায় (${toBnNum(chapsMeta.length)})</button>
-                  <button id="bk-filter-marked" type="button" title="চিহ্নিত অধ্যায় (${toBnNum(markedChaps.length)})" aria-label="চিহ্নিত অধ্যায় (${toBnNum(markedChaps.length)})" class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl border cursor-pointer font-semibold ${state.bukhariMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">★</button>
+                  <button id="bk-filter-marked" type="button" title="চিহ্নিত অধ্যায় (${toBnNum(markedChaps.length)})" aria-label="চিহ্নিত অধ্যায় (${toBnNum(markedChaps.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1 rounded-xl border cursor-pointer font-semibold ${(state.bukhariMarkedOnly || markedChaps.length) ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">★${iconCountBadge(markedChaps.length, 'warn')}</button>
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
@@ -6919,11 +6965,11 @@
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
             <input id="hadith-search" type="search" value="${escapeHtml(state.hadithQuery)}" placeholder="আসল হাদিস নম্বর (যেমন: ১, ৫২৭, ১৮৪৪) বা বাংলা/আরবি শব্দ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
             <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
                 <button id="filter-all-hbooks" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.hadithMarkedOnly && !q ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">সকল গ্রন্থ (${toBnNum(HADITH_BOOKS.length)})</button>
-                <button id="filter-marked-hbooks" type="button" title="চিহ্নিত গ্রন্থ (${toBnNum(state.markedHadithBooks.length)})" aria-label="চিহ্নিত গ্রন্থ (${toBnNum(state.markedHadithBooks.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.hadithMarkedOnly ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">★</button>
-                <button id="toggle-hbm" type="button" title="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" aria-label="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">${UI_ICONS.bookmark}</button>
-                <button id="toggle-hnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]">${UI_ICONS.note}</button>
+                <button id="filter-marked-hbooks" type="button" title="চিহ্নিত গ্রন্থ (${toBnNum(state.markedHadithBooks.length)})" aria-label="চিহ্নিত গ্রন্থ (${toBnNum(state.markedHadithBooks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${(state.hadithMarkedOnly || state.markedHadithBooks.length) ? 'icon-has-warn' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--warning)]'}">★${iconCountBadge(state.markedHadithBooks.length, 'warn')}</button>
+                <button id="toggle-hbm" type="button" title="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" aria-label="বুকমার্ক হাদিস (${toBnNum(state.hadithBookmarks.length)})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${state.hadithBookmarks.length ? 'icon-has-success' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--success)]'}">${state.hadithBookmarks.length ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}${iconCountBadge(state.hadithBookmarks.length, 'success')}</button>
+                <button id="toggle-hnotes" type="button" title="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" aria-label="আমার নোট (${toBnNum(countNotesByPrefix('hadith:'))})" class="relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer font-semibold ${countNotesByPrefix('hadith:') ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}${iconCountBadge(countNotesByPrefix('hadith:'), 'primary')}</button>
               </div>
               <span class="text-xs text-[var(--muted-foreground)]">${BUKHARI_LOADED ? '✓ সিহাহ সিত্তাহ + ১৯২৫ প্রেক্ষাপট ও ব্যাখ্যা অফলাইন প্রস্তুত' : 'হাদিস ডেটাবেজ প্রস্তুত হচ্ছে...'}</span>
             </div>
