@@ -2792,11 +2792,12 @@
       const hAmalRingC = 2 * Math.PI * 26;
       const hAmalRingOff = hAmalRingC * (1 - hAmalPct / 100);
       const hAmalLast7 = [];
+      const hAmalDayNamesBn = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
       for (let bi = 6; bi >= 0; bi--) {
         const bk = dateKeyOffset(bi);
         const bd = parseDateKeyLocal(bk);
         const bSum = getAmalDaySummary(bk);
-        hAmalLast7.push({ label: bi === 0 ? 'আজ' : BN_DAYS[bd.getDay()].slice(0, 2), pct: bSum.pct, isToday: bi === 0 });
+        hAmalLast7.push({ label: bi === 0 ? 'আজ' : hAmalDayNamesBn[bd.getDay()], pct: bSum.pct, isToday: bi === 0 });
       }
 
       const companion = getHomeCompanionSuggestion(times.cityDate);
@@ -8242,7 +8243,7 @@
         const [cy, cm] = mk.split('-').map(Number);
         const firstDow = new Date(cy, cm - 1, 1).getDay();
         const daysInM = new Date(cy, cm, 0).getDate();
-        const weekNames = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'];
+        const weekNames = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
         const cells = [];
         for (let i = 0; i < firstDow; i++) cells.push('<div></div>');
         for (let d = 1; d <= daysInM; d++) {
