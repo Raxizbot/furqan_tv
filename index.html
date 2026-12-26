@@ -5972,7 +5972,7 @@
           // Desktop/Web fallback (NEVER triggers file download): copy PNG image + open target platform
           const copied = await copyCardImageToClipboard();
           const shareTxt = buildShareText();
-          const appUrl = 'https://raxizbot.github.io/furqan_tv/';
+          const appUrl = (typeof window !== 'undefined' && /^https?:/.test(window.location.origin)) ? (window.location.origin + window.location.pathname) : 'https://furkan-tv-fqt4jd2kmq-de.a.run.app/';
           if (kind === 'whatsapp') {
             window.open(`https://wa.me/?text=${encodeURIComponent(shareTxt)}`, '_blank', 'noopener,noreferrer');
             showToast(copied ? 'ছবি কপি হয়েছে — WhatsApp-এ সরাসরি পেস্ট করে পাঠান' : 'WhatsApp-এ শেয়ারের জন্য খোলা হয়েছে');
