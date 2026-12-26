@@ -788,6 +788,65 @@
     }
     @keyframes authSpin { to { transform: rotate(360deg); } }
     .auth-spin { animation: authSpin 0.85s linear infinite; }
+    /* Unified Search Input with Left Search Icon (Rev 3) */
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .search-box-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--muted-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-box-wrap input[type="search"] {
+      padding-left: 34px !important;
+    }
+    /* Prohibited Prayer Times subtle red surface (Rev 2) */
+    .prohibited-card {
+      border-radius: 16px;
+      padding: 10px 10px 8px;
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .prohibited-strip {
+      border-radius: 12px;
+      border: 1px solid rgba(239, 68, 68, 0.24);
+      background: rgba(239, 68, 68, 0.06);
+    }
+    .prohibited-strip > div + div {
+      border-left: 1px solid rgba(239, 68, 68, 0.22);
+    }
+    html[data-theme="light"] .prohibited-card,
+    html[data-theme="mushaf"] .prohibited-card {
+      background: rgba(220, 38, 38, 0.07);
+      border-color: rgba(220, 38, 38, 0.32);
+    }
+    /* Live Waqt LED Bulb Indicator (Rev 6) */
+    .waqt-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .waqt-led-green {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+    .waqt-led-red {
+      background: #ef4444;
+      box-shadow: 0 0 9px rgba(239, 68, 68, 0.92), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -915,9 +974,9 @@
         maghrib: 'মাগরিব',
         isha: 'ইশা',
         prohibited_times: 'নামাজের নিষিদ্ধ সময়',
-        prohibited_sunrise: 'সূর্যোদয়ের পর',
+        prohibited_sunrise: 'সূর্যোদয়',
         prohibited_zawal: 'দ্বিপ্রহর (যাওয়াল)',
-        prohibited_sunset: 'সূর্যাস্তের পূর্বে',
+        prohibited_sunset: 'সূর্যাস্ত',
         daily_ayah: 'আজকের আয়াত',
         daily_hadith: 'আজকের হাদিস',
         prayer_schedule: 'আজকের নামাজের সময়সূচী',
@@ -990,6 +1049,7 @@
       trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
       coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
       kaaba: '<path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/><path d="M4 6.5l8 4.5 8-4.5"/><path d="M12 11v11"/><path d="M4 10l8 4.5 8-4.5"/>',
+      dome: '<path d="M12 3v2.5"/><path d="M5 14c0-4.2 3.2-7.2 7-8.5 3.8 1.3 7 4.3 7 8.5"/><path d="M4 14h16v6H4z"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/>',
       info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
       sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
       leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
@@ -3060,7 +3120,7 @@
         ${cityMenuOpen ? `
           <div id="city-picker-menu" class="fixed left-1 right-1 sm:absolute sm:left-0 sm:right-auto sm:mt-1.5 sm:w-72 max-h-[70vh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl p-2 z-50 space-y-1.5">
             <div class="sticky top-0 bg-[var(--card)] pb-1.5 z-10">
-              <input id="city-picker-search" type="search" value="${escapeHtml(citySearchQuery)}" placeholder="জেলা খুঁজুন বা নিচে বিভাগ টগল করুন..." class="w-full text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--success)]" />
+              <div class="search-box-wrap w-full"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="city-picker-search" type="search" value="${escapeHtml(citySearchQuery)}" placeholder="জেলা খুঁজুন বা নিচে বিভাগ টগল করুন..." class="w-full text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--success)]" /></div>
             </div>
             <div class="space-y-1.5">${menuBody}</div>
           </div>
@@ -3179,10 +3239,18 @@
       return { current, next, list };
     }
 
+    function isProhibitedTimeNow(times) {
+      const h = times.nowHours;
+      return (h >= times.sunrise && h < times.ishraq)
+        || (h >= times.zawalStart && h < times.dhuhr)
+        || (h >= times.sunsetStart && h < times.sunset);
+    }
+
     function updateLiveCountdown() {
       if (state.activeTab !== 'home') return;
       const cdEl = document.getElementById('live-countdown');
       const clockEl = document.getElementById('live-city-clock');
+      const ledEl = document.getElementById('live-prohibited-led');
       if (!cdEl) return;
       const city = getCity();
       const times = computePrayerTimes(city, new Date(), state.mazhab);
@@ -3194,6 +3262,12 @@
         const mm = String(d.getMinutes()).padStart(2, '0');
         const ss = String(d.getSeconds()).padStart(2, '0');
         clockEl.textContent = toBnNum(`${hh}:${mm}:${ss}`);
+      }
+      if (ledEl) {
+        const prohibited = isProhibitedTimeNow(times);
+        ledEl.className = `waqt-led ${prohibited ? 'waqt-led-red' : 'waqt-led-green'}`;
+        ledEl.title = prohibited ? 'এখন নামাজের নিষিদ্ধ সময় চলছে' : 'নামাজের বৈধ সময় চলছে';
+        ledEl.setAttribute('aria-label', ledEl.title);
       }
     }
 
@@ -3316,9 +3390,12 @@
             <!-- Hero Row: Countdown + Compact Qibla Compass side-by-side -->
             <div class="relative flex items-center justify-between gap-3">
               <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-bold">${t('current_waqt')}: ${current.name}</span>
-                  <span class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums" id="live-city-clock"></span>
+                <div class="space-y-1">
+                  <span class="block text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums leading-tight" id="live-city-clock">${toBnNum(`${times.cityDate.getHours() % 12 || 12}:${String(times.cityDate.getMinutes()).padStart(2, '0')}:${String(times.cityDate.getSeconds()).padStart(2, '0')}`)}</span>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-bold">${t('current_waqt')}: ${current.name}</span>
+                    <span id="live-prohibited-led" class="waqt-led ${isProhibitedTimeNow(times) ? 'waqt-led-red' : 'waqt-led-green'}" title="${isProhibitedTimeNow(times) ? 'এখন নামাজের নিষিদ্ধ সময় চলছে' : 'নামাজের বৈধ সময় চলছে'}" aria-label="${isProhibitedTimeNow(times) ? 'এখন নামাজের নিষিদ্ধ সময় চলছে' : 'নামাজের বৈধ সময় চলছে'}"></span>
+                  </div>
                 </div>
                 <p id="live-countdown" class="text-[32px] sm:text-4xl font-extrabold tracking-tight leading-none tabular-nums pt-0.5">${formatCountdown(next.start - times.nowHours)}</p>
                 <p class="text-xs text-[var(--muted-foreground)]">${t('next_waqt')}: <strong class="text-[var(--foreground)]">${next.name}</strong> • ${formatClock(next.start)}</p>
@@ -3364,23 +3441,23 @@
               </div>
             </div>
 
-            <!-- Compact 3-Column Prohibited Prayer Times Infographic Strip -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-                <span class="font-semibold inline-flex items-center gap-1">${ico('alert','w-3 h-3 text-[var(--warning)]')}<span>${t('prohibited_times')}</span></span>
-                <span class="text-[10px] opacity-80">${city.bn} • ${state.mazhab === 'hanafi' ? t('hanafi') : t('shafi')}</span>
+            <!-- Compact 3-Column Prohibited Prayer Times Infographic Strip (Subtle Red Tint) -->
+            <div id="prohibited-times-block" class="prohibited-card space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold inline-flex items-center gap-1 text-[#ef4444]">${ico('alert','w-3.5 h-3.5 text-[#ef4444]')}<span>${t('prohibited_times')}</span></span>
+                <span class="text-[10px] text-[var(--muted-foreground)] opacity-85">${city.bn} • ${state.mazhab === 'hanafi' ? t('hanafi') : t('shafi')}</span>
               </div>
-              <div class="infog-strip grid grid-cols-3 divide-x divide-[var(--border)] text-center py-2 text-[11px]">
+              <div class="prohibited-strip grid grid-cols-3 text-center py-2 text-[11px]">
                 <div class="px-1">
-                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_sunrise')}</span>
+                  <span class="block text-[10px] text-[#f87171] font-semibold truncate">${t('prohibited_sunrise')}</span>
                   <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.sunrise)}–${formatShortTime(times.ishraq)}</strong>
                 </div>
                 <div class="px-1">
-                  <span class="block text-sm text-[var(--muted-foreground)] truncate">দ্বিপ্রহর</span>
+                  <span class="block text-[10px] text-[#f87171] font-semibold truncate">দ্বিপ্রহর</span>
                   <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.zawalStart)}–${formatShortTime(times.dhuhr)}</strong>
                 </div>
                 <div class="px-1">
-                  <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${t('prohibited_sunset')}</span>
+                  <span class="block text-[10px] text-[#f87171] font-semibold truncate">${t('prohibited_sunset')}</span>
                   <strong class="block font-bold tabular-nums mt-0.5">${formatShortTime(times.sunsetStart)}–${formatShortTime(times.sunset)}</strong>
                 </div>
               </div>
@@ -4106,7 +4183,13 @@
         <button data-hl-pick="blue" type="button" title="নীল হাইলাইট" class="hl-dot" style="background:var(--primary);"></button>
         <button data-hl-close="1" type="button" title="বন্ধ করুন" class="px-1.5 py-0.5 rounded-md text-[var(--muted-foreground)] cursor-pointer font-bold">✕</button>
       `;
-      positionHlPopover(range.getBoundingClientRect());
+      let rect = range.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        const rects = range.getClientRects ? range.getClientRects() : [];
+        if (rects && rects.length) rect = rects[0];
+        else rect = scopeA.getBoundingClientRect();
+      }
+      positionHlPopover(rect);
     }
 
     function showEditHighlightPopover(markEl) {
@@ -6039,9 +6122,7 @@
               <button data-edit-note="ayah:${key}" data-note-label="${escapeHtml(`${a.surah.nameBn} • আয়াত ${toBnNum(a.no)}`)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${getResearchNote('ayah:' + key) ? 'icon-has-primary font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}" title="${getResearchNote('ayah:' + key) ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট">
                 ${UI_ICONS.note}
               </button>
-              <button data-clear-hl="${key}" type="button" title="এই আয়াতের সব হাইলাইট মুছুন (${toBnNum(countAyahHighlights(key))})" aria-label="হাইলাইট মুছুন" class="${countAyahHighlights(key) ? '' : 'hidden'} text-xs px-2 py-1 rounded-lg border border-[var(--warning)] warning-pill cursor-pointer font-semibold">
-                ✕
-              </button>
+
               <button data-copy-ayah="${key}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer hover:border-[var(--success)]" title="আয়াত কপি করুন" aria-label="আয়াত কপি করুন">
                 ${UI_ICONS.copy}
               </button>
@@ -6452,7 +6533,7 @@
           <!-- Tidy Infographic Search & Filter Command Bar -->
           <div class="infog-card p-3 sm:p-4 space-y-2.5">
             <div class="flex items-center gap-2">
-              <input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="flex-1 min-w-0 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+              <div class="search-box-wrap flex-1 min-w-0"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="quran-search" type="search" value="${escapeHtml(state.quranQuery)}" placeholder="${t('search_quran')}" class="w-full min-w-0 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" /></div>
               <select id="juz-select" class="shrink-0 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-2.5 py-2 cursor-pointer">${juzOptions}</select>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs flex-wrap">
@@ -6529,10 +6610,15 @@
                       <span class="w-9 h-9 rounded-xl emerald-pill border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${toBnNum(s.num)}</span>
                       <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2">
-                          <p class="text-sm font-bold truncate">${s.nameBn}</p>
-                          <span class="arabic-text text-sm text-[var(--success)] shrink-0">${s.nameAr}</span>
+                          <p class="text-lg font-bold truncate leading-snug">${escapeHtml(String(s.nameBn || '').replace(/^সূরা\s+/, ''))}</p>
                         </div>
-                        <p class="text-xs text-[var(--muted-foreground)] truncate">${s.meaningBn} • ${s.typeBn} • ${toBnNum(s.ayahs.length)} আয়াত</p>
+                        <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5 min-w-0">
+                          <span class="truncate">${s.meaningBn}</span>
+                          <span aria-hidden="true">•</span>
+                          <span class="inline-flex items-center shrink-0" title="${s.typeBn}" aria-label="${s.typeBn}">${String(s.typeBn || '').includes('মাক্কী') ? ico('kaaba','w-3.5 h-3.5 text-[var(--warning)]') : ico('dome','w-3.5 h-3.5 text-[var(--success)]')}</span>
+                          <span aria-hidden="true">•</span>
+                          <span class="shrink-0">${toBnNum(s.ayahs.length)} আয়াত</span>
+                        </p>
                       </div>
                     </div>
                     <button data-mark-surah="${s.num}" type="button" title="${isMarked ? 'মার্ক সরান' : 'সূরা মার্ক করে রাখুন'}" aria-label="মার্ক করুন" class="mark-btn w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 text-base cursor-pointer ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">
@@ -6586,7 +6672,7 @@
         <div class="tab-panel space-y-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
             <h2 class="text-base font-bold flex items-center gap-1.5">${ico('dua','w-4 h-4 text-[var(--success)]')}<span>দু'আ ও মাসনুন যিকির (${toBnNum(DUA_DATA.length)}টি)</span></h2>
-            <input id="dua-search" type="search" value="${escapeHtml(state.duaQuery)}" placeholder="দু'আ, উচ্চারণ বা রেফারেন্স খুঁজুন..." class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+            <div class="search-box-wrap w-full"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="dua-search" type="search" value="${escapeHtml(state.duaQuery)}" placeholder="দু'আ, উচ্চারণ বা রেফারেন্স খুঁজুন..." class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" /></div>
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               ${cats.map(c => {
                 const active = state.duaCat === c.id;
@@ -6766,7 +6852,6 @@
               ${isBm ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full emerald-tint border border-soft-success text-[var(--success)] inline-flex items-center gap-1">${ico('folder','w-3 h-3')}<span>${escapeHtml(bmCatName)}</span></span>` : ''}
             </div>
             <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-              <button data-clear-shl="${key}" type="button" title="এই সুন্নাহর সব হাইলাইট সরান (${toBnNum(hlCount)})" aria-label="হাইলাইট সরান" class="${hlCount ? '' : 'hidden'} text-xs px-2 py-1 rounded-lg warning-pill border border-[var(--warning)] font-semibold cursor-pointer">✕</button>
               <button data-bm-sunnah="${key}" data-bm-label="${escapeHtml(itemLabel)}" type="button" title="${isBm ? `বুকমার্ক: ${escapeHtml(bmCatName)}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isBm ? 'emerald-pill border-[var(--success)] font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--success)]'}">${isBm ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}</button>
               <button data-edit-note="${escapeHtml(noteKey)}" data-note-label="${escapeHtml(itemLabel)}" type="button" title="${hasNote ? 'নোট সংরক্ষিত আছে — দেখতে বা সম্পাদনা করতে চাপুন' : 'ব্যক্তিগত রিসার্চ নোট লিখুন'}" aria-label="নোট" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${hasNote ? 'icon-has-primary font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}</button>
               <button data-copy-sunnah="${key}" type="button" title="সুন্নাহ কপি করুন" aria-label="সুন্নাহ কপি করুন" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] cursor-pointer">${UI_ICONS.copy}</button>
@@ -6929,7 +7014,7 @@
                 <button id="toggle-sunnah-notes" type="button" title="আমার নোট (${toBnNum(totalNotes)})" aria-label="আমার নোট (${toBnNum(totalNotes)})" class="relative inline-flex items-center justify-center text-xs px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${totalNotes ? 'icon-has-primary' : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]'}">${UI_ICONS.note}${iconCountBadge(totalNotes, 'primary')}</button>
               </div>
             </div>
-            <input id="sunnah-search" type="search" value="${escapeHtml(state.sunnahQuery)}" placeholder="সুন্নাহ বিভাগ বা যেকোনো সুন্নাহ খুঁজুন (যেমন: ওযু, ঘুমানো, জুমুআ, সফর)..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[var(--success)]" />
+            <div class="search-box-wrap w-full"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="sunnah-search" type="search" value="${escapeHtml(state.sunnahQuery)}" placeholder="সুন্নাহ বিভাগ বা যেকোনো সুন্নাহ খুঁজুন (যেমন: ওযু, ঘুমানো, জুমুআ, সফর)..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[var(--success)]" /></div>
           </section>
 
           ${q.length >= 2 ? `
@@ -7112,9 +7197,7 @@
               <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${h.topic}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button data-clear-hhl="${h.id}" type="button" title="এই হাদিসের সব হাইলাইট মুছুন (${toBnNum(hlCnt)})" aria-label="হাইলাইট মুছুন" class="${hlCnt ? '' : 'hidden'} text-xs px-2 py-1 rounded-lg border border-[var(--warning)] warning-pill cursor-pointer font-semibold">
-                ✕
-              </button>
+
               ${h.exp ? `<button data-toggle-hexp="${h.id}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${state.openHadithExpIds[h.id] ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="এই হাদিসের প্রেক্ষাপট ও ব্যাখ্যা দেখুন" aria-label="প্রেক্ষাপট">${UI_ICONS.book}</button>` : ''}
               <button data-hbookmark="${h.id}" data-hbm-label="${escapeHtml(h.ref)}" type="button" class="inline-flex items-center justify-center text-xs px-2 py-1 rounded-lg border cursor-pointer ${isSaved ? 'emerald-pill border-[var(--success)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)]'}" title="${isSaved ? `বুকমার্ক: ${escapeHtml(getBookmarkCategoryName('hadith', h.id))}` : 'ক্যাটাগরি অনুযায়ী বুকমার্ক করুন'}" aria-label="বুকমার্ক">
                 ${isSaved ? UI_ICONS.bookmarkFilled : UI_ICONS.bookmark}
@@ -7243,7 +7326,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
-                <input id="bukhari-chap-search" type="search" value="${escapeHtml(state.bukhariChapterQuery)}" placeholder="অধ্যায়ের নাম বা আসল ${bookObj.nameBn} হাদিস নম্বর লিখুন..." class="flex-1 min-w-[200px] text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+                <div class="search-box-wrap flex-1 min-w-[200px]"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="bukhari-chap-search" type="search" value="${escapeHtml(state.bukhariChapterQuery)}" placeholder="অধ্যায়ের নাম বা আসল ${bookObj.nameBn} হাদিস নম্বর লিখুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" /></div>
                 ${exactMatch ? `<button data-jump-exact-bk="${exactMatch.chapter}:${exactMatch.id}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl emerald-pill border border-[var(--success)] text-xs font-bold cursor-pointer">${ico('play','w-3 h-3')}<span>সরাসরি হাদিস ${toBnNum(exactMatch.no)} খুলুন</span></button>` : ''}
               </div>
             </div>
@@ -7258,8 +7341,8 @@
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                       <span class="w-9 h-9 rounded-xl emerald-pill border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${toBnNum(c.n)}</span>
                       <div class="min-w-0 flex-1">
-                        <p class="text-sm font-bold truncate">${c.bn}</p>
-                        <p class="text-xs text-[var(--muted-foreground)] truncate">হাদিস ${toBnNum(c.lo)}–${toBnNum(c.hi)} • মোট ${toBnNum(c.cnt)}টি • ${c.en}</p>
+                        <p class="text-lg font-bold truncate leading-snug">${c.bn}</p>
+                        <p class="text-xs text-[var(--muted-foreground)] truncate">হাদিস ${toBnNum(c.lo)}–${toBnNum(c.hi)} • মোট ${toBnNum(c.cnt)}টি</p>
                       </div>
                     </div>
                     <button data-mark-bkchap="${c.n}" type="button" title="${isMarked ? 'মার্ক সরান' : 'অধ্যায় মার্ক করুন'}" aria-label="মার্ক করুন" class="mark-btn w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 text-base cursor-pointer ${isMarked ? 'warning-pill border-[var(--warning)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--warning)]'}">
@@ -7362,7 +7445,7 @@
               <section class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-4 space-y-3 sm:space-y-4">
                 <div class="emerald-tint border border-[var(--border)] rounded-2xl p-3 sm:p-4 text-center space-y-1">
                   <p class="arabic-text text-2xl font-bold">${book.nameAr}</p>
-                  <h2 class="text-base sm:text-lg font-bold">${isChapBook ? `অধ্যায় ${toBnNum(chapMeta.n)}: ${chapMeta.bn} (${chapMeta.en})` : book.nameBn}</h2>
+                  <h2 class="text-base sm:text-lg font-bold">${isChapBook ? `অধ্যায় ${toBnNum(chapMeta.n)}: ${chapMeta.bn}` : book.nameBn}</h2>
                   <p class="text-xs text-[var(--muted-foreground)]">${isChapBook ? `${book.nameBn} • হাদিস নং ${toBnNum(chapMeta.lo)}–${toBnNum(chapMeta.hi)} (দেখানো হচ্ছে ${toBnNum(list.length)}/${toBnNum(rawList.length)}টি)` : `${book.authorBn} • মোট ${toBnNum(list.length)}টি হাদিস`}</p>
                 </div>
 
@@ -7445,7 +7528,7 @@
       return `
         <div class="tab-panel space-y-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
-            <input id="hadith-search" type="search" value="${escapeHtml(state.hadithQuery)}" placeholder="আসল হাদিস নম্বর (যেমন: ১, ৫২৭, ১৮৪৪) বা বাংলা/আরবি শব্দ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+            <div class="search-box-wrap w-full"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="hadith-search" type="search" value="${escapeHtml(state.hadithQuery)}" placeholder="আসল হাদিস নম্বর (যেমন: ১, ৫২৭, ১৮৪৪) বা বাংলা/আরবি শব্দ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" /></div>
             <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
               <div class="flex items-center gap-1.5 flex-wrap icon-filter-row">
                 <button id="filter-all-hbooks" class="px-3 py-1.5 rounded-xl border cursor-pointer font-semibold ${!state.hadithMarkedOnly && !q ? 'emerald-pill border-[var(--success)]' : 'bg-[var(--content)] border-[var(--border)]'}">সকল গ্রন্থ (${toBnNum(HADITH_BOOKS.length)})</button>
@@ -7475,10 +7558,7 @@
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                       <span class="w-9 h-9 rounded-xl emerald-pill border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${toBnNum(b.num)}</span>
                       <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-2">
-                          <p class="text-sm font-bold truncate">${b.nameBn}</p>
-                          <span class="arabic-text text-sm text-[var(--success)] shrink-0">${b.nameAr}</span>
-                        </div>
+                        <p class="text-lg font-bold truncate leading-snug">${b.nameBn}</p>
                         <p class="text-sm text-[var(--muted-foreground)] truncate">${chapCnt ? `${toBnNum(chapCnt)} অধ্যায় • ` : ''}${toBnNum(b.totalCount)} হাদিস</p>
                       </div>
                     </div>
@@ -8503,7 +8583,7 @@
               <h2 class="text-base font-bold flex items-center gap-1.5">${ico('star8','w-4 h-4 text-[var(--success)]')}<span>আল-আসমাউল হুসনা (আল্লাহর ৯৯ নাম)</span></h2>
               <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${toBnNum(filteredNames.length)} / ${toBnNum(99)}</span>
             </div>
-            <input id="names-search" type="search" value="${escapeHtml(state.namesQuery)}" placeholder="আল্লাহর নাম বা অর্থ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" />
+            <div class="search-box-wrap w-full"><span class="search-box-icon">${ico('search','w-3.5 h-3.5')}</span><input id="names-search" type="search" value="${escapeHtml(state.namesQuery)}" placeholder="আল্লাহর নাম বা অর্থ খুঁজুন..." class="w-full text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--success)]" /></div>
           </section>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
             ${filteredNames.map(n => `
@@ -9871,8 +9951,10 @@
       m.innerHTML = `
         <div class="w-full max-w-xl bg-[var(--card)] border border-soft-success rounded-2xl p-4 shadow-2xl space-y-3">
           <div class="flex items-center gap-2">
-            <span class="text-[var(--success)] shrink-0">${ico('search','w-4 h-4')}</span>
-            <input id="global-search-input" type="search" value="${escapeHtml(initialQuery)}" placeholder="সূরা, দু'আ, সুন্নাহ, হাদিস অধ্যায়, তাসবিহ বা ৯৯ নাম খুঁজুন..." class="flex-1 text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[var(--success)]" />
+            <div class="search-box-wrap flex-1 min-w-0">
+              <span class="search-box-icon text-[var(--success)]">${ico('search','w-4 h-4')}</span>
+              <input id="global-search-input" type="search" value="${escapeHtml(initialQuery)}" placeholder="সূরা, দু'আ, সুন্নাহ, হাদিস অধ্যায়, তাসবিহ বা ৯৯ নাম খুঁজুন..." class="w-full text-sm bg-[var(--content)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[var(--success)]" />
+            </div>
             <button id="global-search-close" type="button" aria-label="বন্ধ করুন" class="px-2.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold cursor-pointer">✕</button>
           </div>
           <div id="global-search-results">${renderGlobalSearchResultsHtml(initialQuery)}</div>
@@ -11596,11 +11678,14 @@ ${h.bn}
         const sel = window.getSelection();
         if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
           showSelectionHighlightPopover();
+        } else if (pendingHlSelection && pendingHlSelection.mode === 'add') {
+          hideHlPopover();
         }
-      }, 60);
+      }, 80);
     }
     document.addEventListener('mouseup', scheduleSelectionCheck);
     document.addEventListener('touchend', scheduleSelectionCheck);
+    document.addEventListener('selectionchange', scheduleSelectionCheck);
     document.addEventListener('click', e => {
       if (hlPopover && hlPopover.contains(e.target)) return;
       const sel = window.getSelection();
@@ -11730,6 +11815,7 @@ ${h.bn}
       syncStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
       lastSyncMs: 0,
       hasCloudStateDoc: false,
+      initialHydrated: false,
       unsubState: null,
       syncTimer: null,
       applyingRemote: false,
@@ -12098,12 +12184,82 @@ ${h.bn}
       }
     }
 
+    function hasMeaningfulLocalProgress() {
+      const qz = state.qazaTracker || {};
+      if (Object.values(qz).some(v => Number(v) > 0)) return true;
+      if (Object.keys(state.amalLog || {}).length > 0) return true;
+      if ((state.tasbihCount || 0) > 0 || (state.tasbihTodayTotal || 0) > 0 || (state.tasbihRounds || 0) > 0) return true;
+      if (Object.keys(state.tasbihLog || {}).length > 0) return true;
+      if ((state.bookmarks || []).length > 0 || (state.hadithBookmarks || []).length > 0) return true;
+      if ((state.markedSurahs || []).length > 0 || (state.markedHadithBooks || []).length > 0) return true;
+      if ((state.favDuas || []).length > 0 || (state.favSunnahs || []).length > 0) return true;
+      if (Object.keys(state.researchNotes || {}).length > 0 || Object.keys(state.ayahHighlights || {}).length > 0) return true;
+      if ((state.quitHabits || []).length > 0 || (state.khatamJuz || []).length > 0) return true;
+      return false;
+    }
+
+    function mergeLocalAndCloudSnapshots(localSnap, cloudSnap) {
+      if (!cloudSnap || typeof cloudSnap !== 'object') return localSnap;
+      if (!localSnap || typeof localSnap !== 'object') return cloudSnap;
+      const merged = { ...cloudSnap };
+      const uniq = (a, b) => Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]));
+      // Merge Qaza (keep larger non-zero value if one side is 0, else prefer newer side)
+      const lq = localSnap.qazaTracker || {};
+      const cq = cloudSnap.qazaTracker || {};
+      const qKeys = new Set([...Object.keys(lq), ...Object.keys(cq)]);
+      const mergedQaza = {};
+      for (const k of qKeys) {
+        const lv = Number(lq[k] || 0);
+        const cv = Number(cq[k] || 0);
+        mergedQaza[k] = Math.max(lv, cv);
+      }
+      merged.qazaTracker = mergedQaza;
+      // Merge Amal log per date
+      const la = localSnap.amalLog || {};
+      const ca = cloudSnap.amalLog || {};
+      const mergedAmal = { ...ca };
+      for (const [dt, dayObj] of Object.entries(la)) {
+        mergedAmal[dt] = { ...(mergedAmal[dt] || {}), ...(dayObj || {}) };
+      }
+      merged.amalLog = mergedAmal;
+      merged.amalNotes = { ...(cloudSnap.amalNotes || {}), ...(localSnap.amalNotes || {}) };
+      // Merge Tasbih log & counts
+      const lt = localSnap.tasbihLog || {};
+      const ct = cloudSnap.tasbihLog || {};
+      const mergedTLog = { ...ct };
+      for (const [dt, cnt] of Object.entries(lt)) {
+        mergedTLog[dt] = Math.max(Number(mergedTLog[dt] || 0), Number(cnt || 0));
+      }
+      merged.tasbihLog = mergedTLog;
+      merged.tasbihTodayTotal = Math.max(Number(cloudSnap.tasbihTodayTotal || 0), Number(localSnap.tasbihTodayTotal || 0));
+      merged.tasbihCount = Math.max(Number(cloudSnap.tasbihCount || 0), Number(localSnap.tasbihCount || 0));
+      merged.tasbihRounds = Math.max(Number(cloudSnap.tasbihRounds || 0), Number(localSnap.tasbihRounds || 0));
+      // Merge Bookmarks, Marks, Notes, Highlights, Khatam, Quit Habits
+      merged.bookmarks = uniq(cloudSnap.bookmarks, localSnap.bookmarks);
+      merged.hadithBookmarks = uniq(cloudSnap.hadithBookmarks, localSnap.hadithBookmarks);
+      merged.markedSurahs = uniq(cloudSnap.markedSurahs, localSnap.markedSurahs);
+      merged.markedHadithBooks = uniq(cloudSnap.markedHadithBooks, localSnap.markedHadithBooks);
+      merged.markedBukhariChapters = uniq(cloudSnap.markedBukhariChapters, localSnap.markedBukhariChapters);
+      merged.markedMuslimChapters = uniq(cloudSnap.markedMuslimChapters, localSnap.markedMuslimChapters);
+      merged.favDuas = uniq(cloudSnap.favDuas, localSnap.favDuas);
+      merged.favSunnahs = uniq(cloudSnap.favSunnahs, localSnap.favSunnahs);
+      merged.khatamJuz = uniq(cloudSnap.khatamJuz, localSnap.khatamJuz);
+      merged.researchNotes = { ...(cloudSnap.researchNotes || {}), ...(localSnap.researchNotes || {}) };
+      merged.ayahHighlights = { ...(cloudSnap.ayahHighlights || {}), ...(localSnap.ayahHighlights || {}) };
+      merged.ayahTags = { ...(cloudSnap.ayahTags || {}), ...(localSnap.ayahTags || {}) };
+      const qMap = new Map();
+      for (const h of (Array.isArray(cloudSnap.quitHabits) ? cloudSnap.quitHabits : [])) if (h && h.id) qMap.set(h.id, h);
+      for (const h of (Array.isArray(localSnap.quitHabits) ? localSnap.quitHabits : [])) if (h && h.id && !qMap.has(h.id)) qMap.set(h.id, h);
+      merged.quitHabits = Array.from(qMap.values());
+      return merged;
+    }
+
     function scheduleCloudStateSync(immediate = false) {
-      if (cloudAuth.applyingRemote || !cloudAuth.user || !cloudAuth.db || !cloudAuth.sdk) return;
+      if (cloudAuth.applyingRemote || !cloudAuth.initialHydrated || !cloudAuth.user || !cloudAuth.db || !cloudAuth.sdk) return;
       clearTimeout(cloudAuth.syncTimer);
       cloudAuth.syncTimer = setTimeout(() => {
         pushCloudStateNow().catch(() => {});
-      }, immediate ? 50 : 1200);
+      }, immediate ? 40 : 600);
     }
 
     async function pushCloudStateNow() {
@@ -12216,37 +12372,75 @@ ${h.bn}
       }
     }
 
-    function subscribeUserCloudState(user) {
+    async function subscribeUserCloudState(user) {
       if (cloudAuth.unsubState) {
         try { cloudAuth.unsubState(); } catch {}
         cloudAuth.unsubState = null;
       }
+      cloudAuth.initialHydrated = false;
       if (!user || !cloudAuth.db || !cloudAuth.sdk) return;
-      const { doc, onSnapshot } = cloudAuth.sdk;
+      const { doc, getDoc, onSnapshot } = cloudAuth.sdk;
       const ref = doc(cloudAuth.db, 'userStates', user.uid);
       const path = `userStates/${user.uid}`;
+
+      // Step 1: Deterministic initial hydration before allowing any cloud writes
+      try {
+        const initSnap = await getDoc(ref);
+        if (initSnap.exists()) {
+          cloudAuth.hasCloudStateDoc = true;
+          const data = initSnap.data();
+          const remoteMs = Number(data && data.deviceUpdatedAtMs ? data.deviceUpdatedAtMs : 0);
+          const localMs = getLocalStateTs();
+          if (data && typeof data.payload === 'string') {
+            try {
+              const cloudParsed = JSON.parse(data.payload);
+              const localHasData = hasMeaningfulLocalProgress();
+              if (!localHasData || localMs === 0 || remoteMs >= localMs) {
+                setLocalStateTs(remoteMs || Date.now());
+                applyCloudSnapshot(cloudParsed);
+              } else {
+                const merged = mergeLocalAndCloudSnapshots(buildSyncSnapshot(), cloudParsed);
+                setLocalStateTs(Math.max(localMs, remoteMs, Date.now()));
+                applyCloudSnapshot(merged);
+                cloudAuth.initialHydrated = true;
+                await pushCloudStateNow().catch(() => {});
+              }
+            } catch {}
+          }
+          cloudAuth.syncStatus = 'synced';
+          cloudAuth.lastSyncMs = Date.now();
+        } else {
+          cloudAuth.hasCloudStateDoc = false;
+          cloudAuth.initialHydrated = true;
+          await pushCloudStateNow().catch(() => {});
+        }
+      } catch (err) {
+        cloudAuth.syncStatus = 'error';
+        try { handleFirestoreError(err, OperationType.GET, path); } catch {}
+      } finally {
+        cloudAuth.initialHydrated = true;
+        refreshOpenProfileModal();
+      }
+
+      // Step 2: Live cross-device listener
       cloudAuth.unsubState = onSnapshot(
         ref,
         (snap) => {
-          if (snap.exists()) {
-            cloudAuth.hasCloudStateDoc = true;
-            const data = snap.data();
-            const remoteMs = Number(data && data.deviceUpdatedAtMs ? data.deviceUpdatedAtMs : 0);
-            const localMs = getLocalStateTs();
-            cloudAuth.syncStatus = 'synced';
-            cloudAuth.lastSyncMs = Date.now();
-            if (data && typeof data.payload === 'string' && remoteMs > localMs) {
-              try {
-                const parsed = JSON.parse(data.payload);
-                setLocalStateTs(remoteMs);
-                applyCloudSnapshot(parsed);
-              } catch {}
-            }
-            refreshOpenProfileModal();
-          } else {
-            cloudAuth.hasCloudStateDoc = false;
-            pushCloudStateNow().catch(() => {});
+          if (!snap.exists()) return;
+          cloudAuth.hasCloudStateDoc = true;
+          const data = snap.data();
+          const remoteMs = Number(data && data.deviceUpdatedAtMs ? data.deviceUpdatedAtMs : 0);
+          const localMs = getLocalStateTs();
+          cloudAuth.syncStatus = 'synced';
+          cloudAuth.lastSyncMs = Date.now();
+          if (data && typeof data.payload === 'string' && remoteMs > localMs) {
+            try {
+              const parsed = JSON.parse(data.payload);
+              setLocalStateTs(remoteMs);
+              applyCloudSnapshot(parsed);
+            } catch {}
           }
+          refreshOpenProfileModal();
         },
         (err) => {
           cloudAuth.syncStatus = 'error';
@@ -12898,7 +13092,7 @@ ${h.bn}
             : (cloudAuth.syncStatus === 'synced' ? 'ক্লাউডে সুরক্ষিত' : (cloudAuth.syncStatus === 'error' ? 'সিঙ্ক ত্রুটি — আবার চেষ্টা করুন' : 'প্রস্তুত')));
       const syncTimeText = cloudAuth.lastSyncMs && !pv.isGuest
         ? `সর্বশেষ সিঙ্ক: ${toBnNum(new Date(cloudAuth.lastSyncMs).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }))}`
-        : (pv.isGuest ? 'সব ডিভাইসে সিঙ্ক পেতে স্থায়ী অ্যাকাউন্টে লগইন করুন' : 'সব ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়');
+        : (pv.isGuest ? 'অ্যাপের ডেটা ক্লিয়ার করলে অতিথি ডেটা মুছে যাবে; স্থায়ী ব্যাকআপের জন্য লগইন করুন' : 'সব ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়');
 
       m.innerHTML = `
         <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl space-y-3.5">
@@ -13124,6 +13318,10 @@ ${h.bn}
       const logoutBtn = document.getElementById('acc-logout-btn');
       if (logoutBtn) logoutBtn.addEventListener('click', async () => {
         try {
+          clearTimeout(cloudAuth.syncTimer);
+          if (cloudAuth.user && cloudAuth.initialHydrated && cloudAuth.db && cloudAuth.sdk) {
+            try { await pushCloudStateNow(); } catch {}
+          }
           if (cloudAuth.unsubState) { cloudAuth.unsubState(); cloudAuth.unsubState = null; }
           if (cloudAuth.auth && cloudAuth.sdk) await cloudAuth.sdk.signOut(cloudAuth.auth);
           cloudAuth.user = null;
@@ -13131,11 +13329,13 @@ ${h.bn}
           cloudAuth.guestProfile = null;
           saveGuestProfile(null);
           cloudAuth.hasCloudStateDoc = false;
+          cloudAuth.initialHydrated = false;
           cloudAuth.syncStatus = 'idle';
           try { sessionStorage.removeItem(GUEST_SKIP_KEY); } catch {}
+          try { localStorage.removeItem(STATE_TS_KEY); } catch {}
           closeAccountProfileModal();
           updateAccountHeaderUI();
-          showToast('সফলভাবে লগআউট সম্পন্ন হয়েছে');
+          showToast('সব তথ্য ক্লাউডে সেভ করে লগআউট সম্পন্ন হয়েছে');
         } catch {
           showToast('লগআউট করতে সমস্যা হয়েছে');
         }
@@ -13316,6 +13516,141 @@ ${h.bn}
       } catch {}
     }
     initFirebaseCloud();
+
+    // Flush pending cloud sync if user backgrounds or closes app
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && cloudAuth.user && cloudAuth.initialHydrated) {
+        clearTimeout(cloudAuth.syncTimer);
+        pushCloudStateNow().catch(() => {});
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (cloudAuth.user && cloudAuth.initialHydrated) {
+        clearTimeout(cloudAuth.syncTimer);
+        pushCloudStateNow().catch(() => {});
+      }
+    });
+
+    // Rev 1: Android Hardware / Gesture Back Button & Browser Back Support (PWA + Capacitor APK)
+    let lastRootBackAt = 0;
+    let backTrapArmed = false;
+    function pushBackTrapState(force = false) {
+      try {
+        if (force || !(window.history.state && window.history.state.furqanTrap)) {
+          window.history.pushState({ furqanTrap: true, t: Date.now() }, '');
+          backTrapArmed = true;
+        }
+      } catch {}
+    }
+    try {
+      window.history.replaceState({ furqanRoot: true }, '');
+    } catch {}
+    // Arm user-activated history trap on real user interaction (required by Chrome/Android WebView history intervention)
+    const armBackTrapFromGesture = () => {
+      if (!backTrapArmed || !(window.history.state && window.history.state.furqanTrap)) {
+        pushBackTrapState(true);
+      }
+    };
+    document.addEventListener('click', armBackTrapFromGesture, true);
+    document.addEventListener('touchend', armBackTrapFromGesture, { capture: true, passive: true });
+
+    function handleHardwareBackNavigation() {
+      // 1. Close any open popover / modal first
+      const hlPop = document.getElementById('hl-popover');
+      if (hlPop && hlPop.classList.contains('open')) { hideHlPopover(); return true; }
+      const modalClosers = [
+        ['account-profile-modal', closeAccountProfileModal],
+        ['global-search-modal', closeGlobalSearchModal],
+        ['mobile-more-modal', closeMobileMoreModal],
+        ['share-card-modal', () => { const el = document.getElementById('share-card-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+        ['quit-sos-modal', () => { const el = document.getElementById('quit-sos-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+        ['tag-modal', () => { const el = document.getElementById('tag-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+        ['custom-zikir-modal', () => { const el = document.getElementById('custom-zikir-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+        ['note-modal', () => { const el = document.getElementById('note-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+        ['bm-cat-modal', () => { const el = document.getElementById('bm-cat-modal'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }],
+      ];
+      for (const [id, fn] of modalClosers) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          try { fn(); } catch { el.classList.add('hidden'); }
+          return true;
+        }
+      }
+      const authOv = document.getElementById('auth-screen-overlay');
+      if (authOv && !authOv.classList.contains('hidden')) {
+        if (authUi.resetOpen) { authUi.resetOpen = false; authUi.errorMsg = ''; authUi.infoMsg = ''; renderAuthOverlay(); return true; }
+        if (hasActiveProfile()) { closeAuthOverlay(false); return true; }
+      }
+
+      // 2. Step back inside Quran / Hadith / Sunnah nested views
+      if (state.activeTab === 'quran') {
+        if (state.surahOptsOpen) { state.surahOptsOpen = false; render(); return true; }
+        if (state.quranView === 'detail' || state.quranBookmarksOnly || state.quranNotesOnly || state.quranThemesOnly) {
+          backToSurahMenu();
+          return true;
+        }
+      }
+      if (state.activeTab === 'hadith') {
+        if (state.hadithOptsOpen) { state.hadithOptsOpen = false; render(); return true; }
+        if (state.hadithView === 'detail' || state.hadithBookmarksOnly || state.hadithNotesOnly) {
+          backToHadithMenu();
+          return true;
+        }
+        if (state.hadithView === 'chapters') {
+          state.hadithView = 'list';
+          render();
+          const sc = document.getElementById('main-scroll');
+          if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+          return true;
+        }
+      }
+      if (state.activeTab === 'sunnah') {
+        if (state.sunnahView === 'detail' || state.sunnahFavOnly || state.sunnahNotesOnly) {
+          backToSunnahMenu();
+          return true;
+        }
+      }
+
+      // 3. Return to Home tab from any other tab
+      if (state.activeTab !== 'home') {
+        state.activeTab = 'home';
+        render();
+        const sc = document.getElementById('main-scroll');
+        if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+
+      // 4. Already on root Home: require double-back within 2s to exit
+      const now = Date.now();
+      if (now - lastRootBackAt < 2000) {
+        return false;
+      }
+      lastRootBackAt = now;
+      showToast('অ্যাপ থেকে বের হতে আবার ব্যাক চাপুন');
+      return true;
+    }
+
+    window.addEventListener('popstate', () => {
+      backTrapArmed = false;
+      const handled = handleHardwareBackNavigation();
+      if (handled) {
+        pushBackTrapState(true);
+      }
+    });
+
+    // Also attach native Capacitor App backButton listener if plugin is present in APK
+    try {
+      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('backButton', () => {
+          const handled = handleHardwareBackNavigation();
+          if (!handled && typeof capApp.exitApp === 'function') {
+            capApp.exitApp();
+          }
+        });
+      }
+    } catch {}
+
     setInterval(updateLiveCountdown, 1000);
   })();
 </script>
