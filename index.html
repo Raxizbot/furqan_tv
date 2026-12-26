@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Furkan TV (সম্পূর্ণ আল-কুরআন ও ইসলামিক অ্যাপ)</title>
-  <meta name="description" content="Furkan TV (ফুরকান টিভি) — সম্পূর্ণ ১১৪ সূরা আল-কুরআন (আরবি, উচ্চারণ, অনুবাদ, তাফসীর ও তিলাওয়াত), ৩৬,১০৩টি সহীহ হাদিস, ৪৮ দু'আ, ৪০ বিভাগ সুন্নাহ, তাসবিহ, আমল ট্র্যাকার, অভ্যাস ত্যাগ, যাকাত, কিবলা, হিজরি ক্যালেন্ডার ও ইসলামী গেম।" />
+  <title>Furqan TV (সম্পূর্ণ আল-কুরআন ও ইসলামিক অ্যাপ)</title>
+  <meta name="description" content="Furqan TV (ফুরকান টিভি) — সম্পূর্ণ ১১৪ সূরা আল-কুরআন (আরবি, উচ্চারণ, অনুবাদ, তাফসীর ও তিলাওয়াত), ৩৬,১০৩টি সহীহ হাদিস, ৪৮ দু'আ, ৪০ বিভাগ সুন্নাহ, তাসবিহ, আমল ট্র্যাকার, অভ্যাস ত্যাগ, যাকাত, কিবলা, হিজরি ক্যালেন্ডার ও ইসলামী গেম।" />
   <meta name="theme-color" content="#059669" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Furkan TV" />
+  <meta name="apple-mobile-web-app-title" content="Furqan TV" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -804,7 +804,7 @@
               <path d="M13.8 8.6C12.1 8.8 10.8 10.2 10.8 12C10.8 13.8 12.1 15.2 13.8 15.4C12.9 16 11.7 16.1 10.6 15.6C9 14.9 8.2 13.1 8.8 11.3C9.3 9.7 10.9 8.5 12.6 8.5C13 8.5 13.4 8.5 13.8 8.6Z" fill="currentColor"/>
             </svg>
           </div>
-          <h1 id="app-title" class="text-[16px] sm:text-lg font-bold tracking-tight leading-tight truncate">Furkan TV</h1>
+          <h1 id="app-title" class="text-[16px] sm:text-lg font-bold tracking-tight leading-tight truncate">Furqan TV</h1>
         </div>
         <div class="flex flex-col items-end shrink-0 gap-0.5 text-right min-w-0">
           <span id="hijri-badge" class="text-[11px] px-2.5 py-0.5 rounded-full emerald-pill font-semibold whitespace-nowrap"></span>
@@ -895,7 +895,7 @@
 
     const UI_TEXT = {
       bn: {
-        app_title: 'Furkan TV',
+        app_title: 'Furqan TV',
         tab_home: 'হোম',
         tab_quran: 'কুরআন',
         tab_hadith: 'হাদিস',
@@ -4795,7 +4795,7 @@
         ctx.restore();
       };
 
-      // Helper: Ornate golden rosette emblem (flanking title & Furkan TV)
+      // Helper: Ornate golden rosette emblem (flanking title & Furqan TV)
       const drawGoldRosette = (cx, cy, r) => {
         ctx.save();
         ctx.translate(cx, cy);
@@ -5486,7 +5486,7 @@
       // =========================================================================
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
-      const badgeTitle = shareCardCtx.badge || 'Furkan TV';
+      const badgeTitle = shareCardCtx.badge || 'Furqan TV';
       ctx.save();
       ctx.font = '700 50px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
       const titleY = 264;
@@ -5752,8 +5752,8 @@
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      // Footer Brand Title: [Rosette] Furkan TV [Rosette]
-      const brandStr = 'Furkan TV';
+      // Footer Brand Title: [Rosette] Furqan TV [Rosette]
+      const brandStr = 'Furqan TV';
       ctx.font = '700 31px "Noto Sans Bengali", "Hind Siliguri", sans-serif';
       const brandW = ctx.measureText(brandStr).width;
       const brandGrad = makeGoldGrad(W / 2, footCy - 26, W / 2, footCy + 4);
@@ -5771,7 +5771,7 @@
 
     function openShareCardModal({ badge, ref, ar, pron, bn, filename }) {
       shareCardCtx = {
-        badge: badge || 'Furkan TV',
+        badge: badge || 'Furqan TV',
         ref: ref || '',
         ar: ar || '',
         pron: pron || '',
@@ -5865,11 +5865,11 @@
         } catch { return null; }
       };
       const buildShareText = () => {
-        if (!shareCardCtx) return 'Furkan TV';
+        if (!shareCardCtx) return 'Furqan TV';
         const parts = [];
         if (shareCardCtx.ar) parts.push(shareCardCtx.ar);
         if (shareCardCtx.bn) parts.push(shareCardCtx.bn);
-        if (shareCardCtx.ref) parts.push(`— ${shareCardCtx.ref} | Furkan TV`);
+        if (shareCardCtx.ref) parts.push(`— ${shareCardCtx.ref} | Furqan TV`);
         return parts.join('\n\n');
       };
       const copyCardImageToClipboard = async () => {
@@ -5888,7 +5888,7 @@
         if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
           try {
             if (cachedPngFile && (!navigator.canShare || navigator.canShare({ files: [cachedPngFile] }))) {
-              await navigator.share({ title: shareCardCtx.ref || 'Furkan TV', text, files: [cachedPngFile] });
+              await navigator.share({ title: shareCardCtx.ref || 'Furqan TV', text, files: [cachedPngFile] });
               return 'shared';
             }
           } catch (err) {
@@ -12405,7 +12405,7 @@ ${h.bn}
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <h2 class="text-lg font-extrabold tracking-tight leading-tight">Furkan TV</h2>
+                  <h2 class="text-lg font-extrabold tracking-tight leading-tight">Furqan TV</h2>
                   <p class="text-xs text-[var(--muted-foreground)] leading-snug">আপনার আমল, তাসবিহ, বুকমার্ক ও নোট সব ডিভাইসে নিরাপদে সংরক্ষণ করুন</p>
                 </div>
               </div>
@@ -13250,6 +13250,23 @@ ${h.bn}
       }
     });
 
+    // Handle PWA shortcuts, note_taking, protocol_handlers, and share_target query params
+    try {
+      const bootUrl = new URL(window.location.href);
+      const tabParam = bootUrl.searchParams.get('tab');
+      const validTabs = ['home','quran','hadith','dua','sunnah','tasbih','amal','names','calendar','quit','tools','games'];
+      if (tabParam && validTabs.includes(tabParam)) {
+        state.activeTab = tabParam;
+        if (tabParam === 'quran' && bootUrl.searchParams.get('notes') === '1') {
+          state.quranNotesOnly = true;
+        }
+      }
+      const qParam = bootUrl.searchParams.get('q');
+      if (qParam && qParam.trim()) {
+        const cleanQ = qParam.replace(/^web\+furqan:\/?\/?/i, '').trim();
+        if (cleanQ) setTimeout(() => { try { openGlobalSearchModal(cleanQ); } catch {} }, 350);
+      }
+    } catch {}
 
     // Register offline Service Worker & Install App button
     if ('serviceWorker' in navigator) {
@@ -13284,7 +13301,7 @@ ${h.bn}
     }
     window.addEventListener('appinstalled', () => {
       if (pwaInstallBtn) pwaInstallBtn.classList.add('hidden');
-      showToast('আলহামদুলিল্লাহ! Furkan TV অ্যাপ হিসেবে ইনস্টল হয়েছে');
+      showToast('আলহামদুলিল্লাহ! Furqan TV অ্যাপ হিসেবে ইনস্টল হয়েছে');
     });
 
     applyTheme(state.theme || 'dark');
