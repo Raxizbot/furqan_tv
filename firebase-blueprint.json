@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "User Profile",
-      "description": "Private profile metadata for an authenticated Furkan TV user.",
+      "description": "Private profile metadata for an authenticated or anonymous guest Furkan TV user.",
       "type": "object",
       "properties": {
         "uid": {
@@ -15,10 +15,15 @@
           "description": "User display name shown in account profile.",
           "maxLength": 100
         },
+        "address": {
+          "type": "string",
+          "description": "Optional user address (village/city/district, private to owner).",
+          "maxLength": 200
+        },
         "authMethod": {
           "type": "string",
-          "description": "Primary authentication method: google, email, or phone.",
-          "enum": ["google", "email", "phone"]
+          "description": "Primary authentication method: google, email, phone, or guest.",
+          "enum": ["google", "email", "phone", "guest"]
         },
         "email": {
           "type": "string",
@@ -32,8 +37,8 @@
         },
         "photoURL": {
           "type": "string",
-          "description": "Optional profile avatar URL.",
-          "maxLength": 2048
+          "description": "Optional profile avatar URL (http/https or compressed image data URI).",
+          "maxLength": 60000
         },
         "createdAt": {
           "type": "string",
